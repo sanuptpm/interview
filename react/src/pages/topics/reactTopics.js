@@ -234,6 +234,13 @@ export default [
     ],
   },
   {
+    topic: 'Error monitoring & tracking',
+    questions: [
+      "What are error monitoring and tracking tools like Sentry, and why do you use them?",
+      "How do you set up Sentry in a React app to track errors and performance?",
+    ],
+  },
+  {
     topic: 'Accessibility & security',
     questions: [
       "How do you build an accessible modal that closes on Escape and manages focus?",

@@ -4633,6 +4633,66 @@ function BuggyCounter() {
     output: <ErrorBoundaryDemo />,
   },
   {
+    q: 'What are error monitoring and tracking tools like Sentry, and why do you use them?',
+    level: 'Intermediate',
+    a: "Error monitoring tools such as Sentry, LogRocket, Datadog RUM or Bugsnag catch errors that happen in real users' browsers and send them to a dashboard. Without one, a crash in production only shows in that user's console and I never see it. Each error arrives with its stack trace (mapped back to my original code with source maps), the browser and OS, the URL, the release version, breadcrumbs of what the user did just before, and how many users it hit. Similar errors are grouped into one issue, and I can get an alert on Slack or email when a new one appears. Most tools also do performance tracing (page-load timings and Web Vitals, plus slow API calls) and session replay, a video-like recording of the user's clicks before the crash. Console logs only help on my own machine; a monitoring tool shows me what is breaking for real users and how often.",
+    code: `What a Sentry issue shows for one production error:
+
+  Error: Cannot read properties of undefined (reading 'name')
+  ├─ Stack trace   → UserCard.jsx:14  (via source maps)
+  ├─ Breadcrumbs   → clicked "Profile", fetch /api/user → 500
+  ├─ Context       → Chrome 131, macOS, /profile, release 1.4.2
+  ├─ Impact        → 312 events, 87 users, first seen 2 h ago
+  └─ Replay        → recording of the session before the crash`,
+    output: `Common tools:
+  Sentry          errors + tracing + session replay (most common for React)
+  LogRocket       session replay first, errors too
+  Datadog RUM     real-user monitoring next to backend metrics
+  Bugsnag         error tracking and stability scores`,
+  },
+  {
+    q: 'How do you set up Sentry in a React app to track errors and performance?',
+    level: 'Advanced',
+    a: "I install @sentry/react and call Sentry.init in its own file, imported as the very first line of main.jsx so it catches errors from the start. In init I pass the DSN (the project's address, which is safe to ship to the browser), browserTracingIntegration for page-load and navigation timings, and replayIntegration for session replay. tracesSampleRate sets the share of page loads that are traced: 1.0 is fine while testing, but in production I lower it (around 0.1 to 0.2) to stay inside the quota. For replay I record a small share of normal sessions but 100% of sessions that have an error. tracePropagationTargets lists my own API URLs, so traces connect frontend and backend. In React 19 I also pass Sentry.reactErrorHandler() to createRoot's onUncaughtError, onCaughtError and onRecoverableError, so errors React handles itself, including ones inside error boundaries, are still reported. To check it works, I throw a test error from a button and look for it under Issues; the browser's Network tab shows the request to sentry.io. I upload source maps at build time so stack traces point to my real code.",
+    code: `// src/lib/sentry.js
+import * as Sentry from '@sentry/react'
+
+Sentry.init({
+  dsn: 'https://<key>@<org>.ingest.us.sentry.io/<project>',
+  integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
+  tracesSampleRate: 1.0,                 // 100% of page loads (lower in production)
+  tracePropagationTargets: ['localhost', /^https:\\/\\/api\\.myapp\\.com/],
+  replaysSessionSampleRate: 0.1,         // record 10% of sessions
+  replaysOnErrorSampleRate: 1.0,         // record every session that has an error
+})
+
+export { Sentry }
+
+// src/main.jsx
+import { Sentry } from './lib/sentry.js'   // first import
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root'), {
+  onUncaughtError: Sentry.reactErrorHandler(),
+  onCaughtError: Sentry.reactErrorHandler(),
+  onRecoverableError: Sentry.reactErrorHandler(),
+}).render(<App />)
+
+// Test button: throw an error and check Sentry → Issues
+<button onClick={() => { throw new Error('Sentry test error') }}>Break the world</button>
+
+// Report an error I caught myself
+try { await saveOrder() } catch (err) { Sentry.captureException(err) }`,
+    output: `Click "Break the world":
+  Console:  Uncaught Error: Sentry test error
+  Network:  POST ...ingest.us.sentry.io/.../envelope/  200
+
+Sentry dashboard:
+  Issues           → "Error: Sentry test error" with stack trace + Replay
+  Explore → Traces → pageload transactions with timings`,
+  },
+  {
     q: 'What is lazy loading with React.lazy and Suspense?',
     level: 'Advanced',
     a: 'React.lazy lets me load a component only when it is first needed, which splits it into a separate JavaScript file and makes the first page load smaller. I wrap lazy components in Suspense and give it a fallback to show while the code is downloading. I mostly use it for routes and heavy components like charts or editors.',
