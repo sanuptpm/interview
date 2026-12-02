@@ -314,5 +314,213 @@
  {
   "title": "Design question: how would you build a URL shortener on AWS?",
   "level": "Advanced"
+ },
+ {
+  "title": "How does IAM policy evaluation work, and what are permission boundaries?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between an IAM role and a resource-based policy for cross-account access?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is AWS IAM Identity Center (SSO)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AWS KMS, and what is the difference between AWS managed keys and customer managed keys?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AWS Certificate Manager (ACM)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between GuardDuty, Inspector and Macie?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are EC2 placement groups?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are Elastic IPs, Elastic Network Interfaces and EC2 Hibernate?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Dedicated Hosts, Dedicated Instances and Capacity Reservations?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When would you use AWS Batch instead of Lambda?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are the EBS volume types, and when do you use each?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are EBS snapshots, and how is EBS different from instance store?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are the S3 encryption options (SSE-S3, SSE-KMS, SSE-C, client-side)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is CORS, and how do you configure it on an S3 bucket?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is S3 replication (CRR and SRR)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you speed up large S3 uploads and downloads?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you protect S3 data from deletion (Object Lock, MFA Delete, Vault Lock)?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is Amazon FSx, and when do you choose it over EFS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does CIDR notation work, and how do you plan subnets in a VPC?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are VPC Flow Logs, and how do you use them to debug connectivity?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Site-to-Site VPN and Direct Connect?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between CloudFront and Global Accelerator?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between CloudFront Functions and Lambda@Edge?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between a CNAME and an Alias record in Route 53?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are sticky sessions, cross-zone load balancing, SNI and connection draining?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What scaling policies does an Auto Scaling group support?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What features does Aurora have beyond RDS (Serverless, Global Database, cloning)?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is RDS Proxy, and when do you need it?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are DynamoDB capacity modes, DAX, global tables and TTL?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What caching strategies do you use with ElastiCache, and Redis vs Memcached?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which purpose-built databases does AWS offer besides RDS and DynamoDB?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you run Lambda inside a VPC to reach a private database?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What are the API Gateway endpoint types, and how do you use caching and throttling?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Cognito user pools and identity pools?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AWS Amplify?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are the SQS visibility timeout and long polling?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the SNS + SQS fan-out pattern, and how does SNS message filtering work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Kinesis Data Streams, Amazon Data Firehose and Amazon MSK?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When would you use Amazon MQ instead of SQS and SNS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Amazon Athena?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are AWS Glue and Lake Formation?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What are OpenSearch, EMR and QuickSight used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which AWS AI services can you use without training your own model?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you collect and analyse logs with CloudWatch Logs (agent, Logs Insights, subscriptions)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In ECS, what is the difference between the task role and the task execution role, and how do services scale?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you migrate a database to AWS with DMS and the Schema Conversion Tool?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you move servers to AWS (Application Discovery Service, MGN, Elastic Disaster Recovery)?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you transfer large amounts of data or connect on-premises storage to AWS (Snowball, DataSync, Storage Gateway, Transfer Family)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What can AWS Systems Manager do (Run Command, Patch Manager, Automation)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do AWS data transfer costs work, and how do you reduce them?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you block an IP address or protect an app from DDoS on AWS (NACL, WAF, Shield)?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Where can you add caching in an AWS architecture?",
+  "level": "Advanced"
  }
 ]
