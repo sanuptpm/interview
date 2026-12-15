@@ -1,0 +1,106 @@
+[
+ {
+  "title": "How will you upload a 1 GB PDF file to an S3 bucket?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Explain your recent GenAI project (project description).",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Explain the data ingestion pipeline of your RAG project.",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you handle different data formats (PDF, Word, HTML, CSV, JSON, images)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Explain the chunking strategy you used in your project.",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Explain the orchestration of your GenAI project on AWS.",
+  "level": "Advanced"
+ },
+ {
+  "title": "How have you set up the data loader on AWS?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which embedding model did you use for your RAG pipeline, and how do you choose one?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do asynchronous functions work? How do you use asyncio in a GenAI app?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does your code get deployed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you protect the model from hallucinating or answering outside your domain?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How does tool calling (function calling) work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which Python packages do you use for PDF parsing and web crawling?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is MCP (Model Context Protocol)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you design a PostgreSQL schema for vector storage with pgvector?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you containerize and deploy a GenAI app with Docker?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does Generative AI work?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do Large Language Models (LLMs) work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the bias-variance tradeoff?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What evaluation methods do you use for ML models and LLM/RAG applications?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you evaluate models with precision, recall and F1?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is RAG, and how is it different from asking ChatGPT directly?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between lexical search and semantic search?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Will BM25 retrieve semantically similar queries effectively?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you improve fact retrieval in a RAG pipeline?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you prevent hallucination in LLMs in general?",
+  "level": "Intermediate"
+ }
+]

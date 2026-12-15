@@ -59,7 +59,8 @@ export function QuestionCard({ number, q, a, code, output, tryKind, language, wr
 // language: highlight.js language for the examples, or a function item => language.
 // topics: sub-topic order (see src/pages/topics/).
 // wrapOutput: wrap long output lines (e.g. compiler errors) instead of scrolling sideways.
-function QuestionPage({ title, intro, questions, tryKind, language, topics, wrapOutput }) {
+// inOrder: show questions in the order of `topics`, not grouped by level.
+function QuestionPage({ title, intro, questions, tryKind, language, topics, wrapOutput, inOrder }) {
   return (
     <div className="p-2">
       <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
@@ -70,6 +71,7 @@ function QuestionPage({ title, intro, questions, tryKind, language, topics, wrap
       <LevelSections
         questions={questions}
         topics={topics}
+        inOrder={inOrder}
         renderItem={(item, number) => (
           <QuestionCard
             key={item.q}

@@ -63,9 +63,11 @@ function Contents({ groups, idPrefix, showLevels }) {
 // Level sections with related questions grouped under sub-topic headings, plus a
 // contents sidebar (a dropdown on small screens). renderItem(item, number) draws a card.
 // showLevels=false hides the level headings (for lists that are all one level).
+// inOrder: keep the order of `topics` instead of splitting by level (implies no level headings).
 // A search box filters the questions; pass `query` to control it from the page instead
 // (e.g. one search box for several sections), which hides the built-in box.
-function LevelSections({ questions, renderItem, idPrefix = '', topics = [], showLevels = true, query }) {
+function LevelSections({ questions, renderItem, idPrefix = '', topics = [], showLevels: levelHeadings = true, inOrder = false, query }) {
+  const showLevels = levelHeadings && !inOrder
   const [ownQuery, setOwnQuery] = useState('')
   const [onlyMarked, setOnlyMarked] = useState(false)
   const highlights = useAllHighlights()
@@ -78,7 +80,7 @@ function LevelSections({ questions, renderItem, idPrefix = '', topics = [], show
   // whatever the search box or the "Highlighted only" filter shows right now
   const printMode = usePrintMode()
 
-  let groups = groupByLevel(questions, topics)
+  let groups = groupByLevel(questions, topics, { inOrder })
   if (!printMode) groups = filterGroups(groups, search)
   if (printMode === 'marked' || (!printMode && showMarkedOnly)) groups = keepItems(groups, isMarked)
   const matches = groups.reduce((sum, group) => sum + group.count, 0)

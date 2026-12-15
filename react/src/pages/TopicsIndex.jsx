@@ -9,6 +9,7 @@ import reactTopics from './topics/reactTopics.js'
 import angularTopics from './topics/angularTopics.js'
 import pythonTopics from './topics/pythonTopics.js'
 import aiMlTopics from './topics/aiMlTopics.js'
+import genaiTopics from './topics/genaiTopics.js'
 import fastapiTopics from './topics/fastapiTopics.js'
 import databaseTopics from './topics/databaseTopics.js'
 import gitTopics from './topics/gitTopics.js'
@@ -18,6 +19,7 @@ import awsTopics from './topics/awsTopics.js'
 // Every question page and its sub-topic lists. `prefix` matches the idPrefix the
 // page uses for its anchors (the JavaScript page has two lists).
 const pages = [
+  { title: 'GenAI & RAG', path: '/genai-rag-questions', lists: [{ prefix: '', topics: genaiTopics }] },
   { title: 'CSS', path: '/css-questions', lists: [{ prefix: '', topics: cssTopics }] },
   {
     title: 'JavaScript',

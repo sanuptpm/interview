@@ -37,6 +37,7 @@ const GitQuestions = lazy(() => import('./pages/GitQuestions.jsx'))
 const DockerQuestions = lazy(() => import('./pages/DockerQuestions.jsx'))
 const AwsQuestions = lazy(() => import('./pages/AwsQuestions.jsx'))
 const AiMlQuestions = lazy(() => import('./pages/AiMlQuestions.jsx'))
+const GenAiQuestions = lazy(() => import('./pages/GenAiQuestions.jsx'))
 
 // Add each new page here: it shows up on the home page and gets its own route.
 // group: 'questions' (interview Q&A) or 'program' (coding program with its code shown).
@@ -114,6 +115,15 @@ const programs = [
       { name: 'zustandQuery/PostList.jsx', code: zqListSource, sandpack: '/zustandQuery/PostList.js' },
       { name: 'ZustandQuery.jsx (App)', code: zqAppSource, sandpack: '/App.js' },
     ],
+  },
+  {
+    path: '/genai-rag-questions',
+    group: 'questions',
+    badge: 'GenAI',
+    badgeColor: 'bg-fuchsia-50 text-fuchsia-700',
+    title: 'GenAI & RAG Interview Questions',
+    description: 'RAG pipelines, ingestion, chunking, pgvector, tool calling, MCP, hallucination and evaluation.',
+    component: GenAiQuestions,
   },
   {
     path: '/css-questions',

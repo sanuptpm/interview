@@ -18,7 +18,9 @@ export const slug = (text) =>
 // Every question gets its running number (Q1, Q2, ...) and every sub-group an id;
 // the first time a topic appears on the page it also gets `anchor` = slug(topic),
 // which the Index page links to.
-export function groupByLevel(questions, topics = []) {
+// inOrder: put every question in one group in the order of `topics` (no Basics /
+// Intermediate / Advanced split), for pages that follow a given question list.
+export function groupByLevel(questions, topics = [], { inOrder = false } = {}) {
   const place = new Map()
   topics.forEach((group, topicIndex) =>
     group.questions.forEach((title) => place.set(title, { topicIndex, topic: group.topic }))
@@ -27,11 +29,11 @@ export function groupByLevel(questions, topics = []) {
   let number = 0
   const seenTopics = new Set()
 
-  return LEVELS.map((level) => {
+  return (inOrder ? ['All'] : LEVELS).map((level) => {
     const levelId = slug(level)
     const items = questions
       .map((item, index) => ({ item, index, ...(place.get(titleOf(item)) || {}) }))
-      .filter(({ item }) => (item.level || 'Basics') === level)
+      .filter(({ item }) => inOrder || (item.level || 'Basics') === level)
       .sort((a, b) => (a.topicIndex ?? Infinity) - (b.topicIndex ?? Infinity) || a.index - b.index)
 
     // Consecutive items with the same topic form one sub-group
