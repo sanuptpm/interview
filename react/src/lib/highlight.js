@@ -10,6 +10,7 @@ import bash from 'highlight.js/lib/languages/bash'
 import dockerfile from 'highlight.js/lib/languages/dockerfile'
 import yaml from 'highlight.js/lib/languages/yaml'
 import json from 'highlight.js/lib/languages/json'
+import plaintext from 'highlight.js/lib/languages/plaintext'
 import './codeTheme.css'
 
 // Only the languages used on the site are registered, to keep the bundle small.
@@ -25,6 +26,7 @@ hljs.registerLanguage('bash', bash)
 hljs.registerLanguage('dockerfile', dockerfile)
 hljs.registerLanguage('yaml', yaml)
 hljs.registerLanguage('json', json)
+hljs.registerLanguage('plaintext', plaintext) // diagrams and plain-text examples
 
 // Returns highlighted HTML for the code. `language` can be one language name,
 // or a list of candidates (e.g. ['dockerfile', 'yaml', 'bash']) to pick the best match.
