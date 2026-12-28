@@ -1,0 +1,830 @@
+## Getting started with Java
+=== Basics | What is Java, and what are its main features?
+Java is a high-level, object-oriented, statically typed language. Its main features are platform independence (the same compiled code runs on Windows, Mac and Linux), automatic memory management with a garbage collector, strong type checking at compile time, and built-in multithreading. It is mostly used for backend systems, enterprise applications and Android.
+---
+public class Main {
+    public static void main(String[] args) {
+        String name = "Java";     // the type is written before the name
+        int year = 1995;
+        System.out.println(name + " was released in " + year);
+    }
+}
+=== Basics | I know JavaScript or Python. What is different in Java?
+Java is statically typed, so every variable has a fixed type that is checked before the program runs. Code is compiled first, all code lives inside classes, statements end with a semicolon and blocks use curly braces. Java also uses real threads for parallel work, where JavaScript mainly uses an event loop. The ideas I already know, like loops, functions, classes, maps and lambdas, are the same; mostly the syntax changes.
+---
+import java.util.*;
+
+public class Main {
+    // JS: function add(a, b)   Python: def add(a, b)
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int count = 5;                              // JS: let count = 5
+        // count = "five";                          // compile error in Java
+        List<String> names = List.of("Anu", "Ravi"); // JS: ["Anu", "Ravi"]
+
+        for (String n : names) {                    // JS: for (const n of names)
+            System.out.println("Hello " + n);       // JS: console.log
+        }
+        System.out.println(add(count, 10));
+    }
+}
+=== Basics | What is the difference between JDK, JRE and JVM?
+The JVM (Java Virtual Machine) runs the compiled bytecode. The JRE (Java Runtime Environment) is the JVM plus the standard libraries, so it is enough to run a Java program. The JDK (Java Development Kit) is the JRE plus developer tools like the javac compiler and the debugger, so I need it to write programs. In short: JDK contains JRE, and JRE contains JVM.
+---
+public class Main {
+    public static void main(String[] args) {
+        // JDK:  javac Main.java  -> creates Main.class (bytecode)
+        // JVM:  java Main        -> runs the bytecode
+        String version = System.getProperty("java.specification.version");
+        System.out.println("Running on Java " + version);
+    }
+}
+=== Basics | Why is Java called platform independent?
+The Java compiler does not produce machine code for one operating system. It produces bytecode in a .class file, and any machine that has a JVM can run that bytecode. This is called "write once, run anywhere". The bytecode is platform independent, but the JVM itself is platform dependent, because each operating system needs its own JVM.
+---
+public class Main {
+    public static void main(String[] args) {
+        // Main.java --javac--> Main.class (bytecode) --JVM--> machine code
+        // The same Main.class runs on Windows, Mac and Linux.
+        System.out.println("Same bytecode, any OS");
+    }
+}
+=== Basics | Explain public static void main(String[] args).
+This is the method where a Java program starts. public means the JVM can call it from outside the class, static means it can be called without creating an object, and void means it returns nothing. main is the name the JVM looks for, and String[] args holds the command-line arguments.
+---
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Program starts here");
+        // java Main hello world  ->  args = ["hello", "world"]
+        System.out.println("Arguments passed: " + args.length);
+    }
+}
+=== Basics | What is a package, and what does import do?
+A package is a folder-like group of related classes, similar to a module in JavaScript or Python. It avoids name clashes and keeps code organised. import lets me use a class by its short name instead of its full name. Classes in java.lang, like String and Math, are imported automatically.
+---
+import java.util.ArrayList;   // one class; java.util.* would import them all
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<String> a = new ArrayList<>();
+        a.add("short name");
+
+        // without import I must write the full name
+        java.util.LinkedList<String> b = new java.util.LinkedList<>();
+        b.add("full name");
+
+        System.out.println(a + " " + b);
+    }
+}
+
+## Variables, types & operators
+=== Basics | What are the primitive data types in Java?
+Java has 8 primitive types: byte, short, int and long for whole numbers, float and double for decimals, char for one character, and boolean for true or false. I mostly use int, long, double and boolean. Everything else, like String, arrays and my own classes, is a reference type, which means the variable holds a reference to an object.
+---
+public class Main {
+    public static void main(String[] args) {
+        int age = 30;
+        long population = 8_000_000_000L;  // L for long
+        double price = 99.5;
+        float rate = 4.5f;                 // f for float
+        char grade = 'A';                  // single quotes
+        boolean active = true;
+
+        System.out.println(age + " " + population + " " + price);
+        System.out.println(rate + " " + grade + " " + active);
+        System.out.println("int max: " + Integer.MAX_VALUE);
+    }
+}
+=== Basics | What is the difference between primitive types and wrapper classes?
+A primitive like int stores the value directly and can't be null. A wrapper class like Integer is an object around that value, so it can be null and has useful methods. Collections can only hold objects, so I write List<Integer> and not List<int>. Each primitive has a wrapper: int has Integer, double has Double, char has Character, and so on.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int a = 10;            // primitive
+        Integer b = null;      // object, can be null
+
+        List<Integer> nums = new ArrayList<>();  // List<int> is not allowed
+        nums.add(a);
+
+        System.out.println(b + " " + nums);
+        System.out.println(Integer.parseInt("42") + 1);   // String -> int
+    }
+}
+=== Intermediate | What is autoboxing and unboxing?
+Autoboxing is when Java automatically converts a primitive to its wrapper, like int to Integer. Unboxing is the opposite. It is convenient, but unboxing a null throws a NullPointerException. Also, wrappers should be compared with equals(), because == compares references: small Integers from -128 to 127 are cached, so == can look correct and then fail for bigger numbers.
+---
+public class Main {
+    public static void main(String[] args) {
+        Integer boxed = 5;     // autoboxing
+        int plain = boxed;     // unboxing
+        System.out.println(boxed + plain);
+
+        Integer a = 127, b = 127;
+        Integer x = 1000, y = 1000;
+        System.out.println(a == b);        // true: cached object
+        System.out.println(x == y);        // false: different objects
+        System.out.println(x.equals(y));   // correct way
+
+        Integer empty = null;
+        try {
+            int n = empty;
+        } catch (NullPointerException e) {
+            System.out.println("Cannot unbox null");
+        }
+    }
+}
+=== Basics | What is type casting in Java?
+Casting converts a value from one type to another. Widening, from a smaller to a bigger type like int to double, is automatic. Narrowing, like double to int, can lose data, so I must write the cast myself. Casting a double to an int cuts off the decimal part, it does not round.
+---
+public class Main {
+    public static void main(String[] args) {
+        int i = 10;
+        double d = i;            // widening: automatic
+        int cut = (int) 9.99;    // narrowing: needs a cast
+
+        System.out.println(d);
+        System.out.println(cut);
+        System.out.println(Math.round(9.99));
+        System.out.println(7 / 2);           // int / int = int
+        System.out.println((double) 7 / 2);  // now decimal
+        System.out.println((char) 65);
+    }
+}
+=== Basics | What is the difference between == and equals()?
+For primitives, == compares the values. For objects, == checks if both variables point to the same object in memory, while equals() compares the content, if the class overrides it like String does. So for Strings and other objects I use equals(). This is different from JavaScript, where === works for comparing strings.
+---
+public class Main {
+    public static void main(String[] args) {
+        String a = new String("java");
+        String b = new String("java");
+
+        System.out.println(a == b);       // different objects
+        System.out.println(a.equals(b));  // same text
+        System.out.println(5 == 5);       // primitives: values
+    }
+}
+=== Basics | What are local, instance and static variables?
+A local variable is declared inside a method and exists only while the method runs; it has no default value, so I must set it before using it. An instance variable belongs to each object, so every object has its own copy. A static variable belongs to the class and is shared by all objects. Instance and static variables get default values such as 0, false or null.
+---
+public class Main {
+    static int total = 0;   // static: one shared copy
+    String name;            // instance: one per object
+
+    Main(String name) {
+        this.name = name;
+        total++;
+    }
+
+    public static void main(String[] args) {
+        String message = "Count: ";      // local variable
+        Main a = new Main("Anu");
+        Main b = new Main("Ravi");
+        System.out.println(a.name + ", " + b.name);
+        System.out.println(message + total);
+    }
+}
+=== Intermediate | What is the var keyword?
+var, added in Java 10, lets the compiler work out the type of a local variable from its value. It is not dynamic typing like in JavaScript: the type is fixed at compile time and can't change. It only works for local variables that get a value on the same line, not for fields, method parameters or return types.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        var name = "Anu";                       // String
+        var scores = new ArrayList<Integer>();  // ArrayList<Integer>
+        scores.add(90);
+
+        // name = 5;     // compile error: name is a String
+        // var x;        // compile error: no value to infer from
+        System.out.println(name.toUpperCase() + " " + scores);
+    }
+}
+
+## Control flow, methods & arrays
+=== Basics | How do if, switch and the ternary operator work in Java?
+if and else work like in JavaScript, but the condition must be a real boolean; there are no truthy or falsy values. The ternary operator is a short if-else that returns a value. For many fixed choices I use switch. The newer arrow form can return a value and does not need break.
+---
+public class Main {
+    public static void main(String[] args) {
+        int marks = 72;
+        if (marks >= 80) {
+            System.out.println("Distinction");
+        } else if (marks >= 50) {
+            System.out.println("Pass");
+        } else {
+            System.out.println("Fail");
+        }
+
+        String result = marks >= 50 ? "OK" : "Retry";
+
+        String day = "SUN";
+        String type = switch (day) {
+            case "SAT", "SUN" -> "Weekend";
+            default -> "Weekday";
+        };
+        System.out.println(result + " " + type);
+    }
+}
+=== Basics | What loops does Java have?
+Java has for, while, do-while and the enhanced for loop, also called for-each. I use for when I need the index, for-each to read every item, and while when I don't know how many times it will run. do-while always runs at least once because the condition is checked at the end. break stops a loop and continue skips to the next round.
+---
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) System.out.print(i + " ");
+        System.out.println();
+
+        for (String s : new String[]{"a", "b"}) System.out.print(s + " ");
+        System.out.println();
+
+        int n = 3;
+        while (n > 0) System.out.print(n-- + " ");
+        System.out.println();
+
+        do {
+            System.out.println("runs once");
+        } while (false);
+    }
+}
+=== Basics | How do arrays work in Java?
+An array stores a fixed number of items of the same type. Its size can't change after it is created, so if I need to add or remove items I use an ArrayList. I read the size with .length, which is a field, not a method. Using an index outside the array throws ArrayIndexOutOfBoundsException.
+---
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums = {30, 10, 20};
+        int[] empty = new int[3];          // filled with 0
+
+        Arrays.sort(nums);
+        System.out.println(Arrays.toString(nums));
+        System.out.println(Arrays.toString(empty));
+        System.out.println(nums.length);
+
+        int[][] grid = {{1, 2}, {3, 4}};   // 2D array
+        System.out.println(grid[1][0]);
+
+        try {
+            nums[5] = 1;
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+=== Basics | How do you write a method in Java?
+A method has an access modifier, a return type, a name and typed parameters. If it returns nothing, the return type is void. A static method is called on the class, and a non-static method needs an object. Java has no default parameter values like JavaScript or Python, so I use method overloading instead.
+---
+public class Main {
+    static int square(int n) {          // returns an int
+        return n * n;
+    }
+
+    static void greet(String name) {    // returns nothing
+        System.out.println("Hi " + name);
+    }
+
+    static void greet() {               // acts like a default value
+        greet("guest");
+    }
+
+    static int sum(int... nums) {       // varargs: like ...nums in JS
+        int total = 0;
+        for (int n : nums) total += n;
+        return total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(square(4));
+        greet("Anu");
+        greet();
+        System.out.println(sum(1, 2, 3));
+    }
+}
+=== Intermediate | Is Java pass by value or pass by reference?
+Java is always pass by value. For a primitive, the method gets a copy of the value. For an object, the method gets a copy of the reference, so it can change the contents of the same object, but if it assigns a new object to the parameter, the caller does not see it.
+---
+import java.util.*;
+
+public class Main {
+    static void change(int n) { n = 100; }
+    static void addItem(List<String> list) { list.add("new"); }
+    static void replace(List<String> list) { list = new ArrayList<>(); }
+
+    public static void main(String[] args) {
+        int n = 5;
+        change(n);
+        System.out.println(n);        // unchanged
+
+        List<String> items = new ArrayList<>(List.of("old"));
+        addItem(items);
+        System.out.println(items);    // same object was changed
+        replace(items);
+        System.out.println(items);    // caller still has the old list
+    }
+}
+
+## Strings
+=== Basics | Why is String immutable in Java?
+A String object can't be changed after it is created; methods like toUpperCase() return a new String. This makes strings safe to share between threads, safe as HashMap keys, and safe for things like file paths and URLs. It also lets Java reuse the same string in the String pool to save memory.
+---
+public class Main {
+    public static void main(String[] args) {
+        String s = "hello";
+        s.toUpperCase();              // result is ignored
+        System.out.println(s);        // still hello
+
+        s = s.toUpperCase();          // s points to a new String
+        System.out.println(s);
+    }
+}
+=== Intermediate | What is the String pool?
+The String pool is a special area in the heap where Java keeps string literals. If I write the same literal twice, both variables point to the same object. new String("...") always creates a separate object outside the pool. intern() returns the pooled version. This is why == sometimes works on strings, but I should still always use equals().
+---
+public class Main {
+    public static void main(String[] args) {
+        String a = "java";
+        String b = "java";
+        String c = new String("java");
+
+        System.out.println(a == b);            // same pooled object
+        System.out.println(a == c);            // c is a new object
+        System.out.println(a == c.intern());   // pooled version
+        System.out.println(a.equals(c));       // always use this
+    }
+}
+=== Basics | What is the difference between String, StringBuilder and StringBuffer?
+String is immutable, so joining strings in a loop creates many objects. StringBuilder is mutable and fast, so I use it to build text in a loop. StringBuffer is the same as StringBuilder but its methods are synchronized, so it is thread safe and slower. In practice I use String for fixed text and StringBuilder for building.
+---
+public class Main {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= 3; i++) {
+            sb.append("item").append(i).append(" ");
+        }
+        System.out.println(sb.toString().trim());
+
+        System.out.println(new StringBuilder("java").reverse());
+    }
+}
+=== Basics | Which String methods do you use most?
+I use length(), charAt(), substring(), indexOf(), contains(), replace(), split(), trim() and toUpperCase(). isBlank() checks for empty or only spaces, and String.join() joins items. For formatted text I use String.format() with %s for strings, %d for whole numbers and %.2f for two decimals.
+---
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "  Hello Java  ".trim();
+        System.out.println(s.length() + " " + s.charAt(0));
+        System.out.println(s.substring(0, 5));
+        System.out.println(s.contains("Java") + " " + s.indexOf("Java"));
+        System.out.println(s.replace("Java", "World"));
+        System.out.println(Arrays.toString("a,b,c".split(",")));
+        System.out.println(String.join("-", "x", "y"));
+        System.out.println(String.format("%s costs %.2f", "Tea", 12.5));
+    }
+}
+
+## OOP: classes & objects
+=== Basics | What are the four pillars of OOP?
+They are encapsulation, inheritance, polymorphism and abstraction. Encapsulation keeps data private and gives access through methods. Inheritance lets a class reuse another class. Polymorphism means the same method call behaves differently for different objects. Abstraction shows what an object does and hides how it does it.
+---
+abstract class Shape {                       // abstraction
+    private final String name;               // encapsulation
+    Shape(String name) { this.name = name; }
+    String getName() { return name; }
+    abstract double area();
+}
+
+class Square extends Shape {                 // inheritance
+    double side;
+    Square(double side) { super("Square"); this.side = side; }
+    double area() { return side * side; }
+}
+
+class Circle extends Shape {
+    double r;
+    Circle(double r) { super("Circle"); this.r = r; }
+    double area() { return Math.PI * r * r; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = {new Square(2), new Circle(1)};
+        for (Shape s : shapes) {             // polymorphism
+            System.out.printf("%s %.2f%n", s.getName(), s.area());
+        }
+    }
+}
+=== Basics | What is the difference between a class and an object?
+A class is a blueprint that describes the data (fields) and behaviour (methods). An object is a real instance of that class, created with the new keyword, and it takes memory on the heap. From one class I can create many objects, each with its own field values.
+---
+class Car {
+    String brand;
+    int speed;
+
+    void accelerate() { speed += 10; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car a = new Car();
+        a.brand = "Tata";
+        a.accelerate();
+
+        Car b = new Car();
+        b.brand = "Honda";
+
+        System.out.println(a.brand + " " + a.speed);
+        System.out.println(b.brand + " " + b.speed);
+    }
+}
+=== Basics | What is a constructor, and what types are there?
+A constructor is a special method that runs when I create an object, and it sets the starting values. It has the same name as the class and no return type. If I write none, Java adds a default no-argument constructor. I can have several constructors with different parameters, and one can call another with this(...).
+---
+class User {
+    String name;
+    int age;
+
+    User() {                       // no-argument constructor
+        this("Guest", 0);          // calls the other constructor
+    }
+
+    User(String name, int age) {   // parameterized constructor
+        this.name = name;
+        this.age = age;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        User a = new User();
+        User b = new User("Anu", 28);
+        System.out.println(a.name + " " + a.age);
+        System.out.println(b.name + " " + b.age);
+    }
+}
+=== Basics | What is encapsulation, and why do we use getters and setters?
+Encapsulation means keeping the fields private and allowing access only through methods. This lets the class check values before saving them and change its internals later without breaking other code. For example, a bank account can stop someone from setting a negative balance.
+---
+class Account {
+    private double balance;       // not reachable from outside
+
+    public double getBalance() { return balance; }
+
+    public void deposit(double amount) {
+        if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");
+        balance += amount;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Account acc = new Account();
+        acc.deposit(500);
+        // acc.balance = -1;      // compile error: private
+        System.out.println(acc.getBalance());
+        try {
+            acc.deposit(-10);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+=== Basics | What are the access modifiers in Java?
+private is visible only inside the same class. Default, with no keyword, is visible inside the same package. protected is visible in the same package and also in subclasses in other packages. public is visible everywhere. I start with private and open it up only when needed.
+---
+class Employee {
+    private double salary = 50000;   // this class only
+    String team = "Web";             // same package (default)
+    protected int id = 7;            // package + subclasses
+    public String name = "Anu";      // everywhere
+
+    public double getSalary() { return salary; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Employee e = new Employee();
+        System.out.println(e.name + " " + e.id + " " + e.team);
+        // e.salary                  // compile error: private
+        System.out.println(e.getSalary());
+    }
+}
+=== Basics | What is the difference between this and super?
+this refers to the current object, and super refers to the parent class part of it. I use this.name to tell a field apart from a parameter with the same name, and super.method() to call the parent's version. this() calls another constructor of the same class and super() calls the parent's constructor; before Java 25 that call must be the first line.
+---
+class Animal {
+    String name;
+    Animal(String name) { this.name = name; }
+    String info() { return "Animal " + name; }
+}
+
+class Dog extends Animal {
+    String breed;
+    Dog(String name, String breed) {
+        super(name);            // parent constructor
+        this.breed = breed;     // field = parameter
+    }
+    String info() { return super.info() + ", breed " + breed; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Dog("Tommy", "Beagle").info());
+    }
+}
+=== Basics | What does the static keyword mean?
+static means the member belongs to the class and not to an object. A static field is shared by all objects, and a static method can be called with the class name, like Math.max(). A static method can't use this or instance fields directly, because there may be no object. A static block runs once when the class is loaded.
+---
+class Counter {
+    static int count;
+    static { System.out.println("class loaded"); }
+
+    Counter() { count++; }
+    static int getCount() { return count; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Counter();
+        new Counter();
+        System.out.println(Counter.getCount());   // no object needed
+        System.out.println(Math.max(3, 9));
+    }
+}
+=== Basics | What does the final keyword do?
+final stops something from changing. A final variable can be assigned only once, a final method can't be overridden, and a final class, like String, can't be extended. A final reference can't point to another object, but the object's content can still change, just like const in JavaScript.
+---
+import java.util.*;
+
+public class Main {
+    static final double TAX = 0.18;      // constant
+
+    public static void main(String[] args) {
+        final List<String> list = new ArrayList<>();
+        list.add("allowed");             // content can change
+        // list = new ArrayList<>();     // compile error
+        // TAX = 0.2;                    // compile error
+        System.out.println(list + " " + TAX);
+    }
+}
+=== Intermediate | What is the difference between final, finally and finalize()?
+They only look similar. final is a keyword that stops changes to a variable, method or class. finally is a block after try-catch that runs whether or not there was an exception, used for cleanup. finalize() was a method the garbage collector could call before removing an object; it is deprecated and should not be used. I use try-with-resources instead.
+---
+public class Main {
+    static int divide(int a, int b) {
+        final int fallback = -1;           // final: can't reassign
+        try {
+            return a / b;
+        } catch (ArithmeticException e) {
+            return fallback;
+        } finally {                        // finally: always runs
+            System.out.println("cleanup");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(divide(10, 2));
+        System.out.println(divide(10, 0));
+    }
+}
+=== Intermediate | Why must you override hashCode() when you override equals()?
+The rule is that if two objects are equal, they must have the same hash code. HashMap and HashSet first use hashCode() to find the bucket and then equals() to compare. If I override only equals(), two equal objects can land in different buckets, so a HashSet can store duplicates and a HashMap may not find my key.
+---
+import java.util.*;
+
+class Point {
+    final int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Point p)) return false;
+        return x == p.x && y == p.y;
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(x, y); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Set<Point> set = new HashSet<>();
+        set.add(new Point(1, 2));
+        set.add(new Point(1, 2));       // duplicate is ignored
+        System.out.println(set.size());
+        System.out.println(set.contains(new Point(1, 2)));
+    }
+}
+=== Intermediate | How do you create an immutable class?
+I make the class final, make all fields private and final, set them only in the constructor, and don't write setters. If a field is a mutable object like a List, I make a copy when it comes in, so outside code can't change it. Immutable objects are simple and thread safe. For plain data, a record gives me most of this for free.
+---
+import java.util.*;
+
+final class Team {
+    private final String name;
+    private final List<String> members;
+
+    Team(String name, List<String> members) {
+        this.name = name;
+        this.members = List.copyOf(members);   // unmodifiable copy
+    }
+    String getName() { return name; }
+    List<String> getMembers() { return members; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of("Anu"));
+        Team team = new Team("Web", list);
+        list.add("Hacker");                    // does not affect team
+        System.out.println(team.getMembers());
+        try {
+            team.getMembers().add("X");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Cannot modify");
+        }
+    }
+}
+
+## OOP: inheritance, polymorphism & interfaces
+=== Basics | What is inheritance in Java?
+Inheritance lets a child class reuse the fields and methods of a parent class with the extends keyword. It models an "is a" relationship, like a Manager is an Employee. A Java class can extend only one class, but it can implement many interfaces. Every class finally inherits from Object.
+---
+class Employee {
+    String name;
+    Employee(String name) { this.name = name; }
+    void work() { System.out.println(name + " is working"); }
+}
+
+class Manager extends Employee {
+    Manager(String name) { super(name); }
+    void approve() { System.out.println(name + " approved leave"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager("Anu");
+        m.work();       // inherited
+        m.approve();    // its own
+        System.out.println(m instanceof Employee);
+    }
+}
+=== Basics | What is the difference between method overloading and overriding?
+Overloading means the same method name with different parameters, usually in the same class, and the compiler picks which one to call. Overriding means a child class gives its own version of a parent method with the same name and parameters, and it is picked at runtime based on the real object. I add @Override so the compiler checks that I really am overriding.
+---
+class Printer {
+    void print(int n) { System.out.println("int " + n); }
+    void print(String s) { System.out.println("text " + s); }   // overloading
+}
+
+class ColorPrinter extends Printer {
+    @Override
+    void print(String s) { System.out.println("color " + s); }  // overriding
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Printer p = new ColorPrinter();
+        p.print(5);
+        p.print("hi");
+    }
+}
+=== Basics | What is polymorphism?
+Polymorphism means one name with many forms. Compile-time polymorphism is method overloading. Runtime polymorphism is method overriding: a parent-type variable can hold any child object, and Java calls the child's version of the method. This lets me add new types without changing the code that uses them.
+---
+class Payment {
+    void pay(int amount) { System.out.println("Paying " + amount); }
+}
+class Card extends Payment {
+    @Override void pay(int amount) { System.out.println("Card: " + amount); }
+}
+class Upi extends Payment {
+    @Override void pay(int amount) { System.out.println("UPI: " + amount); }
+}
+
+public class Main {
+    static void checkout(Payment p) { p.pay(100); }   // works for any Payment
+
+    public static void main(String[] args) {
+        checkout(new Card());
+        checkout(new Upi());
+    }
+}
+=== Basics | What is the difference between an abstract class and an interface?
+An abstract class can have fields, constructors, and both finished and abstract methods, and a class can extend only one. An interface is a contract that says what a class can do; its fields are constants, and a class can implement many. I use an abstract class to share common code between related classes, and an interface to give the same ability to unrelated classes.
+---
+interface Flyable { void fly(); }
+interface Swimmable { void swim(); }
+
+abstract class Bird {
+    String name;
+    Bird(String name) { this.name = name; }
+    void eat() { System.out.println(name + " eats"); }  // shared code
+    abstract void sound();                              // child must write
+}
+
+class Duck extends Bird implements Flyable, Swimmable {
+    Duck() { super("Duck"); }
+    void sound() { System.out.println("Quack"); }
+    public void fly() { System.out.println("flies"); }
+    public void swim() { System.out.println("swims"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Duck d = new Duck();
+        d.eat();
+        d.sound();
+        d.fly();
+        d.swim();
+    }
+}
+=== Intermediate | What are default and static methods in an interface?
+Since Java 8, an interface can have methods with a body. A default method is inherited by every class that implements the interface, so new methods can be added without breaking old classes. A static method belongs to the interface itself and is called with the interface name.
+---
+interface Notifier {
+    void send(String msg);                       // must be implemented
+
+    default void sendTwice(String msg) {         // optional to override
+        send(msg);
+        send(msg);
+    }
+
+    static boolean isValid(String msg) {         // Notifier.isValid(...)
+        return msg != null && !msg.isBlank();
+    }
+}
+
+class EmailNotifier implements Notifier {
+    public void send(String msg) { System.out.println("Email: " + msg); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new EmailNotifier().sendTwice("Hi");
+        System.out.println(Notifier.isValid("  "));
+    }
+}
+=== Intermediate | Why does Java not support multiple inheritance with classes?
+Because of the diamond problem. If two parent classes have the same method and a child extends both, Java would not know which one to use. So a class can extend only one class. A class can still implement many interfaces, and if two interfaces have the same default method, the compiler forces me to override it and choose.
+---
+interface A { default String hello() { return "A"; } }
+interface B { default String hello() { return "B"; } }
+
+class C implements A, B {
+    @Override
+    public String hello() {                 // required: resolves the clash
+        return A.super.hello() + B.super.hello();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new C().hello());
+    }
+}
+=== Intermediate | Can you override a static or private method?
+No. A static method belongs to the class, so writing the same method in the child only hides the parent's version, and the call depends on the variable's type and not the real object. A private method is not visible to the child at all, so the child's method is simply a new one. A final method also can't be overridden.
+---
+class Parent {
+    static String type() { return "Parent static"; }
+    String name() { return "Parent"; }
+}
+class Child extends Parent {
+    static String type() { return "Child static"; }     // hides
+    @Override String name() { return "Child"; }         // overrides
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        System.out.println(p.name());        // real object: Child
+        System.out.println(Parent.type());   // chosen by class name
+        System.out.println(Child.type());
+    }
+}
+=== Intermediate | What is composition, and when is it better than inheritance?
+Composition means a class has another object as a field and uses it, a "has a" relationship, like a Car has an Engine. Inheritance is an "is a" relationship. I prefer composition when I only want to reuse behaviour, because the classes are less tightly connected and I can swap the part easily, for example in tests.
+---
+interface Engine { String start(); }
+class PetrolEngine implements Engine { public String start() { return "Petrol engine on"; } }
+class ElectricEngine implements Engine { public String start() { return "Motor on"; } }
+
+class Car {
+    private final Engine engine;              // Car HAS an Engine
+    Car(Engine engine) { this.engine = engine; }
+    void drive() { System.out.println(engine.start() + ", driving"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Car(new PetrolEngine()).drive();
+        new Car(new ElectricEngine()).drive();
+    }
+}

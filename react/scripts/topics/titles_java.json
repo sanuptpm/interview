@@ -1,0 +1,374 @@
+[
+ {
+  "title": "What is Java, and what are its main features?",
+  "level": "Basics"
+ },
+ {
+  "title": "I know JavaScript or Python. What is different in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between JDK, JRE and JVM?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why is Java called platform independent?",
+  "level": "Basics"
+ },
+ {
+  "title": "Explain public static void main(String[] args).",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a package, and what does import do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the primitive data types in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between primitive types and wrapper classes?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is autoboxing and unboxing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is type casting in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between == and equals()?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are local, instance and static variables?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the var keyword?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do if, switch and the ternary operator work in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What loops does Java have?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do arrays work in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you write a method in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "Is Java pass by value or pass by reference?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is String immutable in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the String pool?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between String, StringBuilder and StringBuffer?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which String methods do you use most?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the four pillars of OOP?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between a class and an object?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a constructor, and what types are there?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is encapsulation, and why do we use getters and setters?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the access modifiers in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between this and super?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the static keyword mean?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the final keyword do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between final, finally and finalize()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why must you override hashCode() when you override equals()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you create an immutable class?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is inheritance in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between method overloading and overriding?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is polymorphism?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between an abstract class and an interface?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are default and static methods in an interface?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does Java not support multiple inheritance with classes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Can you override a static or private method?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is composition, and when is it better than inheritance?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does exception handling work in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between checked and unchecked exceptions?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between throw and throws?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you create a custom exception?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is try-with-resources?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a NullPointerException, and how do you avoid it?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Error and Exception?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the Java Collections Framework?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you add, read, update and remove items in an ArrayList?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between an array and an ArrayList?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between ArrayList and LinkedList?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between List, Set and Map?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between HashMap, LinkedHashMap and TreeMap?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does HashMap work internally?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between HashMap, Hashtable and ConcurrentHashMap?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Comparable and Comparator?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a ConcurrentModificationException, and how do you avoid it?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you use a stack and a queue in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are generics, and why do we use them?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between ? extends T and ? super T?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is an enum in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the main features of Java 8?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a lambda expression and a functional interface?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the Stream API?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between map() and flatMap() in streams?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you group data with streams?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Optional, and how do you use it?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a record in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are sealed classes and pattern matching?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between stack and heap memory?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is garbage collection in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Can Java have memory leaks?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What are the class loader and the JIT compiler?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you create a thread in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is synchronization, and why is it needed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is ExecutorService, and how is Callable different from Runnable?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is CompletableFuture?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does volatile do, and how is it different from synchronized?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a deadlock, and how do you prevent it?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you write a thread-safe Singleton?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Reverse a string without using reverse().",
+  "level": "Coding round"
+ },
+ {
+  "title": "Check whether a string is a palindrome.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Count how many times each character appears in a string.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Find the first non-repeating character in a string.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Find the second largest number in an array.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Remove duplicates from a list.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Print the Fibonacci series.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Check whether a number is prime.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Two Sum: find two numbers that add up to a target.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Check whether two strings are anagrams.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Check whether brackets are balanced.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Use streams to find the highest-paid employee in each department.",
+  "level": "Coding round"
+ }
+]
