@@ -31,6 +31,8 @@ const TypeScriptQuestions = lazy(() => import('./pages/TypeScriptQuestions.jsx')
 const ReactQuestions = lazy(() => import('./pages/ReactQuestions.jsx'))
 const AngularQuestions = lazy(() => import('./pages/AngularQuestions.jsx'))
 const PythonQuestions = lazy(() => import('./pages/PythonQuestions.jsx'))
+const JavaQuestions = lazy(() => import('./pages/JavaQuestions.jsx'))
+const SpringQuestions = lazy(() => import('./pages/SpringQuestions.jsx'))
 const FastApiQuestions = lazy(() => import('./pages/FastApiQuestions.jsx'))
 const DatabaseQuestions = lazy(() => import('./pages/DatabaseQuestions.jsx'))
 const GitQuestions = lazy(() => import('./pages/GitQuestions.jsx'))
@@ -169,6 +171,24 @@ const programs = [
     title: 'Angular Interview Questions',
     description: 'Components, signals, RxJS, DI, routing, forms and modern Angular (standalone, @if/@for, zoneless).',
     component: AngularQuestions,
+  },
+  {
+    path: '/java-questions',
+    group: 'questions',
+    badge: 'Java',
+    badgeColor: 'bg-orange-50 text-orange-700',
+    title: 'Java Interview Questions',
+    description: 'Java basics for beginners, OOP, collections, exceptions, streams, threads and coding problems.',
+    component: JavaQuestions,
+  },
+  {
+    path: '/spring-boot-questions',
+    group: 'questions',
+    badge: 'Spring Boot',
+    badgeColor: 'bg-green-50 text-green-700',
+    title: 'Spring Boot Interview Questions',
+    description: 'Spring Boot basics, dependency injection, REST APIs, JPA, security, testing and coding tasks.',
+    component: SpringQuestions,
   },
   {
     path: '/python-questions',

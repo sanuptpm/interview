@@ -1,0 +1,39 @@
+// Hidden from the page: starts the example app, sends the requests and prints the responses.
+class Driver {
+    public static void main(String[] args) throws Exception {
+        var ctx = org.springframework.boot.SpringApplication.run(APP.class, args);
+        String base = "http://localhost:" + ctx.getEnvironment().getProperty("local.server.port");
+        var client = java.net.http.HttpClient.newHttpClient();
+        String token = null;
+        for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of("requests.txt"))) {
+            boolean save = line.endsWith(" =>TOKEN");
+            line = line.replace(" =>TOKEN", "");
+            String[] p = line.split(" ", 3);
+            String extra = p.length > 2 ? p[2] : "", body = null;
+            var req = java.net.http.HttpRequest.newBuilder(java.net.URI.create(base + p[1]));
+            String shown = p[0] + " " + p[1];
+            if (extra.startsWith("{")) {
+                body = extra; req.header("Content-Type", "application/json"); shown += "  " + body;
+            } else if (extra.startsWith("@")) {
+                req.header("Authorization", "Basic " + java.util.Base64.getEncoder().encodeToString(extra.substring(1).getBytes()));
+                shown += "  (login: " + extra.substring(1, extra.indexOf(':')) + ")";
+            } else if (extra.equals("Bearer")) {
+                req.header("Authorization", "Bearer " + token); shown += "  (Authorization: Bearer <token>)";
+            } else if (extra.contains("=")) {
+                String[] h = extra.split("=", 2);
+                req.header(h[0], h[1]); shown += "  (" + h[0] + ": " + h[1] + ")";
+            }
+            System.out.println(shown);
+            req.method(p[0], body == null ? java.net.http.HttpRequest.BodyPublishers.noBody()
+                                          : java.net.http.HttpRequest.BodyPublishers.ofString(body));
+            var res = client.send(req.build(), java.net.http.HttpResponse.BodyHandlers.ofString());
+            Thread.sleep(50); // let code that runs after the response print first
+            String text = res.body();
+            if (save) { token = text; text = "<token>"; }
+            System.out.println(("-> " + res.statusCode() + " " + text.replaceAll("\"timestamp\":\"[^\"]*\"", "\"timestamp\":\"...\"")).strip());
+            System.out.println();
+        }
+        ctx.close();
+        System.exit(0);
+    }
+}

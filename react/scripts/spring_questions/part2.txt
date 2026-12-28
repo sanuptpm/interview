@@ -1,0 +1,926 @@
+## Database with Spring Data JPA
+=== Basics | What is the difference between JPA, Hibernate and Spring Data JPA?
+JPA is a standard, a set of interfaces and annotations for saving Java objects in database tables. Hibernate is the library that does the real work and creates the SQL. Spring Data JPA sits on top and writes the common repository code for me, so I only declare an interface. It has the same role as an ORM like SQLAlchemy or Prisma.
+---
+@Entity                                         // JPA annotation
+class Product {
+    @Id @GeneratedValue Long id;
+    String name;
+    protected Product() {}
+    Product(String name) { this.name = name; }
+}
+
+// Spring Data JPA: only an interface, no code to write
+interface ProductRepository extends JpaRepository<Product, Long> {}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final ProductRepository repo;
+    public Demo(ProductRepository repo) { this.repo = repo; }
+
+    public void run(String... args) {
+        repo.save(new Product("Pen"));          // Hibernate runs the INSERT
+        System.out.println("rows: " + repo.count());
+    }
+}
+>>>
+=== Basics | What is an entity, and which annotations do you use?
+An entity is a class that is linked to a database table, and each object is one row. @Entity marks the class, @Table sets the table name, @Id marks the primary key, @GeneratedValue lets the key be generated, and @Column sets rules such as not null or unique. It needs a no-argument constructor.
+---
+@Entity
+@Table(name = "users")
+class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    protected User() {}                       // needed by JPA
+    User(String email) { this.email = email; }
+    Long getId() { return id; }
+}
+
+interface UserRepository extends JpaRepository<User, Long> {}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final UserRepository repo;
+    public Demo(UserRepository repo) { this.repo = repo; }
+
+    public void run(String... args) {
+        System.out.println("id: " + repo.save(new User("a@example.com")).getId());
+        try {
+            repo.save(new User("a@example.com"));
+        } catch (DataIntegrityViolationException e) {
+            System.out.println("email must be unique");
+        }
+    }
+}
+>>>
+=== Basics | What methods does JpaRepository give you?
+When my interface extends JpaRepository<Entity, IdType>, I get save(), findById(), findAll(), deleteById(), count(), existsById() and also paging and sorting, without writing any code. findById() returns an Optional, because the row may not exist. save() inserts a new entity or updates an existing one.
+---
+@Entity
+class Book {
+    @Id @GeneratedValue Long id;
+    String title;
+    protected Book() {}
+    Book(String title) { this.title = title; }
+}
+
+interface BookRepository extends JpaRepository<Book, Long> {}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final BookRepository repo;
+    public Demo(BookRepository repo) { this.repo = repo; }
+
+    public void run(String... args) {
+        Book b = repo.save(new Book("Java"));                  // create
+        b.title = "Java 21";
+        repo.save(b);                                          // update
+        System.out.println(repo.findById(b.id).get().title);   // read
+        System.out.println(repo.findById(99L).isPresent());
+        repo.deleteById(b.id);                                 // delete
+        System.out.println(repo.count());
+    }
+}
+>>>
+=== Intermediate | What are derived query methods and @Query?
+Spring Data can create the query from the method name, like findByCity or findByAgeGreaterThan. This is nice for simple queries. When the name gets too long or I need a join, I write the query with @Query, in JPQL, which uses class and field names, or in real SQL with nativeQuery = true.
+---
+@Entity
+class Person {
+    @Id @GeneratedValue Long id;
+    String name; String city; int age;
+    protected Person() {}
+    Person(String name, String city, int age) { this.name = name; this.city = city; this.age = age; }
+    public String toString() { return name; }
+}
+
+interface PersonRepository extends JpaRepository<Person, Long> {
+    List<Person> findByCityOrderByName(String city);              // from the name
+    List<Person> findByAgeGreaterThan(int age);
+
+    @Query("select p from Person p where p.city = :city and p.age < :max")
+    List<Person> young(@Param("city") String city, @Param("max") int max);
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final PersonRepository repo;
+    public Demo(PersonRepository repo) { this.repo = repo; }
+
+    public void run(String... args) {
+        repo.saveAll(List.of(new Person("Ravi", "Kochi", 40),
+            new Person("Anu", "Kochi", 28), new Person("Meera", "Pune", 35)));
+        System.out.println(repo.findByCityOrderByName("Kochi"));
+        System.out.println(repo.findByAgeGreaterThan(38));
+        System.out.println(repo.young("Kochi", 30));
+    }
+}
+>>>
+=== Intermediate | How do you map relationships between entities?
+I use @ManyToOne, @OneToMany, @OneToOne and @ManyToMany. For example, many orders belong to one customer: the order side has @ManyToOne and holds the foreign key column, and the customer side has @OneToMany(mappedBy = "customer"). mappedBy says that the other side owns the relationship.
+---
+@Entity
+class Customer {
+    @Id @GeneratedValue Long id;
+    String name;
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    List<Purchase> purchases = new ArrayList<>();
+    protected Customer() {}
+    Customer(String name) { this.name = name; }
+    void add(Purchase p) { p.customer = this; purchases.add(p); }   // set both sides
+}
+
+@Entity
+class Purchase {
+    @Id @GeneratedValue Long id;
+    String item;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id")                               // foreign key
+    Customer customer;
+    protected Purchase() {}
+    Purchase(String item) { this.item = item; }
+}
+
+interface CustomerRepository extends JpaRepository<Customer, Long> {}
+interface PurchaseRepository extends JpaRepository<Purchase, Long> {
+    List<Purchase> findByCustomerName(String name);                 // makes a join
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final CustomerRepository customers;
+    private final PurchaseRepository purchases;
+    public Demo(CustomerRepository c, PurchaseRepository p) { customers = c; purchases = p; }
+
+    public void run(String... args) {
+        Customer anu = new Customer("Anu");
+        anu.add(new Purchase("Pen"));
+        anu.add(new Purchase("Book"));
+        customers.save(anu);                                        // cascade saves both
+        System.out.println(purchases.findByCustomerName("Anu").size());
+    }
+}
+>>>
+=== Intermediate | What is the difference between LAZY and EAGER loading?
+LAZY loads the related data only when I use it, and EAGER loads it together with the main entity. By default, @OneToMany and @ManyToMany are lazy, while @ManyToOne and @OneToOne are eager. I keep everything lazy and load what I need. If I touch lazy data after the database session is closed, I get a LazyInitializationException.
+---
+@Entity
+class Author {
+    @Id @GeneratedValue Long id;
+    @ElementCollection                      // lazy by default
+    List<String> books = new ArrayList<>(List.of("A", "B"));
+}
+
+interface AuthorRepository extends JpaRepository<Author, Long> {
+    @Query("select a from Author a join fetch a.books where a.id = :id")
+    Author findWithBooks(@Param("id") Long id);
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final AuthorRepository repo;
+    public Demo(AuthorRepository repo) { this.repo = repo; }
+
+    public void run(String... args) {
+        Long id = repo.save(new Author()).id;
+        try {
+            repo.findById(id).get().books.size();             // session is closed
+        } catch (LazyInitializationException e) {
+            System.out.println("LazyInitializationException");
+        }
+        System.out.println(repo.findWithBooks(id).books.size());   // loaded together
+    }
+}
+>>>
+=== Advanced | What is the N+1 query problem, and how do you fix it?
+I load N parents with one query, and then reading a lazy child for each parent runs one more query each time, so N+1 queries in total. It is slow when there are many rows. I fix it with join fetch in the query, or with @EntityGraph. I find it by turning on spring.jpa.show-sql and looking at the log.
+---
+// application.properties: spring.jpa.properties.hibernate.generate_statistics=true
+
+@Entity
+class Team {
+    @Id @GeneratedValue Long id;
+    @ElementCollection List<String> players = new ArrayList<>(List.of("x", "y"));
+}
+
+interface TeamRepository extends JpaRepository<Team, Long> {
+    @Query("select t from Team t join fetch t.players")
+    List<Team> findAllWithPlayers();
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final TeamRepository repo;
+    private final Statistics stats;
+    private final TransactionTemplate tx;
+    public Demo(TeamRepository repo, EntityManagerFactory emf, PlatformTransactionManager tm) {
+        this.repo = repo;
+        this.stats = emf.unwrap(SessionFactory.class).getStatistics();
+        this.tx = new TransactionTemplate(tm);
+    }
+
+    void count(String label, Supplier<List<Team>> query) {
+        stats.clear();
+        tx.executeWithoutResult(s -> query.get().forEach(t -> t.players.size()));
+        System.out.println(label + ": " + stats.getPrepareStatementCount() + " queries");
+    }
+
+    public void run(String... args) {
+        for (int i = 0; i < 5; i++) repo.save(new Team());
+        count("findAll", repo::findAll);
+        count("join fetch", repo::findAllWithPlayers);
+    }
+}
+>>>
+=== Intermediate | What does @Transactional do?
+It makes all database work in the method one unit: either everything is saved, or, if there is an error, everything is rolled back. I put it on service methods. By default it rolls back only for unchecked exceptions (RuntimeException) and errors; for checked exceptions I add rollbackFor.
+---
+@Entity
+class Account {
+    @Id String owner; int balance;
+    protected Account() {}
+    Account(String owner, int balance) { this.owner = owner; this.balance = balance; }
+}
+interface AccountRepository extends JpaRepository<Account, String> {}
+
+@Service
+class BankService {
+    private final AccountRepository repo;
+    BankService(AccountRepository repo) { this.repo = repo; }
+
+    @Transactional
+    public void transfer(String from, String to, int amount) {
+        Account a = repo.findById(from).orElseThrow();
+        a.balance -= amount;                       // saved at commit, no save() needed
+        repo.flush();                              // the UPDATE has really run
+        Account b = repo.findById(to)
+            .orElseThrow(() -> new IllegalStateException("no account: " + to));
+        b.balance += amount;
+    }
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final BankService bank; private final AccountRepository repo;
+    public Demo(BankService bank, AccountRepository repo) { this.bank = bank; this.repo = repo; }
+
+    public void run(String... args) {
+        repo.saveAll(List.of(new Account("anu", 100), new Account("ravi", 0)));
+        bank.transfer("anu", "ravi", 30);
+        System.out.println(repo.findById("anu").get().balance);
+        try {
+            bank.transfer("anu", "nobody", 50);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+        System.out.println(repo.findById("anu").get().balance);   // rolled back
+    }
+}
+>>>
+=== Advanced | Why does @Transactional sometimes not work?
+The most common reason is self-invocation. Spring puts a proxy around the bean, and the proxy starts the transaction. If a method calls another method of the same class, it does not go through the proxy, so @Transactional is ignored. I fix it by moving that method to another bean. It also does not work on private methods, or if I catch the exception and don't throw it again.
+---
+@Service
+class ReportService {
+    @Transactional
+    public void save() {
+        System.out.println("transaction: "
+            + TransactionSynchronizationManager.isActualTransactionActive());
+    }
+
+    public void saveAll() { save(); }        // direct call, skips the proxy
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final ReportService service;
+    public Demo(ReportService service) { this.service = service; }
+
+    public void run(String... args) {
+        service.save();       // through the proxy
+        service.saveAll();    // self-invocation
+    }
+}
+>>>
+=== Intermediate | How do you add pagination and sorting?
+I add a Pageable parameter to the repository method or use findAll(pageable). PageRequest.of(page, size, sort) creates it, and pages start from 0. The returned Page has the items and also the total number of items and pages. In a controller, Spring can fill the Pageable from ?page=0&size=10&sort=name.
+---
+@Entity
+class City {
+    @Id @GeneratedValue Long id;
+    String name;
+    protected City() {}
+    City(String name) { this.name = name; }
+}
+interface CityRepository extends JpaRepository<City, Long> {}
+
+record PageDto(List<String> items, long total, int pages) {}
+
+@RestController
+public class CityController {
+    private final CityRepository repo;
+    public CityController(CityRepository repo) {
+        this.repo = repo;
+        for (String n : List.of("Pune", "Kochi", "Delhi", "Agra", "Salem"))
+            repo.save(new City(n));                 // sample data
+    }
+
+    @GetMapping("/cities")
+    public PageDto list(Pageable pageable) {
+        Page<City> page = repo.findAll(pageable);
+        return new PageDto(page.map(c -> c.name).getContent(),
+                           page.getTotalElements(), page.getTotalPages());
+    }
+}
+>>>
+GET /cities?page=0&size=2&sort=name
+GET /cities?page=1&size=2&sort=name,desc
+=== Intermediate | How do you connect to a database, and what should ddl-auto be?
+I add the JPA starter and the database driver, and set the URL, username and password in the properties. Spring Boot then creates a HikariCP connection pool. spring.jpa.hibernate.ddl-auto controls the tables: update or create-drop is fine for learning, but in production I use validate or none, and change tables with a migration tool like Flyway or Liquibase.
+---text:properties
+# application.properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/shop
+spring.datasource.username=app
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.hikari.maximum-pool-size=10
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+
+# Flyway files: src/main/resources/db/migration/V1__create_users.sql
+>>>
+ddl-auto values:
+none         do nothing
+validate     check that tables match the entities
+update       add missing tables and columns
+create       drop and create at startup
+create-drop  same, and drop again at shutdown
+
+## Spring Security
+=== Basics | What is Spring Security, and what happens when you add it?
+Spring Security handles login and access rules. As soon as I add the starter, every URL needs a login; Spring Boot creates one user called user and prints a random password in the log. Then I write my own rules. It works as a chain of filters that runs before my controllers.
+---sec
+// only the security starter was added, no security code written
+@RestController
+public class HelloController {
+    @GetMapping("/hello")
+    public String hello() { return "hello"; }
+}
+>>>
+GET /hello
+=== Basics | What is the difference between authentication and authorization?
+Authentication checks who you are, for example with a password or a token. Authorization checks what you are allowed to do, for example only an admin can delete. If authentication fails, the API returns 401, and if authorization fails it returns 403.
+---sec
+@Configuration
+public class SecurityConfig {
+    @Bean
+    SecurityFilterChain rules(HttpSecurity http) throws Exception {
+        return http.authorizeHttpRequests(a -> a
+                .requestMatchers("/admin").hasRole("ADMIN")     // authorization
+                .anyRequest().authenticated())
+            .httpBasic(Customizer.withDefaults())               // authentication
+            .build();
+    }
+
+    @Bean
+    UserDetailsService users() {                                // demo users only
+        return new InMemoryUserDetailsManager(
+            User.withUsername("anu").password("{noop}pw").roles("USER").build(),
+            User.withUsername("boss").password("{noop}pw").roles("ADMIN").build());
+    }
+}
+
+@RestController
+public class AdminController {
+    @GetMapping("/admin") public String admin() { return "admin page"; }
+}
+>>>
+GET /admin
+GET /admin @anu:pw
+GET /admin @boss:pw
+=== Intermediate | How do you configure security rules in Spring Boot?
+I create a SecurityFilterChain bean and list the rules from the most specific to the most general, because the first match is used. permitAll() opens a URL, authenticated() needs a login, and hasRole() needs a role. The old WebSecurityConfigurerAdapter class was removed in Spring Security 6. For rules on single methods I use @PreAuthorize with @EnableMethodSecurity.
+---sec
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+    @Bean
+    SecurityFilterChain rules(HttpSecurity http) throws Exception {
+        return http.authorizeHttpRequests(a -> a
+                .requestMatchers("/public").permitAll()
+                .anyRequest().authenticated())
+            .httpBasic(Customizer.withDefaults())
+            .build();
+    }
+    @Bean
+    UserDetailsService users() {
+        return new InMemoryUserDetailsManager(
+            User.withUsername("anu").password("{noop}pw").roles("USER").build());
+    }
+}
+
+@RestController
+public class ApiController {
+    @GetMapping("/public") public String open() { return "for everyone"; }
+    @GetMapping("/profile") public String me(Principal user) { return "hi " + user.getName(); }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/reports") public String reports() { return "reports"; }
+}
+>>>
+GET /public
+GET /profile
+GET /profile @anu:pw
+GET /reports @anu:pw
+=== Intermediate | How do you store passwords safely?
+I never store the plain password. I store a hash made with BCrypt, which is slow on purpose and adds a random salt, so the same password gives a different hash each time. At login I use matches() to compare; a hash can't be turned back into the password.
+---sec
+@Component
+public class Demo implements CommandLineRunner {
+    public void run(String... args) {
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        String hash1 = encoder.encode("secret");
+        String hash2 = encoder.encode("secret");
+
+        System.out.println(hash1.startsWith("$2a$10$"));
+        System.out.println(hash1.equals(hash2));              // different salt
+        System.out.println(encoder.matches("secret", hash1));
+        System.out.println(encoder.matches("wrong", hash1));
+    }
+}
+>>>
+=== Advanced | How does JWT authentication work in Spring Boot?
+The user logs in once and gets a signed token with their name and an expiry time. The client sends it in the Authorization: Bearer header with each request, and the server checks the signature, so it does not need a session. In Spring Boot I use the OAuth2 resource server support, which reads and checks the token for me. I keep tokens short-lived, because they are hard to cancel.
+---sec
+@Configuration
+public class JwtConfig {
+    // demo key: in a real app it comes from a secret manager
+    private final SecretKey key = new SecretKeySpec(
+        "change-me-change-me-change-me-32b".getBytes(), "HmacSHA256");
+
+    @Bean JwtEncoder encoder() { return NimbusJwtEncoder.withSecretKey(key).build(); }
+    @Bean JwtDecoder decoder() { return NimbusJwtDecoder.withSecretKey(key).build(); }
+
+    @Bean
+    SecurityFilterChain rules(HttpSecurity http) throws Exception {
+        return http.csrf(c -> c.disable())                 // no cookies, so no CSRF risk
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(a -> a
+                .requestMatchers("/login").permitAll()
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
+            .build();
+    }
+}
+
+record Login(String user, String password) {}
+
+@RestController
+public class AuthController {
+    private final JwtEncoder encoder;
+    public AuthController(JwtEncoder encoder) { this.encoder = encoder; }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody Login login) {
+        if (!"secret".equals(login.password()))            // demo check: use BCrypt
+            return ResponseEntity.status(401).build();
+        var claims = JwtClaimsSet.builder().subject(login.user())
+            .expiresAt(Instant.now().plusSeconds(900)).build();
+        var header = JwsHeader.with(MacAlgorithm.HS256).build();
+        return ResponseEntity.ok(encoder.encode(
+            JwtEncoderParameters.from(header, claims)).getTokenValue());
+    }
+
+    @GetMapping("/me")
+    public String me(@AuthenticationPrincipal Jwt jwt) { return "hi " + jwt.getSubject(); }
+}
+>>>
+GET /me
+POST /login {"user":"anu","password":"secret"} =>TOKEN
+GET /me Bearer
+=== Advanced | What is CSRF, and when can you disable it?
+CSRF is an attack where another website makes the user's browser send a request to my site, and the browser adds the login cookie automatically. Spring Security blocks it by asking for a secret token on POST, PUT and DELETE, so without the token I get 403. If my API uses a Bearer token in a header and no cookies, the browser can't send it by itself, so I can disable CSRF.
+---sec
+@Configuration
+public class SecurityConfig {
+    @Bean
+    SecurityFilterChain rules(HttpSecurity http) throws Exception {
+        return http.authorizeHttpRequests(a -> a.anyRequest().permitAll())
+            // .csrf(c -> c.disable())     // only for APIs without cookies
+            .build();
+    }
+}
+
+@RestController
+public class PayController {
+    @GetMapping("/balance") public String balance() { return "100"; }
+    @PostMapping("/pay") public String pay() { return "paid"; }
+}
+>>>
+GET /balance
+POST /pay
+
+## Testing
+=== Intermediate | How do you unit test a service with Mockito?
+A unit test checks one class without starting Spring, so it is very fast. I use JUnit 5 or later, and Mockito makes a fake repository with @Mock. @InjectMocks creates my service with that fake. when() says what the fake should return, and verify() checks that it was called.
+---test
+interface UserRepository { Optional<String> findName(int id); }
+
+class UserService {
+    private final UserRepository repo;
+    UserService(UserRepository repo) { this.repo = repo; }
+    String greet(int id) { return "Hi " + repo.findName(id).orElse("guest"); }
+}
+
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+    @Mock UserRepository repo;
+    @InjectMocks UserService service;
+
+    @Test
+    void greetsKnownUser() {
+        when(repo.findName(1)).thenReturn(Optional.of("Anu"));
+        assertEquals("Hi Anu", service.greet(1));
+        verify(repo).findName(1);
+    }
+
+    @Test
+    void greetsGuestWhenMissing() {
+        when(repo.findName(9)).thenReturn(Optional.empty());
+        assertEquals("Hi guest", service.greet(9));
+    }
+}
+>>>
+=== Intermediate | How do you test a controller with @WebMvcTest and MockMvc?
+@WebMvcTest starts only the web layer, without the database or services, so it is faster than starting everything. MockMvc sends fake requests and checks the status and the JSON. The service is replaced with @MockitoBean; in older projects this was @MockBean.
+---test
+@Service
+class PriceService { int price(String item) { return 0; } }
+
+@RestController
+class PriceController {
+    private final PriceService service;
+    PriceController(PriceService service) { this.service = service; }
+
+    @GetMapping("/price/{item}")
+    Map<String, Object> price(@PathVariable String item) {
+        return Map.of("price", service.price(item));
+    }
+}
+
+@WebMvcTest(PriceController.class)
+class PriceControllerTest {
+    @Autowired MockMvc mvc;
+    @MockitoBean PriceService service;
+
+    @Test
+    void returnsPrice() throws Exception {
+        when(service.price("pen")).thenReturn(10);
+        mvc.perform(get("/price/pen"))
+           .andExpect(status().isOk())
+           .andExpect(jsonPath("$.price").value(10));
+    }
+
+    @Test
+    void unknownUrlIs404() throws Exception {
+        mvc.perform(get("/nope")).andExpect(status().isNotFound());
+    }
+}
+>>>
+=== Intermediate | What is the difference between @SpringBootTest, @WebMvcTest and @DataJpaTest?
+@SpringBootTest starts the whole application, so it is for integration tests and is the slowest. @WebMvcTest starts only controllers, and @DataJpaTest starts only the JPA part, usually with an in-memory database, and rolls back after each test. I write many fast unit tests, some slice tests and only a few full tests.
+---test
+@Service
+class GreetingService { String hi() { return "hi"; } }
+
+@SpringBootTest                      // full application context
+class FullAppTest {
+    @Autowired GreetingService service;
+    @Autowired DataSource dataSource;
+
+    @Test
+    void realBeansAreConnected() {
+        assertEquals("hi", service.hi());
+        assertNotNull(dataSource);
+    }
+}
+>>>
+
+## Production features & advanced topics
+=== Intermediate | What is Spring Boot Actuator?
+Actuator adds ready-made URLs for watching the application in production, such as /actuator/health, /actuator/metrics and /actuator/info. Load balancers and Kubernetes use health to know if the app is working. Only health is open over HTTP by default; I choose others with management.endpoints.web.exposure.include and protect them, because they can show private details.
+---
+// application.properties: management.endpoints.web.exposure.include=health,info
+// application.properties: management.endpoint.health.probes.enabled=false
+// application.properties: management.info.env.enabled=true
+// application.properties: info.app.name=shop
+
+// No Java code is needed. Only the actuator starter and these settings.
+>>>
+GET /actuator/health
+GET /actuator/info
+GET /actuator/env
+=== Intermediate | How do you cache results in Spring Boot?
+I add @EnableCaching once and @Cacheable on a slow method. The first call runs the method and saves the result, and the next calls with the same argument return the saved one. @CacheEvict removes an old value when the data changes. The default cache is in memory; with several servers I use Redis.
+---
+@Configuration
+@EnableCaching
+class CacheConfig {}
+
+@Service
+class ProductService {
+    @Cacheable("products")
+    public String find(int id) {
+        System.out.println("reading from the database");
+        return "product " + id;
+    }
+    @CacheEvict("products")
+    public void changed(int id) {}
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final ProductService service;
+    public Demo(ProductService service) { this.service = service; }
+
+    public void run(String... args) {
+        System.out.println(service.find(1));
+        System.out.println(service.find(1));   // from the cache
+        service.changed(1);
+        System.out.println(service.find(1));   // read again
+    }
+}
+>>>
+=== Intermediate | What are @Async and @Scheduled?
+@Async runs a method in another thread, so the caller does not wait; I use it for slow work like sending email. @Scheduled runs a method again and again, by a fixed time or a cron expression. I turn them on with @EnableAsync and @EnableScheduling. If I run several copies of the app, each copy runs the scheduled job, so I need a lock such as ShedLock.
+---
+@Configuration
+@EnableAsync
+@EnableScheduling
+class AsyncConfig {}
+
+@Service
+class MailService {
+    @Async
+    public CompletableFuture<String> send(String to) {
+        return CompletableFuture.completedFuture(
+            "sent to " + to + ", other thread: "
+            + !Thread.currentThread().getName().equals("main"));
+    }
+
+    @Scheduled(cron = "0 0 2 * * *")          // every day at 2 AM
+    public void cleanOldMails() { System.out.println("cleaning"); }
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final MailService mail;
+    public Demo(MailService mail) { this.mail = mail; }
+    public void run(String... args) { System.out.println(mail.send("anu").join()); }
+}
+>>>
+=== Advanced | What is AOP, and where is it used?
+AOP (aspect-oriented programming) puts code that is needed in many places, such as logging, timing or security, in one class called an aspect, instead of repeating it. A pointcut says which methods it applies to, and advice like @Before or @Around says when it runs. Spring uses the same idea for @Transactional, @Cacheable and @Async.
+---
+@Aspect
+@Component
+class LogAspect {
+    @Around("execution(* demo.OrderService.*(..))")
+    Object log(ProceedingJoinPoint call) throws Throwable {
+        System.out.println("before " + call.getSignature().getName());
+        Object result = call.proceed();              // run the real method
+        System.out.println("after, result = " + result);
+        return result;
+    }
+}
+
+@Service
+class OrderService {
+    public String place(String item) { return "ordered " + item; }
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final OrderService orders;
+    public Demo(OrderService orders) { this.orders = orders; }
+    public void run(String... args) { orders.place("pen"); }
+}
+>>>
+=== Advanced | How does Spring Boot handle many requests, and what are virtual threads?
+Tomcat gives each request its own thread from a pool, 200 by default, so slow database or API calls can use up all threads. With Java 21, virtual threads are very cheap, and one setting lets each request run on one, so many waiting requests are not a problem. They help with waiting, not with heavy CPU work.
+---
+// application.properties: spring.threads.virtual.enabled=true
+
+@RestController
+public class ThreadController {
+    @GetMapping("/thread")
+    public String thread() {
+        return "virtual: " + Thread.currentThread().isVirtual();
+    }
+}
+>>>
+GET /thread
+=== Intermediate | What are microservices, and how does Spring Boot help?
+In a monolith the whole application is one deployment. With microservices it is split into small services, such as orders and payments, each with its own database, deployed separately. They talk over REST or a message queue like Kafka. Spring Boot fits because each service is one small jar with its own server. The cost is more complexity: network errors, monitoring and data shared between services. So I would start with a monolith if the team is small.
+---text:plaintext
+            API Gateway
+           /     |      \
+   user-service  |   payment-service
+       |     order-service     |
+    users DB     |        payments DB
+             orders DB
+
+order-service --REST--> payment-service
+order-service --Kafka event "OrderPlaced"--> email-service
+>>>
+Common tools:
+Spring Cloud Gateway   one entry point
+Resilience4j           retry and circuit breaker
+Kafka or RabbitMQ      messages between services
+Micrometer + Zipkin    follow a request across services
+=== Intermediate | How do you deploy a Spring Boot application with Docker?
+I build the jar and put it in an image with a Java runtime. I use a multi-stage build: the first stage has Maven and builds the jar, and the final image has only the JRE, so it is smaller. Settings and secrets come from environment variables. Spring Boot can also build an image without a Dockerfile, with mvnw spring-boot:build-image.
+---text:dockerfile
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -q dependency:go-offline
+COPY src ./src
+RUN mvn -q package -DskipTests
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+>>>
+$ docker build -t shop-api .
+$ docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=prod shop-api
+Tomcat started on port 8080 (http) with context path '/'
+
+## Coding tasks
+=== Coding round | Build a CRUD REST API with an in-memory list.
+This is the most common Spring Boot task. I use a ConcurrentHashMap as the store, because many requests can come at once, and an AtomicLong for the ids. I return 201 for create, 204 for delete and 404 when the item is missing.
+---
+record Todo(Long id, String title, boolean done) {}
+
+@RestController
+@RequestMapping("/todos")
+public class TodoController {
+    private final Map<Long, Todo> store = new ConcurrentHashMap<>();
+    private final AtomicLong ids = new AtomicLong();
+
+    @GetMapping
+    public Collection<Todo> all() { return store.values(); }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Todo> one(@PathVariable Long id) {
+        return ResponseEntity.of(Optional.ofNullable(store.get(id)));   // 200 or 404
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Todo create(@RequestBody Todo body) {
+        Todo todo = new Todo(ids.incrementAndGet(), body.title(), body.done());
+        store.put(todo.id(), todo);
+        return todo;
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Todo> update(@PathVariable Long id, @RequestBody Todo body) {
+        return ResponseEntity.of(Optional.ofNullable(store.computeIfPresent(id,
+            (key, old) -> new Todo(id, body.title(), body.done()))));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        return store.remove(id) == null
+            ? ResponseEntity.notFound().build() : ResponseEntity.noContent().build();
+    }
+}
+>>>
+POST /todos {"title":"Learn Java","done":false}
+PUT /todos/1 {"title":"Learn Java","done":true}
+GET /todos
+DELETE /todos/1
+GET /todos/1
+=== Coding round | Build a user API with controller, service and repository layers.
+I split the work into layers: the controller handles HTTP, the service has the rules, and the repository talks to the database. The request is validated, a duplicate email gives 409, and a missing user gives 404. I return a DTO and not the entity.
+---
+@Entity @Table(name = "users")
+class User {
+    @Id @GeneratedValue Long id;
+    String name;
+    @Column(unique = true) String email;
+    protected User() {}
+    User(String name, String email) { this.name = name; this.email = email; }
+}
+interface UserRepository extends JpaRepository<User, Long> {
+    boolean existsByEmail(String email);
+}
+
+record CreateUser(@NotBlank String name, @NotBlank @Email String email) {}
+record UserDto(Long id, String name, String email) {}
+
+@Service
+class UserService {
+    private final UserRepository repo;
+    UserService(UserRepository repo) { this.repo = repo; }
+
+    UserDto create(CreateUser r) {
+        if (repo.existsByEmail(r.email()))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "email already used");
+        return toDto(repo.save(new User(r.name(), r.email())));
+    }
+    UserDto get(Long id) {
+        return repo.findById(id).map(this::toDto)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+    private UserDto toDto(User u) { return new UserDto(u.id, u.name, u.email); }
+}
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+    private final UserService service;
+    public UserController(UserService service) { this.service = service; }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserDto create(@Valid @RequestBody CreateUser body) { return service.create(body); }
+
+    @GetMapping("/{id}")
+    public UserDto get(@PathVariable Long id) { return service.get(id); }
+}
+>>>
+POST /users {"name":"Anu","email":"anu@example.com"}
+POST /users {"name":"Anu 2","email":"anu@example.com"}
+POST /users {"name":"","email":"anu"}
+GET /users/1
+GET /users/9
+=== Coding round | Fetch posts from an external API and return only the ones that match a search word.
+I call the API with RestClient, change the JSON array into a list of records with ParameterizedTypeReference, and filter it with a stream. This tests three things at once: calling an API, reading JSON and using streams.
+---
+record Post(int userId, int id, String title) {}
+
+@Service
+class PostService {
+    private final RestClient client =
+        RestClient.create("https://jsonplaceholder.typicode.com");
+
+    List<Post> search(String word) {
+        List<Post> posts = client.get().uri("/posts").retrieve()
+            .body(new ParameterizedTypeReference<List<Post>>() {});
+        return posts.stream()
+            .filter(p -> p.title().contains(word))
+            .limit(2)
+            .toList();
+    }
+}
+
+@RestController
+public class PostController {
+    private final PostService service;
+    public PostController(PostService service) { this.service = service; }
+
+    @GetMapping("/posts")
+    public List<Post> search(@RequestParam String q) { return service.search(q); }
+}
+>>>
+GET /posts?q=qui
+=== Coding round | Limit each client to 3 requests with a filter.
+I write a filter that counts requests for each client IP and returns 429 when the limit is passed. merge() on a ConcurrentHashMap makes the count thread safe. This simple version never resets the counts; a real one resets each minute and, with several servers, keeps the counts in Redis or uses a library like Bucket4j.
+---
+@Component
+public class RateLimitFilter extends OncePerRequestFilter {
+    private static final int LIMIT = 3;
+    private final Map<String, Integer> counts = new ConcurrentHashMap<>();
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res,
+                                    FilterChain chain) throws ServletException, IOException {
+        int count = counts.merge(req.getRemoteAddr(), 1, Integer::sum);
+        if (count > LIMIT) {
+            res.setStatus(429);
+            res.getWriter().write("Too many requests");
+            return;                                // the controller is not called
+        }
+        chain.doFilter(req, res);
+    }
+}
+
+@RestController
+public class ApiController {
+    @GetMapping("/data") public String data() { return "ok"; }
+}
+>>>
+GET /data
+GET /data
+GET /data
+GET /data

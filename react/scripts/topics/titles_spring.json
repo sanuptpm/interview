@@ -1,0 +1,270 @@
+[
+ {
+  "title": "What is Spring Boot, and why do we use it?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between Spring and Spring Boot?",
+  "level": "Basics"
+ },
+ {
+  "title": "I know Express or FastAPI. How is Spring Boot similar?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you create and run a Spring Boot project?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does @SpringBootApplication do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are Spring Boot starters?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is auto-configuration, and how does it work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is an embedded server in Spring Boot?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is CommandLineRunner used for?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are Inversion of Control and dependency injection?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a Spring bean, and what is the ApplicationContext?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between @Component, @Service, @Repository and @Controller?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why is constructor injection better than field injection?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are @Configuration and @Bean?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are @Primary and @Qualifier?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are bean scopes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the life cycle of a bean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a circular dependency, and how do you fix it?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between @Controller and @RestController?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you map GET, POST, PUT and DELETE requests?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between @PathVariable, @RequestParam and @RequestBody?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is ResponseEntity?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which HTTP status codes do you return from a REST API?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a DTO, and why not return the entity directly?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you validate request data?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you handle exceptions globally?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens when a request reaches a Spring Boot application?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between a filter and an interceptor?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you fix a CORS error with a React or Angular frontend?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you call another REST API from Spring Boot?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is application.properties, and how do you read a value?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between application.properties and application.yml?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is @ConfigurationProperties?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are profiles in Spring Boot?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where do you keep passwords and secrets, and which setting wins?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does logging work in Spring Boot?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between JPA, Hibernate and Spring Data JPA?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an entity, and which annotations do you use?",
+  "level": "Basics"
+ },
+ {
+  "title": "What methods does JpaRepository give you?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are derived query methods and @Query?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you map relationships between entities?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between LAZY and EAGER loading?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the N+1 query problem, and how do you fix it?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does @Transactional do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does @Transactional sometimes not work?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you add pagination and sorting?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you connect to a database, and what should ddl-auto be?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Spring Security, and what happens when you add it?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between authentication and authorization?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you configure security rules in Spring Boot?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you store passwords safely?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does JWT authentication work in Spring Boot?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is CSRF, and when can you disable it?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you unit test a service with Mockito?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you test a controller with @WebMvcTest and MockMvc?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between @SpringBootTest, @WebMvcTest and @DataJpaTest?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Spring Boot Actuator?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you cache results in Spring Boot?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are @Async and @Scheduled?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AOP, and where is it used?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How does Spring Boot handle many requests, and what are virtual threads?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What are microservices, and how does Spring Boot help?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you deploy a Spring Boot application with Docker?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Build a CRUD REST API with an in-memory list.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Build a user API with controller, service and repository layers.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Fetch posts from an external API and return only the ones that match a search word.",
+  "level": "Coding round"
+ },
+ {
+  "title": "Limit each client to 3 requests with a filter.",
+  "level": "Coding round"
+ }
+]

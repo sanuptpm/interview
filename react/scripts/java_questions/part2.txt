@@ -1,0 +1,1093 @@
+## Exception handling
+=== Basics | How does exception handling work in Java?
+I put risky code in a try block and handle the problem in a catch block. finally runs in both cases and is used for cleanup. I can have several catch blocks, and the more specific exception must come before the general one. This is like try/catch in JavaScript, but in Java I catch by exception type.
+---
+public class Main {
+    static void parse(String s) {
+        try {
+            System.out.println(100 / Integer.parseInt(s));
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number: " + s);
+        } catch (ArithmeticException e) {
+            System.out.println("Math error: " + e.getMessage());
+        } finally {
+            System.out.println("done");
+        }
+    }
+
+    public static void main(String[] args) {
+        parse("5");
+        parse("abc");
+        parse("0");
+    }
+}
+=== Basics | What is the difference between checked and unchecked exceptions?
+Checked exceptions, like IOException and SQLException, are checked by the compiler, so I must catch them or declare them with throws. Unchecked exceptions extend RuntimeException, like NullPointerException, and the compiler does not force me to handle them. Checked ones are for outside problems I can recover from, and unchecked ones usually mean a bug in the code.
+---
+import java.io.IOException;
+
+public class Main {
+    static void readFile() throws IOException {   // checked: must declare
+        throw new IOException("file not found");
+    }
+
+    static void check(int age) {                  // unchecked: no throws needed
+        if (age < 0) throw new IllegalArgumentException("bad age");
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();                           // won't compile without try or throws
+        } catch (IOException e) {
+            System.out.println("Checked: " + e.getMessage());
+        }
+        try {
+            check(-1);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Unchecked: " + e.getMessage());
+        }
+    }
+}
+=== Basics | What is the difference between throw and throws?
+throw is used inside a method to actually raise one exception object. throws is written in the method signature to tell callers that the method may raise certain exceptions, so they have to handle them. So throw is an action and throws is a warning.
+---
+public class Main {
+    static void withdraw(int balance, int amount) throws Exception {  // may raise
+        if (amount > balance) {
+            throw new Exception("Not enough balance");                // raises now
+        }
+        System.out.println("Withdrawn " + amount);
+    }
+
+    public static void main(String[] args) {
+        try {
+            withdraw(100, 50);
+            withdraw(100, 500);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+=== Intermediate | How do you create a custom exception?
+I create a class that extends Exception for a checked exception, or RuntimeException for an unchecked one, and pass the message to super. A custom exception gives the error a clear business meaning, like InsufficientBalanceException, and can carry extra data for the caller.
+---
+class UserNotFoundException extends RuntimeException {
+    final int userId;
+    UserNotFoundException(int userId) {
+        super("User not found: " + userId);
+        this.userId = userId;
+    }
+}
+
+public class Main {
+    static String findUser(int id) {
+        if (id != 1) throw new UserNotFoundException(id);
+        return "Anu";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(findUser(1));
+        try {
+            findUser(9);
+        } catch (UserNotFoundException e) {
+            System.out.println(e.getMessage() + " (id " + e.userId + ")");
+        }
+    }
+}
+=== Intermediate | What is try-with-resources?
+It is a try block that closes resources automatically, like files or database connections, even if an exception happens. The resource must implement AutoCloseable. It replaces the old way of calling close() in a finally block, and is similar to the with statement in Python. Resources are closed in the reverse order they were opened.
+---
+class Resource implements AutoCloseable {
+    final String name;
+    Resource(String name) {
+        this.name = name;
+        System.out.println("open " + name);
+    }
+    @Override public void close() { System.out.println("close " + name); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        try (Resource a = new Resource("db"); Resource b = new Resource("file")) {
+            System.out.println("working");
+            throw new RuntimeException("failed");
+        } catch (RuntimeException e) {
+            System.out.println("caught " + e.getMessage());
+        }
+    }
+}
+=== Intermediate | What is a NullPointerException, and how do you avoid it?
+It happens when I call a method or read a field on a variable that is null, like reading a property of undefined in JavaScript. To avoid it, I check for null, put the constant first in equals(), return empty lists instead of null, and use Optional for a result that may be missing.
+---
+import java.util.*;
+
+public class Main {
+    static Optional<String> findCity(String user) {
+        return "anu".equals(user) ? Optional.of("Kochi") : Optional.empty();
+    }
+
+    public static void main(String[] args) {
+        String name = null;
+        try {
+            name.length();
+        } catch (NullPointerException e) {
+            System.out.println("NPE!");
+        }
+
+        System.out.println("anu".equals(name));               // safe with null
+        System.out.println(findCity("anu").orElse("Unknown"));
+        System.out.println(findCity("bob").orElse("Unknown"));
+    }
+}
+=== Intermediate | What is the difference between Error and Exception?
+Both extend Throwable. An Exception is a problem my program can expect and handle, like a missing file. An Error is a serious problem in the JVM, like OutOfMemoryError or StackOverflowError, and normally I should not catch it but fix the cause. The example catches one only to show it.
+---
+public class Main {
+    static int forever(int n) { return forever(n + 1) + 1; }   // never stops
+
+    public static void main(String[] args) {
+        try {
+            forever(0);
+        } catch (StackOverflowError e) {
+            System.out.println("Error: " + e.getClass().getSimpleName());
+        }
+        try {
+            Object o = "text";
+            Integer i = (Integer) o;
+        } catch (ClassCastException e) {
+            System.out.println("Exception: " + e.getClass().getSimpleName());
+        }
+    }
+}
+
+## Collections
+=== Basics | What is the Java Collections Framework?
+It is a set of ready-made interfaces and classes for storing groups of objects. The main interfaces are List (ordered, allows duplicates), Set (no duplicates), Queue (processing in order) and Map (key-value pairs). Map is part of the framework but does not extend Collection. Common classes are ArrayList, HashSet, ArrayDeque and HashMap.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of("a", "b", "a"));
+        Set<String> set = new HashSet<>(list);
+        Queue<String> queue = new ArrayDeque<>(list);
+        Map<String, Integer> map = new HashMap<>();
+        map.put("a", 2);
+
+        System.out.println("List  " + list);
+        System.out.println("Set   " + set);
+        System.out.println("Queue " + queue.poll() + " left first");
+        System.out.println("Map   " + map);
+    }
+}
+=== Basics | How do you add, read, update and remove items in an ArrayList?
+ArrayList is a list that grows automatically, like an array in JavaScript. I use add() to add, get() to read by index, set() to update, remove() to delete and size() for the length. One trap: on a List<Integer>, remove(1) removes the item at index 1, so to remove the value 1 I write remove(Integer.valueOf(1)).
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>();
+        names.add("Anu");
+        names.add("Ravi");
+        names.add(0, "Meera");          // at an index
+        names.set(1, "Anjali");         // update
+        names.remove("Ravi");           // by value
+        System.out.println(names + " " + names.size() + " " + names.get(0));
+
+        List<Integer> nums = new ArrayList<>(List.of(5, 1, 9));
+        nums.remove(1);                       // index 1
+        nums.remove(Integer.valueOf(9));      // value 9
+        System.out.println(nums);
+    }
+}
+=== Basics | What is the difference between an array and an ArrayList?
+An array has a fixed size and can hold primitives or objects, and I read its size with .length. An ArrayList can grow and shrink, holds only objects, and has methods like add() and remove(), with size() for the length. I use an array when the size is fixed and speed matters, and an ArrayList most of the time.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String[] arr = {"a", "b"};                 // fixed size
+        List<String> list = new ArrayList<>(Arrays.asList(arr));
+        list.add("c");                             // can grow
+
+        System.out.println(arr.length + " " + list.size());
+
+        String[] back = list.toArray(new String[0]);   // list -> array
+        System.out.println(Arrays.toString(back));
+    }
+}
+=== Basics | What is the difference between ArrayList and LinkedList?
+ArrayList stores items in an array, so reading by index is fast, O(1), but inserting or removing in the middle is O(n) because items must shift. LinkedList stores nodes linked to each other, so adding or removing at the ends is O(1), but reading by index is O(n). In practice ArrayList is almost always the better choice.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> array = new ArrayList<>(List.of(1, 2, 3));
+        System.out.println(array.get(2));     // O(1): direct jump
+
+        LinkedList<Integer> linked = new LinkedList<>(List.of(1, 2, 3));
+        linked.addFirst(0);                   // O(1): only links change
+        linked.removeLast();
+        System.out.println(linked);
+    }
+}
+=== Basics | What is the difference between List, Set and Map?
+A List keeps the insertion order, allows duplicates and gives access by index. A Set keeps only unique items. A Map stores key-value pairs with unique keys, like an object or Map in JavaScript, or a dict in Python. Putting the same key again replaces the old value.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(1, 2, 2);
+        Set<Integer> set = new HashSet<>(list);
+
+        Map<String, Integer> stock = new HashMap<>();
+        stock.put("pen", 10);
+        stock.put("pen", 15);                 // replaces 10
+        stock.put("book", 3);
+
+        System.out.println(list + " " + set);
+        System.out.println(stock.get("pen"));
+        System.out.println(stock.get("bag"));             // missing: null
+        System.out.println(stock.getOrDefault("bag", 0));
+        for (Map.Entry<String, Integer> e : stock.entrySet()) {
+            System.out.println(e.getKey() + " = " + e.getValue());
+        }
+    }
+}
+=== Intermediate | What is the difference between HashMap, LinkedHashMap and TreeMap?
+HashMap has no guaranteed order and is the fastest, with O(1) lookups on average. LinkedHashMap remembers the insertion order. TreeMap keeps the keys sorted, and its operations take O(log n). HashSet, LinkedHashSet and TreeSet differ in the same way.
+---
+import java.util.*;
+
+public class Main {
+    static void fill(Map<String, Integer> map) {
+        map.put("pear", 1);
+        map.put("apple", 2);
+        map.put("mango", 3);
+        System.out.println(map.getClass().getSimpleName() + " " + map);
+    }
+
+    public static void main(String[] args) {
+        fill(new HashMap<>());         // no guaranteed order
+        fill(new LinkedHashMap<>());   // insertion order
+        fill(new TreeMap<>());         // sorted by key
+    }
+}
+=== Advanced | How does HashMap work internally?
+A HashMap keeps an array of buckets. On put, it takes the key's hashCode() to choose a bucket, then uses equals() to check whether the key is already there. If two different keys land in the same bucket, it is a collision and they are kept in a linked list, which turns into a balanced tree when it gets long (since Java 8). When the map is more than 75% full, the array doubles in size and entries are spread again.
+---
+import java.util.*;
+
+class Key {
+    final String name;
+    Key(String name) { this.name = name; }
+    @Override public int hashCode() { return 1; }   // bad: always collides
+    @Override public boolean equals(Object o) {
+        return o instanceof Key k && k.name.equals(name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Map<Key, String> map = new HashMap<>();
+        map.put(new Key("a"), "first");
+        map.put(new Key("b"), "second");      // same bucket
+        map.put(new Key("a"), "updated");     // equals() finds the same key
+
+        System.out.println(map.size());
+        System.out.println(map.get(new Key("a")));  // still correct, only slower
+        System.out.println(map.get(new Key("b")));
+    }
+}
+=== Intermediate | What is the difference between HashMap, Hashtable and ConcurrentHashMap?
+HashMap is not thread safe and allows one null key. Hashtable is an old class that locks the whole map for every operation, so it is slow, and it allows no nulls. ConcurrentHashMap is thread safe and locks only a small part of the map, so many threads can work at once; it also allows no nulls. For multithreaded code I use ConcurrentHashMap.
+---
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Map<String, Integer> plain = new HashMap<>();
+        plain.put(null, 1);                       // allowed
+        System.out.println(plain);
+
+        Map<String, Integer> hits = new ConcurrentHashMap<>();
+        Runnable task = () -> {
+            for (int i = 0; i < 1000; i++) hits.merge("home", 1, Integer::sum);
+        };
+        Thread a = new Thread(task), b = new Thread(task);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(hits);                 // no lost updates
+
+        try {
+            hits.put(null, 1);
+        } catch (NullPointerException e) {
+            System.out.println("null key not allowed");
+        }
+    }
+}
+=== Intermediate | What is the difference between Comparable and Comparator?
+Comparable is implemented by the class itself with compareTo(), and it gives one natural order. Comparator is written outside the class, so I can have many different orders, for example by name or by salary. With Java 8 I usually write Comparator.comparing(...) and pass it to sort().
+---
+import java.util.*;
+
+class Emp implements Comparable<Emp> {
+    final String name; final int salary;
+    Emp(String name, int salary) { this.name = name; this.salary = salary; }
+    public int compareTo(Emp other) { return name.compareTo(other.name); }  // natural order
+    public String toString() { return name + ":" + salary; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Emp> list = new ArrayList<>(List.of(
+            new Emp("Ravi", 50), new Emp("Anu", 70), new Emp("Meera", 60)));
+
+        Collections.sort(list);                                   // Comparable
+        System.out.println(list);
+
+        list.sort(Comparator.comparingInt((Emp e) -> e.salary));  // Comparator
+        System.out.println(list);
+
+        list.sort(Comparator.comparingInt((Emp e) -> e.salary).reversed());
+        System.out.println(list);
+    }
+}
+=== Intermediate | What is a ConcurrentModificationException, and how do you avoid it?
+It happens when I add to or remove from a collection while looping over it with for-each. It can happen even with a single thread. To remove safely, I use removeIf(), or an Iterator with its own remove() method, or I collect the results into a new list.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4));
+        try {
+            for (Integer n : nums) {
+                if (n == 2) nums.remove(n);      // wrong
+            }
+        } catch (ConcurrentModificationException e) {
+            System.out.println("Changed while looping");
+        }
+
+        List<Integer> safe = new ArrayList<>(List.of(1, 2, 3, 4));
+        safe.removeIf(n -> n % 2 == 0);          // right
+        System.out.println(safe);
+    }
+}
+=== Intermediate | How do you use a stack and a queue in Java?
+A stack is last in, first out, and a queue is first in, first out. For both I use ArrayDeque: push() and pop() for a stack, offer() and poll() for a queue. The old Stack class still works but is synchronized and slower, so ArrayDeque is recommended. PriorityQueue gives the smallest item first.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("a");
+        stack.push("b");
+        System.out.println("stack: " + stack.pop());     // last in
+
+        Queue<String> queue = new ArrayDeque<>();
+        queue.offer("a");
+        queue.offer("b");
+        System.out.println("queue: " + queue.poll());    // first in
+
+        Queue<Integer> pq = new PriorityQueue<>(List.of(5, 1, 3));
+        System.out.println("priority: " + pq.poll());    // smallest
+    }
+}
+
+## Generics & enums
+=== Intermediate | What are generics, and why do we use them?
+Generics let me write a class or method that works with any type while keeping type safety, the same idea as generics in TypeScript. With List<String> the compiler stops me from adding a number and I don't need casts when reading. The type information is removed after compiling, which is called type erasure.
+---
+import java.util.*;
+
+class Box<T> {
+    private final T value;
+    Box(T value) { this.value = value; }
+    T get() { return value; }
+}
+
+public class Main {
+    static <T> T first(List<T> list) { return list.get(0); }   // generic method
+
+    public static void main(String[] args) {
+        Box<String> a = new Box<>("text");
+        Box<Integer> b = new Box<>(42);
+        System.out.println(a.get().toUpperCase());   // no cast needed
+        System.out.println(b.get() + 1);
+        System.out.println(first(List.of("x", "y")));
+        // Box<String> c = new Box<>(5);             // compile error
+    }
+}
+=== Advanced | What is the difference between ? extends T and ? super T?
+These are wildcards. List<? extends Number> means a list of Number or any subclass, and I can read Numbers from it but can't add to it. List<? super Integer> means a list of Integer or any parent, and I can add Integers to it. The rule is PECS: producer extends, consumer super.
+---
+import java.util.*;
+
+public class Main {
+    static double sum(List<? extends Number> nums) {      // read only
+        double total = 0;
+        for (Number n : nums) total += n.doubleValue();
+        return total;
+    }
+
+    static void fill(List<? super Integer> list) {        // write Integers
+        list.add(1);
+        list.add(2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum(List.of(1, 2, 3)));
+        System.out.println(sum(List.of(1.5, 2.5)));
+
+        List<Number> target = new ArrayList<>();
+        fill(target);
+        System.out.println(target);
+    }
+}
+=== Basics | What is an enum in Java?
+An enum is a type with a fixed list of constants, like order statuses or days. It is safer than plain strings because the compiler catches wrong values. A Java enum is a full class, so it can have fields, a constructor and methods. I compare enum values with ==.
+---
+enum Status {
+    PENDING("Waiting"), SHIPPED("On the way"), DELIVERED("Done");
+
+    final String label;
+    Status(String label) { this.label = label; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Status s = Status.SHIPPED;
+        System.out.println(s + " - " + s.label);
+        System.out.println(s == Status.SHIPPED);
+        System.out.println(Status.valueOf("PENDING").label);
+        for (Status x : Status.values()) System.out.print(x.ordinal() + " ");
+        System.out.println();
+    }
+}
+
+## Java 8+: lambdas, streams & modern features
+=== Intermediate | What are the main features of Java 8?
+Java 8 added lambda expressions, functional interfaces, the Stream API, method references, Optional, default and static methods in interfaces, and the new date and time API in java.time. It is still a very common interview topic because it changed how everyday Java code is written.
+---
+import java.time.LocalDate;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("ravi", "anu");
+
+        names.forEach(n -> System.out.println(n));             // lambda
+        names.stream().map(String::toUpperCase)                // stream + method reference
+             .forEach(System.out::println);
+        System.out.println(Optional.empty().isPresent());      // Optional
+        System.out.println(LocalDate.of(2024, 1, 31).plusMonths(1));  // java.time
+    }
+}
+=== Intermediate | What is a lambda expression and a functional interface?
+A lambda is a short function without a name, like an arrow function in JavaScript, but written with -> instead of =>. A functional interface is an interface with exactly one abstract method, and a lambda is used as its implementation. Common built-in ones are Predicate (returns boolean), Function (input to output), Consumer (takes input, returns nothing) and Supplier (returns a value).
+---
+import java.util.function.*;
+
+@FunctionalInterface
+interface Calculator { int apply(int a, int b); }
+
+public class Main {
+    public static void main(String[] args) {
+        Calculator add = (a, b) -> a + b;            // JS: (a, b) => a + b
+        System.out.println(add.apply(2, 3));
+
+        Predicate<Integer> isEven = n -> n % 2 == 0;
+        Function<String, Integer> length = s -> s.length();
+        Supplier<String> hello = () -> "hello";
+        Consumer<String> print = s -> System.out.println("got " + s);
+
+        System.out.println(isEven.test(4));
+        System.out.println(length.apply("java"));
+        print.accept(hello.get());
+    }
+}
+=== Intermediate | What is the Stream API?
+A stream processes a collection step by step, like filter, map and reduce on arrays in JavaScript. It does not change the original collection. Intermediate operations such as filter, map and sorted are lazy, and nothing runs until a terminal operation such as toList, collect, count or forEach. A stream can be used only once.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(5, 2, 8, 1, 4);
+
+        List<Integer> result = nums.stream()
+            .filter(n -> n > 1)        // keep
+            .map(n -> n * 10)          // change
+            .sorted()
+            .toList();                 // Java 16+; older: collect(Collectors.toList())
+        System.out.println(result);
+
+        int sum = nums.stream().mapToInt(Integer::intValue).sum();
+        System.out.println(sum);
+        System.out.println(nums.stream().reduce(0, Integer::max));
+        System.out.println(nums);      // original is unchanged
+    }
+}
+=== Intermediate | What is the difference between map() and flatMap() in streams?
+map() turns each item into exactly one new item. flatMap() turns each item into a stream and joins all those streams into one flat stream. I use flatMap() when each item contains a list, for example to get all the skills from a list of people. It works like flatMap in JavaScript.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<String>> skills = List.of(
+            List.of("Java", "SQL"), List.of("React"));
+
+        System.out.println(skills.stream().map(List::size).toList());
+        System.out.println(skills.stream().flatMap(List::stream).toList());
+    }
+}
+=== Intermediate | How do you group data with streams?
+I use collect() with Collectors.groupingBy(), which returns a Map from the group key to the list of items. I can pass a second collector to count, sum or average each group, like GROUP BY in SQL. joining() is another useful collector, for making one string.
+---
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class Main {
+    record Emp(String name, String dept, int salary) {}
+
+    public static void main(String[] args) {
+        List<Emp> emps = List.of(new Emp("Anu", "IT", 70),
+            new Emp("Ravi", "HR", 40), new Emp("Meera", "IT", 90));
+
+        Map<String, Long> count = emps.stream()
+            .collect(Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.counting()));
+        Map<String, Double> avg = emps.stream()
+            .collect(Collectors.groupingBy(Emp::dept, TreeMap::new,
+                     Collectors.averagingInt(Emp::salary)));
+
+        System.out.println(count);
+        System.out.println(avg);
+        System.out.println(emps.stream().map(Emp::name).collect(Collectors.joining(", ")));
+    }
+}
+=== Intermediate | What is Optional, and how do you use it?
+Optional is a container that may or may not hold a value, so a method can clearly say that the result might be missing instead of returning null. I use orElse() for a default, map() to transform the value, ifPresent() to act on it and orElseThrow() to fail. I use it as a return type, not for fields or parameters, and avoid calling get() without a check.
+---
+import java.util.*;
+
+public class Main {
+    static Optional<String> find(List<String> names, String start) {
+        return names.stream().filter(n -> n.startsWith(start)).findFirst();
+    }
+
+    public static void main(String[] args) {
+        List<String> names = List.of("Anu", "Ravi");
+
+        System.out.println(find(names, "R").map(String::toUpperCase).orElse("none"));
+        System.out.println(find(names, "Z").orElse("none"));
+        find(names, "A").ifPresent(n -> System.out.println("Found " + n));
+        try {
+            find(names, "Z").orElseThrow();
+        } catch (NoSuchElementException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+=== Intermediate | What is a record in Java?
+A record, final since Java 16, is a short way to write a class that only holds data. From one line, Java creates the constructor, the accessor methods, equals(), hashCode() and toString(). Its fields are final, so it is good for DTOs and API responses. The accessor is name() and not getName().
+---
+record User(String name, int age) {
+    User {                                  // optional validation
+        if (age < 0) throw new IllegalArgumentException("age");
+    }
+    boolean isAdult() { return age >= 18; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        User a = new User("Anu", 28);
+        System.out.println(a);
+        System.out.println(a.name() + " " + a.isAdult());
+        System.out.println(a.equals(new User("Anu", 28)));
+    }
+}
+=== Advanced | What are sealed classes and pattern matching?
+A sealed class or interface lists exactly which types may extend it. Pattern matching checks the type and gives me a typed variable in one step, without a cast. Together, in Java 21, a switch over a sealed type can cover every case, and the compiler tells me if I miss one. It is like a discriminated union in TypeScript.
+---
+sealed interface Shape permits Circle, Rect {}
+record Circle(double r) implements Shape {}
+record Rect(double w, double h) implements Shape {}
+
+public class Main {
+    static double area(Shape s) {
+        return switch (s) {                      // no default needed
+            case Circle c -> Math.PI * c.r() * c.r();
+            case Rect(double w, double h) -> w * h;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("%.2f%n", area(new Circle(1)));
+        System.out.println(area(new Rect(2, 3)));
+
+        Object o = "hello";
+        if (o instanceof String str) System.out.println(str.length());
+    }
+}
+
+## Memory & JVM
+=== Intermediate | What is the difference between stack and heap memory?
+The stack stores method calls, local variables and references, and each thread has its own stack. It is cleared automatically when a method ends. The heap stores all objects and is shared by all threads, and the garbage collector cleans it. A full stack gives StackOverflowError, and a full heap gives OutOfMemoryError.
+---
+class User {
+    String name;                       // lives in the heap with the object
+    User(String name) { this.name = name; }
+}
+
+public class Main {
+    static void rename(User u) {       // u: a new reference on the stack
+        u.name = "Ravi";               // changes the shared heap object
+    }                                  // u is removed from the stack here
+
+    public static void main(String[] args) {
+        int count = 1;                 // stack
+        User user = new User("Anu");   // reference: stack, object: heap
+        rename(user);
+        System.out.println(count + " " + user.name);
+    }
+}
+=== Intermediate | What is garbage collection in Java?
+The garbage collector automatically frees memory of objects that my program can no longer reach, so I don't delete objects by hand. Most objects die young, so the heap is usually split into a young and an old generation. System.gc() only asks for a collection; it is not guaranteed. The default collector on servers is G1.
+---
+public class Main {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder("one");
+        StringBuilder b = a;
+
+        a = null;                  // still reachable through b
+        System.out.println(b);
+
+        b = null;                  // now unreachable: can be collected
+        System.gc();               // only a request
+        System.out.println("GC decides when to clean");
+    }
+}
+=== Advanced | Can Java have memory leaks?
+Yes. The garbage collector removes only unreachable objects, so if I keep a reference to something I no longer need, it stays in memory. Common causes are static collections that keep growing, caches without a limit, listeners that are never removed, unclosed resources and ThreadLocals that are not cleared. I would find it with a heap dump and a tool like VisualVM or Eclipse MAT.
+---
+import java.util.*;
+
+public class Main {
+    static final List<byte[]> cache = new ArrayList<>();     // leak: never cleared
+
+    // fix: a small cache that drops its oldest entry
+    static final Map<Integer, String> limited = new LinkedHashMap<>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<Integer, String> e) {
+            return size() > 3;
+        }
+    };
+
+    public static void main(String[] args) {
+        for (int i = 1; i <= 10; i++) {
+            cache.add(new byte[1024]);
+            limited.put(i, "v" + i);
+        }
+        System.out.println("leaky: " + cache.size());
+        System.out.println("limited: " + limited.keySet());
+    }
+}
+=== Advanced | What are the class loader and the JIT compiler?
+The class loader loads .class files into the JVM when a class is first needed. There are three: bootstrap for core Java classes, platform, and application for my own code. The JVM first interprets the bytecode, and the JIT (just-in-time) compiler turns the code that runs often into fast machine code. That is why a Java app gets faster after it has been running for a while.
+---
+public class Main {
+    static class Lazy {
+        static { System.out.println("Lazy loaded now"); }
+        static void hi() { System.out.println("hi"); }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("main started");
+        Lazy.hi();                                        // loaded on first use
+        System.out.println(String.class.getClassLoader()); // null = bootstrap
+    }
+}
+
+## Multithreading
+=== Intermediate | How do you create a thread in Java?
+I can extend the Thread class or, better, pass a Runnable (usually a lambda) to a Thread, because then my class can still extend something else. start() runs the code in a new thread, while calling run() directly just runs it in the current thread. join() waits for the thread to finish. In real projects I use an ExecutorService instead of creating threads by hand.
+---
+class MyThread extends Thread {
+    @Override public void run() { System.out.println("from " + getName()); }
+}
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        MyThread a = new MyThread();
+        a.setName("worker-1");
+        a.start();
+        a.join();                  // wait until it finishes
+
+        Runnable task = () ->
+            System.out.println("from " + Thread.currentThread().getName());
+        Thread b = new Thread(task, "worker-2");
+        b.start();
+        b.join();
+
+        task.run();                // no new thread
+    }
+}
+=== Intermediate | What is synchronization, and why is it needed?
+When two threads change the same data at the same time, updates can be lost. This is a race condition. count++ looks like one step but it is read, add and write. The synchronized keyword lets only one thread at a time run the block for the same lock. For a simple counter, AtomicInteger is an easier choice.
+---
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Main {
+    static int count = 0;
+    static final AtomicInteger atomic = new AtomicInteger();
+
+    static synchronized void increment() { count++; }   // one thread at a time
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable task = () -> {
+            for (int i = 0; i < 10_000; i++) {
+                increment();
+                atomic.incrementAndGet();
+            }
+        };
+        Thread a = new Thread(task), b = new Thread(task);
+        a.start(); b.start();
+        a.join(); b.join();
+
+        System.out.println(count);          // without synchronized: often less
+        System.out.println(atomic.get());
+    }
+}
+=== Intermediate | What is ExecutorService, and how is Callable different from Runnable?
+ExecutorService manages a pool of threads and reuses them, which is cheaper than creating a new thread for each task. A Runnable returns nothing, while a Callable returns a value and can throw a checked exception. submit() gives me a Future, and get() waits for the result. I must shut the executor down when I finish.
+---
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+
+        Callable<Integer> square = () -> 6 * 6;      // returns a value
+        Future<Integer> future = pool.submit(square);
+        System.out.println(future.get());            // waits
+
+        List<Callable<String>> tasks = List.of(() -> "a", () -> "b");
+        for (Future<String> f : pool.invokeAll(tasks)) System.out.println(f.get());
+
+        pool.shutdown();
+    }
+}
+=== Advanced | What is CompletableFuture?
+CompletableFuture runs work asynchronously and lets me chain the next steps, like a Promise in JavaScript. supplyAsync() starts the work, thenApply() is like then(), exceptionally() is like catch(), and allOf() is like Promise.all(). join() waits for the final result.
+---
+import java.util.concurrent.CompletableFuture;
+
+public class Main {
+    public static void main(String[] args) {
+        CompletableFuture<Integer> price = CompletableFuture.supplyAsync(() -> 100);
+        CompletableFuture<Integer> tax = CompletableFuture.supplyAsync(() -> 18);
+
+        System.out.println(price.thenCombine(tax, Integer::sum)     // both results
+                                .thenApply(total -> "Total " + total)
+                                .join());
+
+        String result = CompletableFuture.<String>supplyAsync(() -> {
+            throw new IllegalStateException("API down");
+        }).exceptionally(e -> "fallback").join();
+        System.out.println(result);
+    }
+}
+=== Advanced | What does volatile do, and how is it different from synchronized?
+volatile makes every read of a variable see the latest value written by another thread, so it solves visibility. It does not make count++ safe, because that is several steps. synchronized gives both visibility and locking. I use volatile for a simple flag, like telling a thread to stop.
+---
+public class Main {
+    static volatile boolean running = true;   // without volatile the loop may never end
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread worker = new Thread(() -> {
+            while (running) Thread.onSpinWait();
+            System.out.println("worker stopped");
+        });
+        worker.start();
+        Thread.sleep(50);
+        running = false;                      // the worker sees this
+        worker.join();
+        System.out.println("main done");
+    }
+}
+=== Advanced | What is a deadlock, and how do you prevent it?
+A deadlock happens when two threads each hold a lock and wait for the other's lock, so both wait forever. To prevent it, I always take locks in the same order, keep locked blocks small, or use tryLock() with a timeout. A thread dump from jstack shows which threads are stuck.
+---
+public class Main {
+    static final Object A = new Object();
+    static final Object B = new Object();
+
+    // Deadlock risk: thread 1 locks A then B, thread 2 locks B then A.
+    // Fix: both threads lock A first, then B.
+    static void work(String name) {
+        synchronized (A) {
+            synchronized (B) {
+                System.out.println(name + " has both locks");
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(() -> work("t1"));
+        Thread t2 = new Thread(() -> work("t2"));
+        t1.start(); t1.join();     // joined one by one to keep the output order fixed
+        t2.start(); t2.join();
+    }
+}
+=== Advanced | How do you write a thread-safe Singleton?
+A Singleton is a class with only one object in the whole application. I make the constructor private and give access through a static method. The simplest thread-safe ways are an enum, or a static holder class, which Java loads only once and only when needed. In Spring I rarely write this myself, because beans are singletons by default.
+---
+class Config {
+    private Config() { System.out.println("created once"); }
+
+    private static class Holder {                  // loaded on first use
+        static final Config INSTANCE = new Config();
+    }
+    static Config getInstance() { return Holder.INSTANCE; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Config a = Config.getInstance();
+        Config b = Config.getInstance();
+        System.out.println(a == b);
+    }
+}
+
+## Coding problems
+=== Coding round | Reverse a string without using reverse().
+I go from the last character to the first and append each one to a StringBuilder. This takes O(n) time. In normal code I would just use new StringBuilder(s).reverse(), but interviewers often want to see the loop.
+---
+public class Main {
+    static String reverse(String s) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = s.length() - 1; i >= 0; i--) {
+            sb.append(s.charAt(i));
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reverse("hello"));
+    }
+}
+=== Coding round | Check whether a string is a palindrome.
+A palindrome reads the same from both sides. I use two pointers, one at the start and one at the end, and move them towards each other. If any pair is different, it is not a palindrome. This is O(n) time and needs no extra string.
+---
+public class Main {
+    static boolean isPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left++) != s.charAt(right--)) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalindrome("madam"));
+        System.out.println(isPalindrome("java"));
+    }
+}
+=== Coding round | Count how many times each character appears in a string.
+I loop over the characters and keep the counts in a Map. merge() adds 1 if the key exists, or starts at 1 if it does not. I use a LinkedHashMap so the result keeps the order of first appearance.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<Character, Integer> counts = new LinkedHashMap<>();
+        for (char c : "banana".toCharArray()) {
+            counts.merge(c, 1, Integer::sum);
+        }
+        System.out.println(counts);
+    }
+}
+=== Coding round | Find the first non-repeating character in a string.
+I go through the string twice. First I count every character in a map, then I return the first character whose count is 1. This is O(n) time.
+---
+import java.util.*;
+
+public class Main {
+    static Character firstUnique(String s) {
+        Map<Character, Integer> counts = new HashMap<>();
+        for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
+        for (char c : s.toCharArray()) {
+            if (counts.get(c) == 1) return c;
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(firstUnique("swiss"));
+        System.out.println(firstUnique("aabb"));
+    }
+}
+=== Coding round | Find the second largest number in an array.
+I keep two variables, largest and second, and go through the array once. A bigger number moves the old largest into second. I skip numbers equal to the largest, so duplicates don't count. This is O(n), better than sorting, which is O(n log n).
+---
+public class Main {
+    static int secondLargest(int[] nums) {
+        int largest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+        for (int n : nums) {
+            if (n > largest) {
+                second = largest;
+                largest = n;
+            } else if (n > second && n != largest) {
+                second = n;
+            }
+        }
+        return second;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(secondLargest(new int[]{10, 45, 45, 20, 30}));
+    }
+}
+=== Coding round | Remove duplicates from a list.
+The short way is to put the list into a LinkedHashSet, which drops duplicates and keeps the order. With streams I can use distinct(), which does the same.
+---
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(3, 1, 3, 2, 1);
+        System.out.println(new ArrayList<>(new LinkedHashSet<>(nums)));
+        System.out.println(nums.stream().distinct().toList());
+    }
+}
+=== Coding round | Print the Fibonacci series.
+Each number is the sum of the two before it, starting from 0 and 1. A loop with two variables is O(n) and uses no extra memory. Simple recursion also works but is very slow for big numbers, because it calculates the same values again and again.
+---
+public class Main {
+    public static void main(String[] args) {
+        int a = 0, b = 1;
+        for (int i = 0; i < 10; i++) {
+            System.out.print(a + " ");
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+        System.out.println();
+    }
+}
+=== Coding round | Check whether a number is prime.
+A prime number is greater than 1 and divides only by 1 and itself. I only need to test divisors up to the square root, because a bigger divisor always has a smaller partner. That makes it O(√n).
+---
+public class Main {
+    static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; (long) i * i <= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        for (int i = 1; i <= 20; i++) {
+            if (isPrime(i)) System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}
+=== Coding round | Two Sum: find two numbers that add up to a target.
+I store each number and its index in a HashMap as I go. For every number I check if target minus that number was already seen. This takes one pass, O(n), instead of O(n²) with two loops.
+---
+import java.util.*;
+
+public class Main {
+    static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();   // value -> index
+        for (int i = 0; i < nums.length; i++) {
+            Integer j = seen.get(target - nums[i]);
+            if (j != null) return new int[]{j, i};
+            seen.put(nums[i], i);
+        }
+        return new int[0];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));
+        System.out.println(Arrays.toString(twoSum(new int[]{1, 2}, 10)));
+    }
+}
+=== Coding round | Check whether two strings are anagrams.
+Two strings are anagrams if they have the same letters in a different order. The easy way is to sort the characters of both and compare, which is O(n log n). Counting the characters in an array or map would be O(n).
+---
+import java.util.Arrays;
+
+public class Main {
+    static boolean isAnagram(String a, String b) {
+        char[] x = a.toLowerCase().toCharArray();
+        char[] y = b.toLowerCase().toCharArray();
+        Arrays.sort(x);
+        Arrays.sort(y);
+        return Arrays.equals(x, y);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAnagram("Listen", "Silent"));
+        System.out.println(isAnagram("java", "lava"));
+    }
+}
+=== Coding round | Check whether brackets are balanced.
+I use a stack. For an opening bracket I push the closing one I expect. For a closing bracket I pop and check that it matches. At the end the stack must be empty. This is O(n).
+---
+import java.util.*;
+
+public class Main {
+    static boolean isBalanced(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '(' -> stack.push(')');
+                case '[' -> stack.push(']');
+                case '{' -> stack.push('}');
+                default -> {
+                    if (stack.isEmpty() || stack.pop() != c) return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isBalanced("{[()]}"));
+        System.out.println(isBalanced("(]"));
+        System.out.println(isBalanced("(("));
+    }
+}
+=== Coding round | Use streams to find the highest-paid employee in each department.
+I group the employees by department with groupingBy() and pass maxBy() as the second collector to keep only the highest salary. toMap() with a merge function is shorter, because it gives the employee directly and not an Optional. This is a common Java 8 interview task.
+---
+import java.util.*;
+import java.util.function.BinaryOperator;
+import java.util.stream.Collectors;
+
+public class Main {
+    record Emp(String name, String dept, int salary) {}
+
+    public static void main(String[] args) {
+        List<Emp> emps = List.of(new Emp("Anu", "IT", 70),
+            new Emp("Meera", "IT", 90), new Emp("Ravi", "HR", 40));
+
+        Map<String, Emp> top = emps.stream().collect(Collectors.toMap(
+            Emp::dept, e -> e,
+            BinaryOperator.maxBy(Comparator.comparingInt(Emp::salary)),
+            TreeMap::new));
+
+        top.forEach((dept, e) -> System.out.println(dept + ": " + e.name() + " " + e.salary()));
+    }
+}

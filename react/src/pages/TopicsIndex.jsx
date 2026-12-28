@@ -7,6 +7,8 @@ import javascriptTopics from './topics/javascriptTopics.js'
 import typescriptTopics from './topics/typescriptTopics.js'
 import reactTopics from './topics/reactTopics.js'
 import angularTopics from './topics/angularTopics.js'
+import javaTopics from './topics/javaTopics.js'
+import springTopics from './topics/springTopics.js'
 import pythonTopics from './topics/pythonTopics.js'
 import aiMlTopics from './topics/aiMlTopics.js'
 import genaiTopics from './topics/genaiTopics.js'
@@ -32,6 +34,8 @@ const pages = [
   { title: 'TypeScript', path: '/typescript-questions', lists: [{ prefix: '', topics: typescriptTopics }] },
   { title: 'React', path: '/react-questions', lists: [{ prefix: '', topics: reactTopics }] },
   { title: 'Angular', path: '/angular-questions', lists: [{ prefix: '', topics: angularTopics }] },
+  { title: 'Java', path: '/java-questions', lists: [{ prefix: '', topics: javaTopics }] },
+  { title: 'Spring Boot', path: '/spring-boot-questions', lists: [{ prefix: '', topics: springTopics }] },
   { title: 'Python', path: '/python-questions', lists: [{ prefix: '', topics: pythonTopics }] },
   { title: 'AI/ML', path: '/ai-ml-questions', lists: [{ prefix: '', topics: aiMlTopics }] },
   { title: 'FastAPI', path: '/fastapi-questions', lists: [{ prefix: '', topics: fastapiTopics }] },

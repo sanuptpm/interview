@@ -1,0 +1,760 @@
+## Getting started with Spring Boot
+=== Basics | What is Spring Boot, and why do we use it?
+Spring Boot is a framework for building Java backend applications and REST APIs quickly. It is built on top of the Spring Framework and removes most of the setup work: it gives sensible default configuration, ready-made dependency bundles called starters, and a web server inside the application. So I can write one class and have a running API.
+---
+@SpringBootApplication
+@RestController
+public class DemoApplication {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello from Spring Boot";
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+>>>
+GET /hello
+=== Basics | What is the difference between Spring and Spring Boot?
+Spring is the core framework: it gives dependency injection, Spring MVC for web, transactions and more, but I have to configure many things myself and deploy to a server. Spring Boot uses the same Spring underneath and adds auto-configuration, starters, an embedded server and production features like health checks. So Spring Boot does not replace Spring; it makes it easier to use.
+---
+// Plain Spring: I would configure the DispatcherServlet, the JSON converter
+// and an external Tomcat myself. Spring Boot does it, so only this is left:
+@RestController
+public class InfoController {
+
+    @GetMapping("/info")
+    public Map<String, Object> info() {
+        return Map.of("status", "running");   // converted to JSON automatically
+    }
+}
+>>>
+GET /info
+=== Basics | I know Express or FastAPI. How is Spring Boot similar?
+The idea is the same: a URL is connected to a function that returns JSON. In Express I write app.get('/users/:id'), in FastAPI I use @app.get, and in Spring Boot I use @GetMapping on a method inside a @RestController class. The main difference is that Spring Boot creates and connects my classes for me with dependency injection, which is close to how services work in Angular.
+---
+record User(int id, String name) {}
+
+@RestController
+public class UserController {
+
+    // Express:  app.get('/users/:id', (req, res) => res.json({...}))
+    // FastAPI:  @app.get('/users/{id}')
+    @GetMapping("/users/{id}")
+    public User getUser(@PathVariable int id) {
+        return new User(id, "Anu");
+    }
+}
+>>>
+GET /users/7
+=== Basics | How do you create and run a Spring Boot project?
+I go to start.spring.io, choose Maven or Gradle, the Java version and the dependencies, such as Spring Web, and download the project. Java code goes in src/main/java, settings in src/main/resources/application.properties and tests in src/test/java. I run it with the Maven wrapper, or build a jar and run that. The default port is 8080.
+---text:bash
+# project structure
+# pom.xml                                  dependencies (like package.json)
+# src/main/java/.../DemoApplication.java   start class
+# src/main/resources/application.properties
+# src/test/java                            tests
+
+./mvnw spring-boot:run              # run while developing
+./mvnw clean package                # build the jar
+java -jar target/demo-0.0.1-SNAPSHOT.jar
+>>>
+Tomcat started on port 8080 (http) with context path '/'
+Started DemoApplication in 1.4 seconds
+=== Basics | What does @SpringBootApplication do?
+It is one annotation that combines three. @SpringBootConfiguration marks the class as a source of configuration, @EnableAutoConfiguration turns on auto-configuration, and @ComponentScan finds my classes in this package and the packages below it. That is why the main class should be in the root package; a class outside it will not be found.
+---
+@SpringBootApplication     // = @SpringBootConfiguration
+                           // + @EnableAutoConfiguration + @ComponentScan
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+@Component                 // found by the component scan
+class Greeter {
+    Greeter() { System.out.println("Greeter was found and created"); }
+}
+>>>
+=== Basics | What are Spring Boot starters?
+A starter is one dependency that brings in a full set of libraries that work together. For example, the web starter brings Spring MVC, Tomcat and a JSON library. I don't write versions, because the Spring Boot parent picks versions that are tested together. In Spring Boot 4 the web starter is called spring-boot-starter-webmvc; in version 3 it was spring-boot-starter-web.
+---text:xml
+<!-- pom.xml -->
+<parent>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-parent</artifactId>
+  <version>4.2.1</version>
+</parent>
+
+<dependencies>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-webmvc</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+  </dependency>
+</dependencies>
+>>>
+Common starters:
+webmvc      -> REST APIs with Tomcat
+data-jpa    -> database access with Hibernate
+validation  -> @NotBlank, @Email ...
+security    -> login and access rules
+actuator    -> health checks and metrics
+test        -> JUnit and Mockito
+=== Intermediate | What is auto-configuration, and how does it work?
+Spring Boot looks at the libraries on the classpath, my properties and the beans I already defined, and then creates the missing beans itself. For example, if it finds the H2 driver and no DataSource bean, it creates one. It works with conditions such as @ConditionalOnClass and @ConditionalOnMissingBean, so if I define my own bean, Spring Boot steps back. Running with --debug prints a report of what was configured.
+---
+@Component
+public class ShowAutoConfig implements CommandLineRunner {
+    private final ApplicationContext context;
+
+    public ShowAutoConfig(ApplicationContext context) {
+        this.context = context;
+    }
+
+    @Override
+    public void run(String... args) {
+        // I never defined these beans. Spring Boot did.
+        System.out.println(context.getBean(DataSource.class).getClass().getSimpleName());
+        System.out.println(context.getBean(DispatcherServlet.class).getClass().getSimpleName());
+    }
+}
+>>>
+=== Basics | What is an embedded server in Spring Boot?
+The web server, Tomcat by default, is packed inside my application jar. I don't install a server or deploy a WAR file; I just run java -jar and the API is up. This also makes it easy to run in Docker. I can change the port with server.port, or replace Tomcat with Jetty.
+---
+@Component
+public class ServerInfo {
+
+    @EventListener
+    public void onStart(WebServerInitializedEvent event) {
+        String server = event.getWebServer().getClass().getSimpleName();
+        System.out.println("Started inside the app: " + server);
+    }
+}
+>>>
+=== Basics | What is CommandLineRunner used for?
+It is an interface with one run() method that Spring Boot calls once, right after the application has started. I use it for small startup work, like adding sample data or checking a setting. ApplicationRunner is the same, but gives the arguments already parsed.
+---
+@Configuration
+public class StartupConfig {
+
+    @Bean
+    CommandLineRunner loadData() {
+        return args -> System.out.println("App started, loading sample data");
+    }
+}
+>>>
+
+## Beans & dependency injection
+=== Basics | What are Inversion of Control and dependency injection?
+Inversion of Control means I don't create and connect my objects; the Spring container does it. Dependency injection is how it does it: a class says what it needs in its constructor, and Spring passes it in. This keeps classes loosely connected and easy to test, because I can pass a fake object in a test. Angular services work in the same way.
+---
+@Service
+public class PriceService {
+    public int priceOf(String item) { return item.length() * 10; }
+}
+
+@RestController
+public class PriceController {
+    private final PriceService service;
+
+    public PriceController(PriceService service) {   // Spring passes it in
+        this.service = service;                      // no "new PriceService()"
+    }
+
+    @GetMapping("/price/{item}")
+    public int price(@PathVariable String item) {
+        return service.priceOf(item);
+    }
+}
+>>>
+GET /price/pen
+=== Basics | What is a Spring bean, and what is the ApplicationContext?
+A bean is an object that Spring creates and manages. I make one by putting an annotation like @Component or @Service on a class, or with a @Bean method. The ApplicationContext is the container that holds all the beans, creates them in the right order and injects them where they are needed.
+---
+@Component
+public class EmailSender {
+    public String send() { return "email sent"; }
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final ApplicationContext context;
+    public Demo(ApplicationContext context) { this.context = context; }
+
+    @Override
+    public void run(String... args) {
+        System.out.println(context.containsBean("emailSender"));   // name = class name
+        System.out.println(context.getBean(EmailSender.class).send());
+    }
+}
+>>>
+=== Basics | What is the difference between @Component, @Service, @Repository and @Controller?
+All four make the class a Spring bean. @Component is the general one, @Service is for business logic, @Repository is for database access and also converts database errors into Spring's exceptions, and @Controller handles web requests. Using the right one shows the layer: the controller calls the service, and the service calls the repository.
+---
+@Repository
+public class UserRepository {
+    public String findName(int id) { return id == 1 ? "anu" : null; }
+}
+
+@Service
+public class UserService {
+    private final UserRepository repo;
+    public UserService(UserRepository repo) { this.repo = repo; }
+
+    public String displayName(int id) {              // business logic
+        String name = repo.findName(id);
+        return name == null ? "Guest" : name.toUpperCase();
+    }
+}
+
+@RestController
+public class UserController {
+    private final UserService service;
+    public UserController(UserService service) { this.service = service; }
+
+    @GetMapping("/name/{id}")
+    public String name(@PathVariable int id) { return service.displayName(id); }
+}
+>>>
+GET /name/1
+GET /name/2
+=== Basics | Why is constructor injection better than field injection?
+With constructor injection the fields can be final, the object can't be created without what it needs, and in a unit test I can simply call new with a fake. With @Autowired on a field, the dependency is hidden and harder to test. If a class has only one constructor, I don't even need @Autowired.
+---
+@Service
+public class TaxService {
+    public double tax(double amount) { return amount * 0.18; }
+}
+
+@Service
+public class OrderService {
+    // Field injection (avoid):  @Autowired private TaxService tax;
+
+    private final TaxService tax;                 // final: always set
+
+    public OrderService(TaxService tax) {         // no @Autowired needed
+        this.tax = tax;
+    }
+    public double total(double amount) { return amount + tax.tax(amount); }
+}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final OrderService orders;
+    public Demo(OrderService orders) { this.orders = orders; }
+    public void run(String... args) { System.out.println(orders.total(100)); }
+}
+>>>
+=== Basics | What are @Configuration and @Bean?
+@Bean goes on a method, and the object it returns becomes a Spring bean. Those methods live in a class marked with @Configuration. I use @Bean when I can't put @Component on the class, for example because it comes from a library, or when creating the object needs some setup.
+---
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Clock clock() {          // Clock is a JDK class, I can't annotate it
+        return Clock.fixed(Instant.parse("2026-01-15T10:00:00Z"), ZoneOffset.UTC);
+    }
+}
+
+@RestController
+public class TimeController {
+    private final Clock clock;
+    public TimeController(Clock clock) { this.clock = clock; }
+
+    @GetMapping("/today")
+    public LocalDate today() { return LocalDate.now(clock); }
+}
+>>>
+GET /today
+=== Intermediate | What are @Primary and @Qualifier?
+If two beans have the same type, Spring does not know which one to inject and the application fails to start. @Primary marks one as the default choice. @Qualifier picks a specific bean by name where it is injected, and it wins over @Primary.
+---
+public interface Notifier { String send(); }
+
+@Component @Primary
+class EmailNotifier implements Notifier { public String send() { return "email"; } }
+
+@Component("sms")
+class SmsNotifier implements Notifier { public String send() { return "sms"; } }
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final Notifier normal;
+    private final Notifier urgent;
+
+    public Demo(Notifier normal, @Qualifier("sms") Notifier urgent) {
+        this.normal = normal;
+        this.urgent = urgent;
+    }
+    public void run(String... args) {
+        System.out.println(normal.send() + " " + urgent.send());
+    }
+}
+>>>
+=== Intermediate | What are bean scopes?
+The scope decides how many objects Spring creates. singleton is the default: one object for the whole application. prototype creates a new object each time the bean is asked for. For web apps there are also request, one per HTTP request, and session, one per user session. Because singletons are shared by all requests, I must not keep user data in their fields.
+---
+@Component                       // singleton by default
+class Shared {}
+
+@Component @Scope("prototype")
+class Fresh {}
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final ApplicationContext context;
+    public Demo(ApplicationContext context) { this.context = context; }
+
+    public void run(String... args) {
+        System.out.println(context.getBean(Shared.class) == context.getBean(Shared.class));
+        System.out.println(context.getBean(Fresh.class) == context.getBean(Fresh.class));
+    }
+}
+>>>
+=== Intermediate | What is the life cycle of a bean?
+Spring creates the object, injects its dependencies, and then calls the method marked with @PostConstruct. After that the bean is ready to use. When the application stops, Spring calls the @PreDestroy method, where I close connections or other resources. I use @PostConstruct for setup that needs the injected dependencies.
+---
+@Component
+public class CacheLoader {
+    public CacheLoader() { System.out.println("1. created"); }
+
+    @PostConstruct
+    void init() { System.out.println("2. ready: load the cache"); }
+
+    @PreDestroy
+    void cleanup() { System.out.println("3. app stopping: clean up"); }
+}
+>>>
+=== Advanced | What is a circular dependency, and how do you fix it?
+It happens when bean A needs B and B needs A, so Spring can't create either one first and the application does not start. The best fix is to change the design: move the shared logic into a third class that both use, or have one of them publish an event. @Lazy on one constructor parameter also works, but it only hides the problem.
+---
+class OrderService { OrderService(UserService users) {} }
+class UserService { UserService(OrderService orders) {} }
+
+@Component
+public class Demo implements CommandLineRunner {
+    public void run(String... args) {
+        // a small extra container, only to show the failure
+        try (var ctx = new AnnotationConfigApplicationContext(
+                OrderService.class, UserService.class)) {
+            System.out.println("started");
+        } catch (UnsatisfiedDependencyException e) {
+            System.out.println(NestedExceptionUtils.getMostSpecificCause(e)
+                .getClass().getSimpleName());
+        }
+    }
+}
+>>>
+
+## REST APIs
+=== Basics | What is the difference between @Controller and @RestController?
+@RestController is @Controller plus @ResponseBody. In a @RestController the returned object is written to the response as JSON. In a plain @Controller the returned string is treated as the name of an HTML page to show, unless the method has @ResponseBody. For APIs I use @RestController.
+---
+@RestController
+public class ApiController {
+    @GetMapping("/a")
+    public Map<String, String> a() { return Map.of("from", "RestController"); }
+}
+
+@Controller
+public class PageController {
+    @GetMapping("/b")
+    @ResponseBody                // without it, Spring looks for an HTML view
+    public Map<String, String> b() { return Map.of("from", "Controller"); }
+}
+>>>
+GET /a
+GET /b
+=== Basics | How do you map GET, POST, PUT and DELETE requests?
+I use @GetMapping to read, @PostMapping to create, @PutMapping to replace, @PatchMapping to change some fields and @DeleteMapping to delete. @RequestMapping on the class sets the common start of the URL. If the URL exists but the method does not, Spring returns 405.
+---
+@RestController
+@RequestMapping("/tasks")
+public class TaskController {
+
+    @GetMapping
+    public String list() { return "all tasks"; }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public String create() { return "created"; }
+
+    @PutMapping("/{id}")
+    public String update(@PathVariable int id) { return "updated " + id; }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable int id) { }
+}
+>>>
+GET /tasks
+POST /tasks
+PUT /tasks/5
+DELETE /tasks/5
+=== Basics | What is the difference between @PathVariable, @RequestParam and @RequestBody?
+@PathVariable reads a value from the URL path, like the 5 in /users/5, and I use it to identify one item. @RequestParam reads a value after the question mark, like ?page=2, for filters and options, and it can have a default. @RequestBody converts the JSON body into a Java object, mostly for POST and PUT.
+---
+record NewUser(String name, int age) {}
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @GetMapping("/{id}")
+    public String one(@PathVariable int id) { return "user " + id; }
+
+    @GetMapping
+    public String search(@RequestParam String city,
+                         @RequestParam(defaultValue = "1") int page) {
+        return city + ", page " + page;
+    }
+
+    @PostMapping
+    public String create(@RequestBody NewUser user) {
+        return user.name() + " is " + user.age();
+    }
+}
+>>>
+GET /users/5
+GET /users?city=Kochi
+GET /users?city=Kochi&page=3
+POST /users {"name":"Anu","age":28}
+=== Basics | What is ResponseEntity?
+ResponseEntity lets me control the whole HTTP response: the status code, the headers and the body. If I only return an object, the status is always 200. I use ResponseEntity when the status depends on the result, for example 200 if the user is found and 404 if not.
+---
+@RestController
+public class UserController {
+    private final Map<Integer, String> users = Map.of(1, "Anu");
+
+    @GetMapping("/users/{id}")
+    public ResponseEntity<String> get(@PathVariable int id) {
+        String name = users.get(id);
+        if (name == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(name);
+    }
+}
+>>>
+GET /users/1
+GET /users/2
+=== Basics | Which HTTP status codes do you return from a REST API?
+200 for a successful read or update, 201 when something is created, and 204 when there is no body, such as after a delete. 400 means the request data is wrong, 401 means not logged in, 403 means logged in but not allowed, 404 means not found, and 409 is a conflict like a duplicate email. 500 is an error in my server.
+---
+@RestController
+public class StatusController {
+
+    @PostMapping("/orders")
+    public ResponseEntity<String> create() {
+        return ResponseEntity.created(URI.create("/orders/10")).body("order 10");
+    }
+
+    @GetMapping("/orders/{id}")
+    public String get(@PathVariable int id) {
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+    }
+}
+>>>
+POST /orders
+GET /orders/99
+GET /orders/abc
+=== Intermediate | What is a DTO, and why not return the entity directly?
+A DTO (data transfer object) is a simple class that has only the data I want to send or receive. If I return the database entity, I can leak private fields like a password hash, and any change in the table also changes my API. A Java record is a good fit for a DTO.
+---
+class UserEntity {                       // what the database has
+    long id = 1; String name = "Anu"; String passwordHash = "x9f...";
+}
+
+record UserDto(long id, String name) {   // what the client may see
+    static UserDto from(UserEntity u) { return new UserDto(u.id, u.name); }
+}
+
+@RestController
+public class UserController {
+    @GetMapping("/me")
+    public UserDto me() {
+        return UserDto.from(new UserEntity());   // no password in the JSON
+    }
+}
+>>>
+GET /me
+=== Intermediate | How do you validate request data?
+I add the validation starter, put annotations like @NotBlank, @Email, @Min and @Size on the DTO fields, and add @Valid before the @RequestBody. If the data is wrong, Spring throws MethodArgumentNotValidException and returns 400 before my method runs. It is like Pydantic models in FastAPI. I usually turn the errors into a simple JSON.
+---
+record SignupRequest(
+    @NotBlank(message = "name is required") String name,
+    @Email(message = "email is not valid") String email,
+    @Min(value = 18, message = "must be 18 or older") int age) {}
+
+@RestController
+public class SignupController {
+
+    @PostMapping("/signup")
+    public String signup(@Valid @RequestBody SignupRequest request) {
+        return "welcome " + request.name();
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> invalid(MethodArgumentNotValidException e) {
+        Map<String, String> errors = new TreeMap<>();
+        e.getBindingResult().getFieldErrors()
+            .forEach(f -> errors.put(f.getField(), f.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(errors);
+    }
+}
+>>>
+POST /signup {"name":"Anu","email":"anu@example.com","age":28}
+POST /signup {"name":"","email":"wrong","age":10}
+=== Intermediate | How do you handle exceptions globally?
+I create one class with @RestControllerAdvice and add a method with @ExceptionHandler for each exception type. Then every controller returns errors in the same format and I don't repeat try-catch. ProblemDetail is Spring's class for the standard error JSON.
+---
+class UserNotFoundException extends RuntimeException {
+    UserNotFoundException(int id) { super("User " + id + " not found"); }
+}
+
+@RestController
+public class UserController {
+    @GetMapping("/users/{id}")
+    public String get(@PathVariable int id) {
+        if (id != 1) throw new UserNotFoundException(id);
+        return "Anu";
+    }
+}
+
+@RestControllerAdvice
+public class GlobalErrors {
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail notFound(UserNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+}
+>>>
+GET /users/1
+GET /users/5
+=== Intermediate | What happens when a request reaches a Spring Boot application?
+The request first passes through the filters, for example the security filter. Then it reaches the DispatcherServlet, the front controller of Spring MVC. It finds the matching controller method, converts the path, params and body into Java objects, and calls the method. The controller calls the service and the repository, and the returned object is converted to JSON.
+---
+@Component
+class LogFilter extends OncePerRequestFilter {
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res,
+                                    FilterChain chain) throws ServletException, IOException {
+        System.out.println("1. filter: before");
+        chain.doFilter(req, res);
+        System.out.println("4. filter: after");
+    }
+}
+
+@Service
+class HelloService {
+    String text() { System.out.println("3. service"); return "hi"; }
+}
+
+@RestController
+public class HelloController {
+    private final HelloService service;
+    public HelloController(HelloService service) { this.service = service; }
+
+    @GetMapping("/hi")
+    public String hi() { System.out.println("2. controller"); return service.text(); }
+}
+>>>
+GET /hi
+=== Advanced | What is the difference between a filter and an interceptor?
+A filter belongs to the servlet layer and runs before the DispatcherServlet, so it sees every request and can change the request or response. An interceptor belongs to Spring MVC and runs just before and after the controller method, so it knows which controller method will be called. I use a filter for security or logging of everything, and an interceptor for things related to controllers.
+---
+@Component
+class MyFilter extends OncePerRequestFilter {
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res,
+                                    FilterChain chain) throws ServletException, IOException {
+        System.out.println("filter");
+        chain.doFilter(req, res);
+    }
+}
+
+class MyInterceptor implements HandlerInterceptor {
+    public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) {
+        System.out.println("interceptor -> " + ((HandlerMethod) handler).getMethod().getName());
+        return true;                       // false would stop the request
+    }
+}
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(new MyInterceptor()).addPathPatterns("/api/**");
+    }
+}
+
+@RestController
+public class ApiController {
+    @GetMapping("/api/items") public String items() { return "items"; }
+}
+>>>
+GET /api/items
+=== Intermediate | How do you fix a CORS error with a React or Angular frontend?
+The browser blocks a frontend on one origin, like localhost:3000, from reading an API on another, like localhost:8080, unless the API allows it. In Spring Boot I add @CrossOrigin on a controller, or better, set the allowed origins once for the whole application in a WebMvcConfigurer. In production I list only my real frontend domain.
+---
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins("http://localhost:3000")
+                .allowedMethods("GET", "POST", "PUT", "DELETE");
+    }
+}
+
+@RestController
+public class ApiController {
+    @GetMapping("/api/data") public String data() { return "data"; }
+}
+>>>
+GET /api/data Origin=http://localhost:3000
+GET /api/data Origin=http://evil.example
+=== Intermediate | How do you call another REST API from Spring Boot?
+I use RestClient, which is the modern choice for normal blocking code. RestTemplate is the older one and still common in existing projects, and WebClient is for reactive code. The JSON response is converted into my record, and fields I don't list are ignored. It is like fetch or axios in JavaScript.
+---
+record Post(int id, String title) {}
+
+@RestController
+public class PostController {
+    private final RestClient client =
+        RestClient.create("https://jsonplaceholder.typicode.com");
+
+    @GetMapping("/first-post")
+    public Post firstPost() {
+        return client.get()
+            .uri("/posts/{id}", 1)
+            .retrieve()
+            .body(Post.class);
+    }
+}
+>>>
+GET /first-post
+
+## Configuration & profiles
+=== Basics | What is application.properties, and how do you read a value?
+It is the settings file in src/main/resources, where I put things like the port, the database URL and my own values. I read one value with @Value("${name}"), and I can give a default after a colon. The same settings can be written in application.yml. It has the same job as a .env file in Node.
+---
+// application.properties: app.name=My Shop
+
+@RestController
+public class ConfigController {
+
+    @Value("${app.name}")
+    private String name;
+
+    @Value("${app.currency:INR}")     // INR is the default
+    private String currency;
+
+    @GetMapping("/config")
+    public String config() { return name + " / " + currency; }
+}
+>>>
+GET /config
+=== Basics | What is the difference between application.properties and application.yml?
+They do the same job, only the format is different. Properties uses one full key per line, and YAML uses indentation, so long keys are not repeated and it is easier to read. In YAML the spaces matter. I choose one format per project; if both are in the same place, the properties file wins.
+---text:yaml
+# application.properties
+#   server.port=8081
+#   spring.datasource.url=jdbc:postgresql://localhost:5432/shop
+#   spring.datasource.username=app
+
+# the same in application.yml
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: app
+    password: ${DB_PASSWORD}     # from an environment variable
+>>>
+Both files give the same settings:
+port 8081, database "shop", password from DB_PASSWORD
+=== Intermediate | What is @ConfigurationProperties?
+It connects a group of settings with the same prefix to one Java class or record. It is better than many @Value fields because the settings are in one place, have real types, and can be validated at startup. I turn it on with @ConfigurationPropertiesScan or @EnableConfigurationProperties.
+---
+// application.properties: mail.host=smtp.example.com
+// application.properties: mail.port=587
+// application.properties: mail.admins=anu,ravi
+
+@ConfigurationProperties(prefix = "mail")
+record MailSettings(String host, int port, List<String> admins) {}
+
+@Configuration
+@EnableConfigurationProperties(MailSettings.class)
+public class MailConfig {
+    @Bean
+    CommandLineRunner show(MailSettings mail) {
+        return args -> {
+            System.out.println(mail.host() + ":" + mail.port());
+            System.out.println(mail.admins());
+        };
+    }
+}
+>>>
+=== Intermediate | What are profiles in Spring Boot?
+Profiles let me use different settings and beans for each environment, like dev, test and prod. I put the settings in files such as application-dev.properties and application-prod.properties, and choose one with spring.profiles.active or the SPRING_PROFILES_ACTIVE environment variable. @Profile on a bean means it is created only in that profile.
+---
+// application.properties: spring.profiles.active=dev
+
+interface PaymentGateway { String pay(); }
+
+@Component @Profile("dev")
+class FakeGateway implements PaymentGateway { public String pay() { return "fake payment"; } }
+
+@Component @Profile("prod")
+class RealGateway implements PaymentGateway { public String pay() { return "real payment"; } }
+
+@Component
+public class Demo implements CommandLineRunner {
+    private final PaymentGateway gateway;
+    public Demo(PaymentGateway gateway) { this.gateway = gateway; }
+    public void run(String... args) { System.out.println(gateway.pay()); }
+}
+>>>
+=== Intermediate | Where do you keep passwords and secrets, and which setting wins?
+I never put secrets in Git. I pass them as environment variables or use a secret manager such as AWS Secrets Manager. If the same setting is in several places, command-line arguments win over environment variables, and those win over the properties file. So SERVER_PORT=9000 overrides server.port in the file.
+---text:bash
+# application.properties has:  server.port=8080
+
+java -jar app.jar                                         # uses 8080
+SERVER_PORT=9000 java -jar app.jar                        # environment variable
+SERVER_PORT=9000 java -jar app.jar --server.port=9100     # argument wins
+
+# secrets stay outside the code
+SPRING_DATASOURCE_PASSWORD=$DB_PASSWORD java -jar app.jar
+>>>
+Tomcat started on port 8080 (http)
+Tomcat started on port 9000 (http)
+Tomcat started on port 9100 (http)
+=== Basics | How does logging work in Spring Boot?
+Spring Boot uses SLF4J with Logback, already set up. I create a logger and call debug, info, warn or error, and I use {} to put values in the message. The default level is INFO, so debug messages are hidden. I change it with logging.level in the properties. Logs are better than System.out.println because they have levels, times and can go to a file.
+---
+// application.properties: logging.level.demo=INFO
+// application.properties: logging.pattern.console=%-5level %logger{0} - %msg%n
+
+@RestController
+public class OrderController {
+    private static final Logger log = LoggerFactory.getLogger(OrderController.class);
+
+    @GetMapping("/orders/{id}")
+    public String get(@PathVariable int id) {
+        log.debug("not shown at INFO level");
+        log.info("Loading order {}", id);
+        log.warn("Stock is low");
+        return "order " + id;
+    }
+}
+>>>
+GET /orders/3

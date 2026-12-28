@@ -1,0 +1,23 @@
+// Hidden from the page: runs the JUnit test classes and prints one line per test.
+class Driver {
+    public static void main(String[] args) throws Exception {
+        var out = System.out;
+        int[] n = new int[2];
+        var request = org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder.request()
+            .selectors(org.junit.platform.engine.discovery.DiscoverySelectors.selectClass(TEST.class)).build();
+        var lines = new java.util.TreeSet<String>();
+        org.junit.platform.launcher.core.LauncherFactory.create().execute(request,
+            new org.junit.platform.launcher.TestExecutionListener() {
+                public void executionFinished(org.junit.platform.launcher.TestIdentifier id, org.junit.platform.engine.TestExecutionResult r) {
+                    r.getThrowable().ifPresent(Throwable::printStackTrace);
+                    if (!id.isTest()) return;
+                    boolean ok = r.getStatus() == org.junit.platform.engine.TestExecutionResult.Status.SUCCESSFUL;
+                    n[ok ? 0 : 1]++;
+                    lines.add((ok ? "PASS " : "FAIL ") + id.getDisplayName());
+                }
+            });
+        lines.forEach(out::println);
+        out.println("Tests: " + n[0] + " passed, " + n[1] + " failed");
+        System.exit(n[1] > 0 || n[0] == 0 ? 1 : 0);
+    }
+}
