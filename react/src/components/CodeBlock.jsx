@@ -23,7 +23,7 @@ function CodeBlock({ code, language = 'javascript', className = '' }) {
 
   return (
     <div
-      className={`code-theme overflow-x-auto rounded-lg border border-slate-200 bg-white py-2 font-mono text-[13px] leading-6 ${className}`}
+      className={`code-theme overflow-x-auto rounded-lg border border-slate-200 bg-white py-2 font-mono text-sm leading-6 ${className}`}
     >
       <div className="min-w-max">
         {lines.map((html, i) => (

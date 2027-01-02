@@ -18,23 +18,22 @@ const topicGroups = groupPages(noteTopics.map(({ title, questions }) => ({ title
 function LoginPage({ loading, error }) {
   return (
     <main className="grid min-h-screen bg-white text-slate-900 lg:grid-cols-2">
-      <section className="relative flex flex-col justify-center overflow-hidden bg-slate-950 px-6 py-12 text-white max-lg:order-2 sm:px-12 xl:px-20">
-        <div aria-hidden="true" className="absolute -top-40 -left-40 size-[32rem] rounded-full bg-indigo-600/30 blur-3xl" />
-        <div className="relative mx-auto w-full max-w-lg">
+      <section className="flex flex-col justify-center bg-indigo-50 px-6 py-12 max-lg:order-2 sm:px-12 xl:px-20">
+        <div className="mx-auto w-full max-w-lg">
           <h2 className="text-3xl font-bold tracking-tight text-balance xl:text-4xl">
             Crack your next tech interview
           </h2>
-          <p className="mt-3 text-slate-300">
+          <p className="mt-3 text-slate-700">
             {noteTopics.length} topics, from the basics to advanced. Learn, revise and test yourself in one place.
           </p>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {contents.map(([count, name, text]) => (
-              <li key={name} className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <li key={name}>
                 <p className="font-semibold">
-                  <span className="text-2xl font-bold text-indigo-300">{count}</span> {name}
+                  <span className="text-2xl font-bold text-indigo-700">{count}</span> {name}
                 </p>
-                <p className="mt-1 text-sm text-slate-400">{text}</p>
+                <p className="mt-1 text-sm text-slate-600">{text}</p>
               </li>
             ))}
           </ul>
@@ -42,16 +41,16 @@ function LoginPage({ loading, error }) {
           <dl className="mt-8 space-y-3 text-sm">
             {topicGroups.map((group) => (
               <div key={group.title} className="sm:grid sm:grid-cols-[11rem_1fr] sm:gap-3">
-                <dt className="text-slate-400">{group.title}</dt>
-                <dd className="font-medium text-slate-100">{group.pages.map((page) => page.title).join(', ')}</dd>
+                <dt className="text-slate-600">{group.title}</dt>
+                <dd className="font-medium text-slate-900">{group.pages.map((page) => page.title).join(', ')}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-            <p className="font-semibold text-indigo-300">What is a closure?</p>
-            <p className="mt-1 text-slate-300">A function that remembers the variables from where it was created.</p>
-            <p className="mt-3 rounded-lg bg-emerald-400/10 px-3 py-2 text-emerald-200">
+          <div className="mt-8 rounded-xl bg-white p-5">
+            <p className="font-bold text-slate-900">What is a closure?</p>
+            <p className="mt-1 text-slate-700">A function that remembers the variables from where it was created.</p>
+            <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-emerald-950">
               <strong>Easy to remember: </strong>a closure is a backpack. The function carries its variables from home.
             </p>
           </div>

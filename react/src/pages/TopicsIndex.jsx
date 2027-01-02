@@ -2,27 +2,12 @@ import { Link } from 'react-router-dom'
 import { slug } from '../lib/levels.js'
 import { groupPages } from '../lib/topicGroups.js'
 import { noteTopics } from '../lib/noteTopics.js'
+import { countOf, questionPages } from '../lib/questionIndex.js'
+import { accentOf } from '../lib/topicLook.js'
+import { RowList, TopicIcon, TopicRow } from '../components/TopicRow.jsx'
+import awsStudyTopics from './topics/awsStudyTopics.js'
 import UserMenu from '../components/UserMenu.jsx'
 import MyHighlights from '../components/MyHighlights.jsx'
-import cssTopics from './topics/cssTopics.js'
-import jsBasicsTopics from './topics/jsBasicsTopics.js'
-import javascriptTopics from './topics/javascriptTopics.js'
-import typescriptTopics from './topics/typescriptTopics.js'
-import reactTopics from './topics/reactTopics.js'
-import angularTopics from './topics/angularTopics.js'
-import javaTopics from './topics/javaTopics.js'
-import springTopics from './topics/springTopics.js'
-import pythonTopics from './topics/pythonTopics.js'
-import aiMlTopics from './topics/aiMlTopics.js'
-import mcqTopics from './topics/mcqTopics.js'
-import genaiTopics from './topics/genaiTopics.js'
-import fastapiTopics from './topics/fastapiTopics.js'
-import databaseTopics from './topics/databaseTopics.js'
-import gitTopics from './topics/gitTopics.js'
-import dockerTopics from './topics/dockerTopics.js'
-import awsTopics from './topics/awsTopics.js'
-import awsStudyTopics from './topics/awsStudyTopics.js'
-import awsExamTopics from './topics/awsExamTopics.js'
 
 const noteFiles = import.meta.glob('./notes/*Notes.js', { eager: true })
 
@@ -35,14 +20,12 @@ const noteListOf = ({ name }) =>
       }))
     : awsStudyTopics
 
-// Every question page and its sub-topic lists. `prefix` matches the idPrefix the
-// page uses for its anchors (the JavaScript page has two lists).
-const questionPages = [
+// Short Notes first: one line for each topic, opening its notes page
+const indexPages = [
   {
     title: 'Short Notes',
     path: '/notes',
     unit: 'notes',
-    // One line for each topic, opening its notes page
     lists: [
       {
         prefix: '',
@@ -54,36 +37,12 @@ const questionPages = [
       },
     ],
   },
-  { title: 'MCQ Practice', path: '/mcq', lists: [{ prefix: '', topics: mcqTopics }] },
-  { title: 'GenAI & RAG', path: '/genai-rag-questions', lists: [{ prefix: '', topics: genaiTopics }] },
-  { title: 'CSS', path: '/css-questions', lists: [{ prefix: '', topics: cssTopics }] },
-  {
-    title: 'JavaScript',
-    path: '/javascript',
-    lists: [
-      { label: 'Basics', prefix: 'b-', topics: jsBasicsTopics },
-      { label: 'Interview questions', prefix: 'q-', topics: javascriptTopics },
-    ],
-  },
-  { title: 'TypeScript', path: '/typescript-questions', lists: [{ prefix: '', topics: typescriptTopics }] },
-  { title: 'React', path: '/react-questions', lists: [{ prefix: '', topics: reactTopics }] },
-  { title: 'Angular', path: '/angular-questions', lists: [{ prefix: '', topics: angularTopics }] },
-  { title: 'Java', path: '/java-questions', lists: [{ prefix: '', topics: javaTopics }] },
-  { title: 'Spring Boot', path: '/spring-boot-questions', lists: [{ prefix: '', topics: springTopics }] },
-  { title: 'Python', path: '/python-questions', lists: [{ prefix: '', topics: pythonTopics }] },
-  { title: 'AI/ML', path: '/ai-ml-questions', lists: [{ prefix: '', topics: aiMlTopics }] },
-  { title: 'FastAPI', path: '/fastapi-questions', lists: [{ prefix: '', topics: fastapiTopics }] },
-  { title: 'Database', path: '/database-questions', lists: [{ prefix: '', topics: databaseTopics }] },
-  { title: 'Git', path: '/git-questions', lists: [{ prefix: '', topics: gitTopics }] },
-  { title: 'Docker', path: '/docker-questions', lists: [{ prefix: '', topics: dockerTopics }] },
-  { title: 'AWS', path: '/aws-questions', lists: [{ prefix: '', topics: awsTopics }] },
-  { title: 'AWS Study Guide', path: '/aws-study', lists: [{ prefix: '', topics: awsStudyTopics }] },
-  { title: 'AWS Practice Test', path: '/aws-exam', lists: [{ prefix: '', topics: awsExamTopics }] },
+  ...questionPages,
 ]
 
 // Short notes have the same sub-topics as the questions, so each line also links to its notes.
 // (AWS has its own study guide box.)
-const pages = questionPages.map((page) => ({
+const pages = indexPages.map((page) => ({
   ...page,
   notesPath: noteTopics.find((item) => item.name && item.questions === page.path)?.path,
 }))
@@ -95,9 +54,6 @@ const highlightPages = [
   ...questionPages,
   ...noteTopics.filter((item) => item.name).map((item) => ({ title: item.title + ' notes', path: item.path })),
 ]
-
-const countOf = (lists) =>
-  lists.reduce((sum, list) => sum + list.topics.reduce((n, t) => n + t.questions.length, 0), 0)
 
 // One page that lists every topic and its sub-topics, linking straight to each section,
 // plus the coding programs. `programs` is the program list from App.jsx (group: 'program').
@@ -112,7 +68,7 @@ function TopicsIndex({ programs = [] }) {
           <UserMenu />
         </div>
         <h1 className="mt-4 text-3xl font-bold tracking-tight">Index</h1>
-        <p className="mt-2 text-slate-500">
+        <p className="mt-2 text-slate-600">
           Every topic and sub-topic. Click one to jump straight to it.
         </p>
 
@@ -127,7 +83,8 @@ function TopicsIndex({ programs = [] }) {
                 <a
                   key={page.path}
                   href={'#' + slug(page.title)}
-                  className="rounded-full bg-indigo-50 px-3 py-1 text-sm text-indigo-700 hover:bg-indigo-100"
+                  style={accentOf(page.path)}
+                  className="rounded-full bg-(--accent-soft) px-3 py-1 text-sm font-medium text-(--accent) hover:underline"
                 >
                   {page.title}
                 </a>
@@ -138,7 +95,7 @@ function TopicsIndex({ programs = [] }) {
             <span className="w-44 text-sm font-semibold text-slate-500 max-sm:w-full">Programs</span>
             <a
               href="#coding-programs"
-              className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-700 hover:bg-amber-100"
+              className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700 hover:underline"
             >
               Coding Programs
             </a>
@@ -148,42 +105,44 @@ function TopicsIndex({ programs = [] }) {
         {groups.map((group) => (
           <div key={group.title} className="mt-10">
             <h2 className="border-b border-slate-200 pb-2 text-xl font-bold">{group.title}</h2>
-            <div className="mt-4 grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,26rem),1fr))]">
+            <div className="mt-6 grid gap-x-12 gap-y-10 grid-cols-[repeat(auto-fit,minmax(min(100%,26rem),1fr))]">
               {group.pages.map((page) => (
                 <section
                   key={page.path}
                   id={slug(page.title)}
-                  className="scroll-mt-4 rounded-2xl border border-slate-200 p-5 shadow-sm"
+                  style={accentOf(page.path)}
+                  className="scroll-mt-4"
                 >
-                  <h3 className="flex items-baseline justify-between">
-                    <Link to={page.path} className="text-lg font-semibold hover:text-indigo-600">
+                  <h3 className="flex items-center gap-3">
+                    <TopicIcon path={page.path} />
+                    <Link to={page.path} className="flex-1 text-lg font-bold hover:text-(--accent)">
                       {page.title}
                     </Link>
-                    <span className="text-sm text-slate-400">{countOf(page.lists)} {page.unit || 'questions'}</span>
+                    <span className="text-sm text-slate-600">{countOf(page.lists)} {page.unit || 'questions'}</span>
                   </h3>
 
                   {page.lists.map((list) => (
                     <div key={list.prefix + (list.label || '')} className="mt-3">
                       {list.label && (
-                        <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                        <p className="text-sm font-semibold text-slate-900">
                           {list.label}
                         </p>
                       )}
-                      <ul className="mt-1 grid gap-x-4 grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))]">
+                      <ul className="mt-1 grid gap-x-6 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]">
                         {list.topics.map(({ topic, questions, to }) => (
                           <li key={topic} className="flex items-start gap-1">
                             <Link
                               to={to || { pathname: page.path, hash: '#' + list.prefix + slug(topic) }}
-                              className="flex min-w-0 flex-1 justify-between gap-2 rounded px-1 py-1 text-sm text-slate-600 hover:bg-slate-50 hover:text-indigo-600"
+                              className="flex min-w-0 flex-1 justify-between gap-2 rounded px-1 py-1 text-slate-700 hover:bg-(--accent-soft) hover:text-(--accent)"
                             >
                               <span>{topic}</span>
-                              <span className="text-slate-400">{questions.length}</span>
+                              <span className="text-sm leading-6 text-slate-500">{questions.length}</span>
                             </Link>
                             {page.notesPath && (
                               <Link
                                 to={{ pathname: page.notesPath, hash: '#' + slug(topic) }}
                                 aria-label={`Short notes: ${page.title}, ${topic}`}
-                                className="rounded bg-teal-50 px-1.5 py-0.5 text-xs leading-5 text-teal-700 hover:bg-teal-100"
+                                className="px-1 py-1 text-sm leading-6 text-(--accent) hover:underline"
                               >
                                 Notes
                               </Link>
@@ -202,27 +161,14 @@ function TopicsIndex({ programs = [] }) {
         <div className="mt-10">
           <section
             id="coding-programs"
-            className="scroll-mt-4 rounded-2xl border border-slate-200 p-5 shadow-sm"
+            className="scroll-mt-4"
           >
-            <h2 className="flex items-baseline justify-between">
-              <span className="text-lg font-semibold">Coding Programs</span>
-              <span className="text-sm text-slate-400">{programs.length} programs</span>
-            </h2>
-            <ul className="mt-3 space-y-1">
+            <h2 className="border-b border-slate-200 pb-2 text-xl font-bold">Coding Programs</h2>
+            <RowList>
               {programs.map((program) => (
-                <li key={program.path}>
-                  <Link
-                    to={program.path}
-                    className="block rounded px-1 py-1 text-sm hover:bg-slate-50"
-                  >
-                    <span className="font-medium text-slate-700 hover:text-indigo-600">
-                      {program.title}
-                    </span>
-                    <span className="block text-xs text-slate-400">{program.description}</span>
-                  </Link>
-                </li>
+                <TopicRow key={program.path} to={program.path} title={program.title} text={program.description} />
               ))}
-            </ul>
+            </RowList>
           </section>
         </div>
       </div>

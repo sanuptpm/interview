@@ -5,8 +5,8 @@ function NoteTable({ text }) {
   const [head, ...rows] = text.split('\n').map((row) => row.split(' | '))
   return (
     <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50 text-slate-600">
+      <table className="w-full text-left text-base">
+        <thead className="bg-(--accent-soft) text-slate-900">
           <tr>
             {head.map((cell) => (
               <th key={cell} scope="col" className="px-3 py-2 font-semibold">{cell}</th>
@@ -34,20 +34,20 @@ function NoteTable({ text }) {
 // Titles must be unique on a page: highlights are saved by title.
 function Note({ number, title, a, table, table2, code, lang, code2, lang2, trick, tip, tipLabel = 'Interview tip' }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <h3 className="font-semibold text-indigo-600">{number}. {title}</h3>
+    <div className="max-w-4xl py-8">
+      <h3 className="text-lg font-bold text-slate-900"><span className="text-(--accent)">{number}.</span> {title}</h3>
       {table && <NoteTable text={table} />}
       {code && <CodeBlock code={code} language={lang} className="mt-3" />}
       {code2 && <CodeBlock code={code2} language={lang2} className="mt-3" />}
-      {a && <HighlightText title={title} text={a} className="mt-3 text-sm leading-7 whitespace-pre-line text-slate-700" />}
+      {a && <HighlightText title={title} text={a} className="mt-3 text-base leading-8 whitespace-pre-line text-slate-800" />}
       {table2 && <NoteTable text={table2} />}
       {trick && (
-        <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm leading-6 whitespace-pre-line text-emerald-950">
+        <p className="mt-3 rounded-lg bg-emerald-50 p-4 text-base leading-7 whitespace-pre-line text-emerald-950">
           <strong>Easy to remember: </strong>{trick}
         </p>
       )}
       {tip && (
-        <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+        <p className="mt-3 rounded-lg bg-amber-50 p-4 text-base leading-7 text-amber-950">
           <strong>{tipLabel}: </strong>{tip}
         </p>
       )}

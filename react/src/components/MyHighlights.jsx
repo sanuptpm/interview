@@ -40,11 +40,11 @@ function MyHighlights({ pages }) {
     <section id="my-highlights" className="mt-8 scroll-mt-4 rounded-xl border border-yellow-200 bg-yellow-50/60 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-semibold text-slate-900">
+          <h2 className="text-lg font-bold text-slate-900">
             <span className="mr-2 inline-block h-3 w-3 rounded-sm bg-yellow-300" />
             My highlights
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             {total
               ? `${total} highlighted question${total === 1 ? '' : 's'}.`
               : 'Select text in any answer to highlight it.'}{' '}
@@ -77,9 +77,9 @@ function MyHighlights({ pages }) {
               <Link
                 key={page.path}
                 to={page.path}
-                className="rounded-full bg-white px-3 py-1 text-sm text-slate-700 shadow-sm hover:text-indigo-600"
+                className="rounded-full bg-white px-3 py-1 text-sm text-slate-700 hover:text-indigo-600"
               >
-                {page.title} <span className="text-slate-400">({counts[page.path]})</span>
+                {page.title} <span className="text-slate-500">({counts[page.path]})</span>
               </Link>
             ))}
         </div>

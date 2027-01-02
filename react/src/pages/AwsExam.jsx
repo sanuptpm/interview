@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { RowList, TopicRow } from '../components/TopicRow.jsx'
 import { slug } from '../lib/levels.js'
 import { DOMAINS, tests } from './awsExamData.js'
 
@@ -49,9 +50,9 @@ function Question({ item, number, answer, onAnswer }) {
   }
 
   return (
-    <li className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" data-print-card>
-      <p className="text-xs font-medium text-slate-500">{item.domain}</p>
-      <h2 id={'exam-' + number} className="mt-1 font-semibold text-slate-900">
+    <li className="py-8" data-print-card>
+      <p className="text-sm text-slate-600">{item.domain}</p>
+      <h2 id={'exam-' + number} className="mt-1 text-lg leading-7 font-bold text-slate-900">
         {number}. {item.q}
         {item.pick > 1 && <span className="ml-1 font-normal text-indigo-600">(Choose {item.pick})</span>}
       </h2>
@@ -64,7 +65,7 @@ function Question({ item, number, answer, onAnswer }) {
             disabled={done}
             aria-pressed={chosen.includes(option.text)}
             onClick={() => choose(option.text)}
-            className={`flex w-full items-start gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition ${styleOf(option)}`}
+            className={`flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left text-base transition ${styleOf(option)}`}
           >
             <span className="font-semibold">{LETTERS[index]}</span>
             <span className="min-w-0 flex-1 break-words">
@@ -93,7 +94,7 @@ function Question({ item, number, answer, onAnswer }) {
 
       <div aria-live="polite">
         {done && (
-          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+          <p className="mt-3 rounded-lg bg-slate-50 p-4 text-base leading-7 text-slate-800">
             <strong className={right ? 'text-emerald-700' : 'text-rose-700'}>
               {right ? 'Right.' : `Not quite. The answer is ${correctLetters}.`}
             </strong>
@@ -152,7 +153,7 @@ function Exam({ test, startDomain, answers, save }) {
   return (
     <div className="mx-auto max-w-4xl" ref={top}>
       <Link to="/aws-exam" className="text-sm text-slate-500 hover:text-indigo-600">← AWS Practice Test</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">AWS {test.title}</h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">AWS {test.title}</h1>
 
       <div className="sticky top-0 z-10 mt-3 border-b border-slate-200 bg-white/95 py-3 backdrop-blur" data-print-hide>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -189,7 +190,7 @@ function Exam({ test, startDomain, answers, save }) {
                 setDomain(e.target.value)
                 toTop()
               }}
-              className="w-full cursor-pointer appearance-none truncate rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-base font-medium text-slate-800 shadow-sm transition hover:border-indigo-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none sm:text-sm"
+              className="w-full cursor-pointer appearance-none truncate rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-base font-medium text-slate-800 transition hover:border-indigo-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none sm:text-sm"
             >
               <option value="">Full exam ({test.questions.length})</option>
               {DOMAINS.map((name) => (
@@ -204,11 +205,11 @@ function Exam({ test, startDomain, answers, save }) {
           </span>
         </label>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-          <div className="h-full bg-indigo-500 transition-all" style={{ width: (answered / items.length) * 100 + '%' }} />
+          <div className="h-full bg-(--accent) transition-all" style={{ width: (answered / items.length) * 100 + '%' }} />
         </div>
       </div>
 
-      <ol className="mt-4 space-y-4">
+      <ol className="mt-2 divide-y divide-slate-200">
         {items.map((item) => (
           <Question
             key={item.q}
@@ -251,37 +252,29 @@ function AwsExam() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl p-4">
-      <h1 className="text-2xl font-bold text-slate-900">AWS Practice Test</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="mx-auto max-w-4xl px-4 py-6">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">AWS Practice Test</h1>
+      <p className="mt-2 max-w-prose text-slate-600">
         {tests.length} full tests for the Cloud Practitioner exam. After each answer you see why it is right and why the other options are wrong.
         Your answers are saved in this browser.
       </p>
-      <Link to="/aws-study" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-5 hover:border-indigo-300">
-        <span>
-          <span className="block text-lg font-semibold text-slate-900">Study guide</span>
-          <span className="text-sm text-slate-500">Short notes and comparison tables to read before the exam</span>
-        </span>
-        <span className="font-semibold text-indigo-600">Read →</span>
-      </Link>
-      <ul className="mt-4 space-y-4">
-        {tests.map((test) => {
-          const { answered, correct } = scoreOf(test.questions, answers)
-          return (
-            <li key={test.id}>
-              <Link to={'/aws-exam#' + test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-indigo-600 p-5 text-white hover:bg-indigo-500">
-                <span>
-                  <span className="block text-lg font-semibold">{test.title}</span>
-                  <span className="text-sm text-indigo-100">
-                    {answered ? `${answered} of ${test.questions.length} answered, ${correct} right` : `${test.questions.length} questions in ${DOMAINS.length} exam domains`}
-                  </span>
-                </span>
-                <span className="font-semibold">{answered ? 'Continue' : 'Start'} →</span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="mt-6">
+        <RowList>
+          <TopicRow to="/aws-study" title="Study guide" text="Short notes and comparison tables to read before the exam" />
+          {tests.map((test) => {
+            const { answered, correct } = scoreOf(test.questions, answers)
+            return (
+              <TopicRow
+                key={test.id}
+                to={'/aws-exam#' + test.id}
+                look="/aws-exam"
+                title={test.title}
+                info={answered ? `${answered} of ${test.questions.length} answered, ${correct} right` : `${test.questions.length} questions`}
+              />
+            )
+          })}
+        </RowList>
+      </div>
     </div>
   )
 }

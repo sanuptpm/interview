@@ -11,6 +11,9 @@ export const slug = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
+// Anchor of one question, used by the home page search
+export const questionAnchor = (title) => 't-' + slug(title)
+
 // Group questions by level. Inside each level, related questions are grouped by
 // sub-topic, in the order given by `topics`:
 //   [{ topic: 'Hooks', questions: ['What is useState?', ...] }, ...]

@@ -5,10 +5,10 @@ function TryItButton({ open, onClick }) {
       type="button"
       data-print-hide
       onClick={onClick}
-      className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+      className={`shrink-0 rounded-lg px-3 py-1 text-sm font-semibold transition ${
         open
-          ? 'bg-indigo-600 text-white hover:bg-indigo-500'
-          : 'border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50'
+          ? 'bg-(--accent) text-white hover:opacity-90'
+          : 'border border-(--accent-line) bg-white text-(--accent) hover:bg-(--accent-soft)'
       }`}
     >
       {open ? 'Close editor' : 'Try it ▸'}

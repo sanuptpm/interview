@@ -1,11 +1,13 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import UserMenu from './components/UserMenu.jsx'
 import RequireLogin from './components/RequireLogin.jsx'
 import HighlightToolbar from './components/HighlightToolbar.jsx'
+import { RowList, TopicIcon, TopicRow } from './components/TopicRow.jsx'
 import { highlightLines } from './lib/highlight.js'
 import { groupPages } from './lib/topicGroups.js'
 import { listsOf, noteTopics, notesPathOf } from './lib/noteTopics.js'
+import { accentOf } from './lib/topicLook.js'
 import TryIt from './tryit/TryIt.jsx'
 import TryItButton from './tryit/TryItButton.jsx'
 import postSearchSource from './pages/PostSearch.jsx?raw'
@@ -51,7 +53,9 @@ const GenAiQuestions = lazy(() => import('./pages/GenAiQuestions.jsx'))
 
 // Add each new page here: it shows up on the home page and gets its own route.
 // mcq: the page's topic on the MCQ page (/mcq#<mcq>), for the link in the header.
-// A question page also goes in a topic group: see lib/topicGroups.js.
+// badge: what a coding program shows.
+// A question page also goes in a topic group (lib/topicGroups.js), and gets a color and
+// icon (lib/topicLook.js) and its sub-topics for the Index and the search (lib/questionIndex.js).
 // group: 'questions' (interview Q&A) or 'program' (coding program with its code shown).
 // Import the file a second time with `?raw` to show its code beside the output.
 // Leave out `source` for question-and-answer pages: they show full width with no code pane.
@@ -61,7 +65,6 @@ const programs = [
     path: '/post-search',
     group: 'program',
     badge: 'React',
-    badgeColor: 'bg-sky-50 text-sky-700',
     title: 'Post Search',
     description: 'Fetch posts from an API and filter them with a debounced search.',
     component: PostSearch,
@@ -71,7 +74,6 @@ const programs = [
     path: '/bubble-sort',
     group: 'program',
     badge: 'Algorithm',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'Bubble Sort',
     description: 'Sort an array of numbers with bubble sort.',
     component: BubbleSort,
@@ -81,7 +83,6 @@ const programs = [
     path: '/string-reverse',
     group: 'program',
     badge: 'String',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'String Reverse',
     description: 'Reverse a string with a loop.',
     component: StringReverse,
@@ -91,7 +92,6 @@ const programs = [
     path: '/palindrome',
     group: 'program',
     badge: 'String',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'Palindrome',
     description: 'Check whether words read the same forwards and backwards.',
     component: Palindrome,
@@ -101,7 +101,6 @@ const programs = [
     path: '/redux-counter',
     group: 'program',
     badge: 'Redux',
-    badgeColor: 'bg-violet-50 text-violet-700',
     title: 'Redux Toolkit Counter',
     description: 'Full Redux Toolkit flow: slice, store, Provider, useSelector and useDispatch.',
     component: ReduxCounter,
@@ -117,7 +116,6 @@ const programs = [
     path: '/zustand-tanstack-query',
     group: 'program',
     badge: 'Zustand',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'Zustand + TanStack Query',
     description: 'Client state in Zustand, server state in TanStack Query: filter, fetch, cache and add posts (jsonplaceholder API).',
     component: ZustandQuery,
@@ -131,8 +129,6 @@ const programs = [
   {
     path: '/notes',
     group: 'questions',
-    badge: 'Notes',
-    badgeColor: 'bg-teal-50 text-teal-700',
     title: 'Short Notes',
     description: 'Quick revision for every topic: comparison tables, key facts, small examples and easy memory tricks.',
     component: NotesHome,
@@ -140,8 +136,6 @@ const programs = [
   {
     path: '/mcq',
     group: 'questions',
-    badge: 'MCQ',
-    badgeColor: 'bg-indigo-50 text-indigo-700',
     title: 'MCQ Practice',
     description: 'Multiple-choice questions for every topic, with your score and an explanation for each answer.',
     component: McqPractice,
@@ -150,8 +144,6 @@ const programs = [
     path: '/genai-rag-questions',
     mcq: 'genai-and-rag',
     group: 'questions',
-    badge: 'GenAI',
-    badgeColor: 'bg-fuchsia-50 text-fuchsia-700',
     title: 'GenAI & RAG Interview Questions',
     description: 'RAG pipelines, ingestion, chunking, pgvector, tool calling, MCP, hallucination and evaluation.',
     component: GenAiQuestions,
@@ -160,8 +152,6 @@ const programs = [
     path: '/css-questions',
     mcq: 'css',
     group: 'questions',
-    badge: 'CSS',
-    badgeColor: 'bg-pink-50 text-pink-700',
     title: 'CSS Interview Questions',
     description: 'Box model, flexbox, grid, position, specificity and more, with live examples.',
     component: CssQuestions,
@@ -170,8 +160,6 @@ const programs = [
     path: '/javascript',
     mcq: 'javascript',
     group: 'questions',
-    badge: 'JS',
-    badgeColor: 'bg-yellow-50 text-yellow-700',
     title: 'JavaScript Interview Questions',
     description: 'Basics (let/const, arrow functions, spread, map, filter...) and interview questions with live output.',
     component: JavaScript,
@@ -180,8 +168,6 @@ const programs = [
     path: '/typescript-questions',
     mcq: 'typescript',
     group: 'questions',
-    badge: 'TypeScript',
-    badgeColor: 'bg-blue-50 text-blue-800',
     title: 'TypeScript Interview Questions',
     description: 'Types, interfaces, generics, utility types, narrowing and TypeScript with React.',
     component: TypeScriptQuestions,
@@ -190,8 +176,6 @@ const programs = [
     path: '/react-questions',
     mcq: 'react',
     group: 'questions',
-    badge: 'React',
-    badgeColor: 'bg-sky-50 text-sky-700',
     title: 'React Interview Questions',
     description: 'From JSX and props to hooks, performance and patterns, with live demos.',
     component: ReactQuestions,
@@ -200,8 +184,6 @@ const programs = [
     path: '/angular-questions',
     mcq: 'angular',
     group: 'questions',
-    badge: 'Angular',
-    badgeColor: 'bg-rose-50 text-rose-700',
     title: 'Angular Interview Questions',
     description: 'Components, signals, RxJS, DI, routing, forms and modern Angular (standalone, @if/@for, zoneless).',
     component: AngularQuestions,
@@ -210,8 +192,6 @@ const programs = [
     path: '/java-questions',
     mcq: 'java',
     group: 'questions',
-    badge: 'Java',
-    badgeColor: 'bg-orange-50 text-orange-700',
     title: 'Java Interview Questions',
     description: 'Java basics for beginners, OOP, collections, exceptions, streams, threads and coding problems.',
     component: JavaQuestions,
@@ -220,8 +200,6 @@ const programs = [
     path: '/spring-boot-questions',
     mcq: 'spring-boot',
     group: 'questions',
-    badge: 'Spring Boot',
-    badgeColor: 'bg-green-50 text-green-700',
     title: 'Spring Boot Interview Questions',
     description: 'Spring Boot basics, dependency injection, REST APIs, JPA, security, testing and coding tasks.',
     component: SpringQuestions,
@@ -230,8 +208,6 @@ const programs = [
     path: '/python-questions',
     mcq: 'python',
     group: 'questions',
-    badge: 'Python',
-    badgeColor: 'bg-blue-50 text-blue-700',
     title: 'Python Interview Questions',
     description: 'From basics to decorators, generators, OOP and coding problems.',
     component: PythonQuestions,
@@ -240,8 +216,6 @@ const programs = [
     path: '/fastapi-questions',
     mcq: 'fastapi',
     group: 'questions',
-    badge: 'FastAPI',
-    badgeColor: 'bg-emerald-50 text-emerald-700',
     title: 'FastAPI Interview Questions',
     description: 'Routes, Pydantic models, validation, dependencies, auth, async and testing.',
     component: FastApiQuestions,
@@ -250,8 +224,6 @@ const programs = [
     path: '/database-questions',
     mcq: 'database',
     group: 'questions',
-    badge: 'Database',
-    badgeColor: 'bg-orange-50 text-orange-700',
     title: 'Database Interview Questions',
     description: 'SQL queries, joins, indexes, normalization, transactions and NoSQL.',
     component: DatabaseQuestions,
@@ -260,8 +232,6 @@ const programs = [
     path: '/git-questions',
     mcq: 'git',
     group: 'questions',
-    badge: 'Git',
-    badgeColor: 'bg-red-50 text-red-700',
     title: 'Git Interview Questions',
     description: 'Commits, branches, merge vs rebase, resolving conflicts and undoing changes.',
     component: GitQuestions,
@@ -270,8 +240,6 @@ const programs = [
     path: '/docker-questions',
     mcq: 'docker',
     group: 'questions',
-    badge: 'Docker',
-    badgeColor: 'bg-cyan-50 text-cyan-700',
     title: 'Docker Interview Questions',
     description: 'Images, containers, Dockerfile, volumes, networks and Docker Compose.',
     component: DockerQuestions,
@@ -280,8 +248,6 @@ const programs = [
     path: '/aws-questions',
     mcq: 'aws',
     group: 'questions',
-    badge: 'AWS',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'AWS Interview Questions',
     description: 'EC2, S3, IAM, VPC, Lambda, RDS and deploying applications.',
     component: AwsQuestions,
@@ -289,8 +255,6 @@ const programs = [
   {
     path: '/aws-study',
     group: 'questions',
-    badge: 'AWS Study',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'AWS Study Guide',
     description: 'Cloud Practitioner notes: comparison tables, key facts, exam tips and easy memory tricks.',
     component: AwsStudy,
@@ -298,8 +262,6 @@ const programs = [
   {
     path: '/aws-exam',
     group: 'questions',
-    badge: 'AWS Exam',
-    badgeColor: 'bg-amber-50 text-amber-700',
     title: 'AWS Practice Test',
     description: 'Six Cloud Practitioner tests, 390 questions, with an explanation for every option.',
     component: AwsExam,
@@ -308,8 +270,6 @@ const programs = [
     path: '/ai-ml-questions',
     mcq: 'ai-ml',
     group: 'questions',
-    badge: 'AI/ML',
-    badgeColor: 'bg-violet-50 text-violet-700',
     title: 'AI/ML Interview Questions',
     description: 'ML basics, model evaluation, common algorithms, deep learning and LLMs.',
     component: AiMlQuestions,
@@ -335,106 +295,96 @@ const notePages = noteTopics
     }),
   }))
 
-function PageCard({ page, number }) {
+function Group({ title, children }) {
   return (
-    <Link
-      to={page.path}
-      className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
-    >
-      <div className="flex items-center justify-between">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${page.badgeColor}`}>
-          {page.badge}
-        </span>
-        <span className="font-mono text-xs text-slate-400">{String(number).padStart(2, '0')}</span>
-      </div>
-      <h4 className="mt-4 flex items-center justify-between gap-2 text-lg font-semibold">
-        {page.title}
-        <span className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-600">
-          →
-        </span>
-      </h4>
-      <p className="mt-1 text-sm text-slate-500">{page.description}</p>
-    </Link>
-  )
-}
-
-// The cards stretch to fill the row. `columns` changes the grid columns.
-function CardGrid({ pages, firstNumber = 1, columns = 'grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]' }) {
-  return (
-    <div className={`mt-4 grid gap-4 ${columns}`}>
-      {pages.map((page, index) => (
-        <PageCard key={page.path} page={page} number={firstNumber + index} />
-      ))}
-    </div>
-  )
-}
-
-function Section({ title, subtitle, children }) {
-  return (
-    <section className="mt-14">
-      <h2 className="text-xl font-bold">{title}</h2>
-      <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
-      {children}
+    <section>
+      <h2 className="border-b-2 border-slate-900 pb-2 text-lg font-bold">{title}</h2>
+      <RowList>{children}</RowList>
     </section>
   )
 }
 
+const MAX_RESULTS = 30
+
 function Home() {
-  const groups = groupPages(programs.filter((p) => p.group === 'questions'))
-  // Groups in order, so the card numbers can continue from one group to the next
-  const questionPages = groups.flatMap((group) => group.pages)
-  const programPages = programs.filter((p) => p.group === 'program')
+  const [query, setQuery] = useState('')
+  // Every question title, loaded after the page shows: for the counts and the search
+  const [index, setIndex] = useState(null)
+  useEffect(() => {
+    import('./lib/questionIndex.js').then(setIndex)
+  }, [])
+  const searching = query.trim() !== ''
+  const results = searching && index ? index.searchQuestions(query) : []
+
+  const infoOf = ({ path }) => {
+    if (path === '/notes') return noteTopics.length + ' topics'
+    return index && `${index.counts[path]} ${path === '/aws-study' ? 'notes' : 'questions'}`
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <div className="mx-auto max-w-[1800px] px-4 py-10 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1800px] px-4 py-8 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-lg font-bold text-indigo-600">SmAll Interview Cracker</p>
           <UserMenu />
         </div>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-8 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
           Crack your next tech interview
         </h1>
-        <p className="mt-4 max-w-2xl text-slate-500">
-          Interview questions with answers you can say out loud, plus working examples and their
-          output. From the basics to advanced topics.
-        </p>
-        <Link
-          to="/index"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
-        >
-          Open the Index: every topic and sub-topic →
-        </Link>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {questionPages.map((page) => (
-            <Link
-              key={page.path}
-              to={page.path}
-              className={`rounded-full px-3 py-1 text-sm font-medium transition hover:opacity-80 ${page.badgeColor}`}
-            >
-              {page.badge}
-            </Link>
-          ))}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search questions, for example: closure"
+            aria-label="Search all questions"
+            className="w-full max-w-2xl rounded-lg border-2 border-slate-300 px-4 py-3 text-base outline-none placeholder:text-slate-500 focus:border-indigo-600"
+          />
+          <Link to="/index" className="font-semibold text-indigo-600 hover:underline">
+            See all sub-topics
+          </Link>
         </div>
 
-        <Section
-          title="Interview Questions"
-          subtitle="Question, interview-style answer, example and output for each topic."
-        >
-          {groups.map(({ title, pages }) => (
-            <div key={title} className="mt-8">
-              <h3 className="border-b border-slate-200 pb-2 font-semibold text-slate-700">{title}</h3>
-              <CardGrid pages={pages} firstNumber={questionPages.indexOf(pages[0]) + 1} />
-            </div>
-          ))}
-        </Section>
-
-        <Section
-          title="Coding Programs"
-          subtitle="Small programs with the code on the left and the live output on the right."
-        >
-          <CardGrid pages={programPages} columns="sm:grid-cols-2 lg:grid-cols-3" />
-        </Section>
+        {searching ? (
+          <div className="mt-8 max-w-4xl">
+            <p role="status" className="text-slate-600">
+              {!index
+                ? 'Loading…'
+                : results.length === 0
+                  ? `Nothing found for “${query}”. Try fewer words.`
+                  : results.length > MAX_RESULTS
+                    ? `${results.length} questions found. Showing the first ${MAX_RESULTS}.`
+                    : `${results.length} found`}
+            </p>
+            <RowList>
+              {results.slice(0, MAX_RESULTS).map((item) => (
+                <TopicRow key={item.to} to={item.to} look={item.path} title={item.title} text={item.place} />
+              ))}
+            </RowList>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))] gap-x-12 gap-y-10">
+            {groupPages(programs.filter((page) => page.group === 'questions')).map(({ title, pages }) => (
+              <Group key={title} title={title}>
+                {pages.map((page) => (
+                  <TopicRow
+                    key={page.path}
+                    to={page.path}
+                    title={page.title.replace(' Interview Questions', '')}
+                    info={infoOf(page)}
+                  />
+                ))}
+              </Group>
+            ))}
+            <Group title="Coding Programs">
+              {programs
+                .filter((page) => page.group === 'program')
+                .map((page) => (
+                  <TopicRow key={page.path} to={page.path} title={page.title} info={page.badge} />
+                ))}
+            </Group>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -466,7 +416,7 @@ function PaneLabel({ children }) {
   )
 }
 
-function ProgramPage({ title, source, files, mcq, notesPath, questionsPath, Page }) {
+function ProgramPage({ path, title, source, files, mcq, notesPath, questionsPath, Page }) {
   // "Try it" swaps the code + output view for a live editor of the same program
   const [editing, setEditing] = useState(false)
   // A program is one `source` file or several `files` (shown in order)
@@ -476,35 +426,37 @@ function ProgramPage({ title, source, files, mcq, notesPath, questionsPath, Page
     : undefined
 
   return (
-    <div className="flex h-screen flex-col bg-white max-md:h-auto print:block print:h-auto">
-      <header data-print-hide className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 px-4 py-3 text-slate-900 sm:px-6">
+    <div style={accentOf(path)} className="flex h-screen flex-col bg-white max-md:h-auto print:block print:h-auto">
+      <header data-print-hide className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-(--accent-line) bg-(--accent-soft) px-4 py-3 text-slate-900 sm:px-6">
         <Link
           to="/"
-          className="rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+          className="text-slate-700 hover:text-(--accent) hover:underline"
         >
           ← Home
         </Link>
         <Link
           to="/index"
-          className="rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+          className="text-slate-700 hover:text-(--accent) hover:underline"
         >
           Index
         </Link>
-        <span className="text-slate-300">/</span>
-        <h1 className="font-semibold">{title}</h1>
-        <div className="ml-auto flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-3">
+          <TopicIcon path={path} />
+          <h1 className="text-lg font-bold">{title}</h1>
+        </div>
+        <div className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2">
           {notesPath && (
-            <Link to={notesPath} className="rounded-lg bg-teal-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-teal-700 hover:bg-teal-100">
+            <Link to={notesPath} className="font-semibold whitespace-nowrap text-(--accent) hover:underline">
               Short notes
             </Link>
           )}
           {questionsPath && (
-            <Link to={questionsPath} className="rounded-lg bg-teal-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-teal-700 hover:bg-teal-100">
+            <Link to={questionsPath} className="font-semibold whitespace-nowrap text-(--accent) hover:underline">
               Interview questions
             </Link>
           )}
           {mcq && (
-            <Link to={'/mcq#' + mcq} className="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-indigo-700 hover:bg-indigo-100">
+            <Link to={'/mcq#' + mcq} className="font-semibold whitespace-nowrap text-(--accent) hover:underline">
               Practice MCQ
             </Link>
           )}
@@ -576,7 +528,7 @@ function App() {
         <Route
           key={path}
           path={path}
-          element={<ProgramPage title={title} source={source} files={files} mcq={mcq} notesPath={notesPathOf(path)} questionsPath={questionsPath} Page={component} />}
+          element={<ProgramPage path={path} title={title} source={source} files={files} mcq={mcq} notesPath={notesPathOf(path)} questionsPath={questionsPath} Page={component} />}
         />
       ))}
     </Routes>

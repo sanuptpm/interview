@@ -2395,27 +2395,29 @@ console.log(mergeIntervals([[1, 3], [8, 10], [2, 6], [15, 18]]))`,
   },
 ]
 
-function Card({ title, hlTitle, note, code, output, isQuestion, autoLog, noTry }) {
+function Card({ number, title, note, code, output, isQuestion, autoLog, noTry }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2">
+    <div className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-2">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-semibold text-indigo-600">{title}</h3>
+          <h3 className="text-lg leading-7 font-bold text-slate-900">
+            <span className="text-(--accent)">{number}.</span> {title}
+          </h3>
           {!noTry && <TryItButton open={open} onClick={() => setOpen(!open)} />}
         </div>
         {isQuestion && (
-          <p className="mt-3 text-xs font-semibold text-slate-400 uppercase">Answer</p>
+          <p className="mt-3 text-sm font-semibold text-(--accent)">Answer</p>
         )}
-        <HighlightText title={hlTitle} text={note} className="mt-1 text-sm leading-relaxed text-slate-700" />
+        <HighlightText title={title} text={note} className="mt-1 max-w-prose text-base leading-7 text-slate-800" />
 
-        <p className="mt-3 text-xs font-semibold text-slate-400 uppercase">Example</p>
+        <p className="mt-3 text-sm font-semibold text-(--accent)">Example</p>
         <CodeBlock code={code} language="javascript" className="mt-1" />
       </div>
 
       <div className="flex min-w-0 flex-col">
-        <p className="text-xs font-semibold text-slate-400 uppercase">Output</p>
+        <p className="text-sm font-semibold text-(--accent)">Output</p>
         <pre className="mt-1 flex-1 overflow-x-auto rounded-lg bg-emerald-50 p-3 font-mono text-sm text-emerald-800">
           {output}
         </pre>
@@ -2450,13 +2452,13 @@ function JavaScript() {
   }, [])
 
   return (
-    <div className="p-2">
-      <h1 className="text-2xl font-bold text-slate-900">JavaScript</h1>
+    <div className="px-4 py-6 sm:px-6">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">JavaScript</h1>
       <div data-print-hide className="mt-3 flex gap-2 text-sm">
-        <a href="#basics" className="rounded-full bg-indigo-50 px-3 py-1 text-indigo-700 hover:bg-indigo-100">
+        <a href="#basics" className="rounded-full bg-(--accent-soft) px-3 py-1 font-medium text-(--accent) hover:underline">
           Basics ({basics.length})
         </a>
-        <a href="#questions" className="rounded-full bg-indigo-50 px-3 py-1 text-indigo-700 hover:bg-indigo-100">
+        <a href="#questions" className="rounded-full bg-(--accent-soft) px-3 py-1 font-medium text-(--accent) hover:underline">
           Interview Questions ({questions.length})
         </a>
       </div>
@@ -2482,8 +2484,8 @@ function JavaScript() {
             key={ex.title}
             isQuestion
             autoLog
-            title={'Q' + number + '. ' + ex.title}
-            hlTitle={ex.title}
+            number={number}
+            title={ex.title}
             note={ex.note}
             code={ex.code}
             output={JSON.stringify(ex.result, null, 2)}
@@ -2506,8 +2508,8 @@ function JavaScript() {
               <Card
                 key={item.q}
                 isQuestion
-                title={'Q' + number + '. ' + item.q}
-                hlTitle={item.q}
+                number={number}
+                title={item.q}
                 note={item.a}
                 code={item.code}
                 noTry={item.noTry}

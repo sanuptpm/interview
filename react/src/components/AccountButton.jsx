@@ -11,7 +11,7 @@ function AccountButton({ compact = false }) {
 
   if (compact) {
     return (
-      <Link to="/index#my-highlights" className="px-2 py-1 text-xs text-slate-400 hover:text-indigo-600">
+      <Link to="/index#my-highlights" className="px-2 py-1 text-sm text-slate-600 hover:text-(--accent)">
         {cloud.status === 'signed-in' ? '☁ ' + syncText[cloud.sync] : 'Sign in to sync'}
       </Link>
     )

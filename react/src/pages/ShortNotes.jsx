@@ -17,11 +17,11 @@ function ShortNotes({ title, questionsPath, sections, lists }) {
   const topics = sections.map(({ topic, notes }) => ({ topic, questions: notes.map((note) => note.title) }))
 
   return (
-    <div className="p-2">
-      <h1 className="text-2xl font-bold text-slate-900">{title} Short Notes</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="px-4 py-6 sm:px-6">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">{title} Short Notes</h1>
+      <p className="mt-2 max-w-prose text-slate-600">
         {notes.length} short notes for the {questionCount} questions of this topic. One note often answers several questions. For full answers, open the{' '}
-        <Link to={questionsPath} className="font-medium text-indigo-600 hover:underline">{title} interview questions</Link>.
+        <Link to={questionsPath} className="font-medium text-(--accent) hover:underline">{title} interview questions</Link>.
       </p>
       <LevelSections
         questions={notes}
@@ -31,13 +31,13 @@ function ShortNotes({ title, questionsPath, sections, lists }) {
           const parts = covered(topic)
           const count = parts.reduce((sum, part) => sum + part.questions.length, 0)
           return (
-            <details data-print-hide className="mb-3 text-sm text-slate-500">
-              <summary className="cursor-pointer hover:text-indigo-600">Covers {count} interview questions</summary>
+            <details data-print-hide className="text-sm text-slate-600">
+              <summary className="cursor-pointer hover:text-(--accent)">Covers {count} interview questions</summary>
               {parts.map(({ to, questions }) => (
                 <ul key={to} className="mt-2 ml-4 list-disc space-y-1 pl-2">
                   {questions.map((question) => (
                     <li key={question}>
-                      <Link to={to} className="hover:text-indigo-600 hover:underline">{question}</Link>
+                      <Link to={to} className="hover:text-(--accent) hover:underline">{question}</Link>
                     </li>
                   ))}
                 </ul>

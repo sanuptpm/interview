@@ -33,7 +33,7 @@ function SearchBox({ value, onChange, matches, total, placeholder = 'Search ques
           onKeyDown={(e) => e.key === 'Escape' && onChange('')}
           placeholder={placeholder}
           aria-label="Search questions"
-          className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-24 pl-9 text-sm text-slate-800 shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-24 pl-9 text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-(--accent) focus:ring-1 focus:ring-(--accent)"
         />
         <span className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-slate-400">
           {value ? `${matches} of ${total}` : <kbd className="rounded border border-slate-300 px-1.5">/</kbd>}

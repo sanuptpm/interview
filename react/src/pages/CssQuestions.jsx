@@ -1572,26 +1572,26 @@ function CssCard({ item, number }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2">
+    <div className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-2">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-semibold text-indigo-600">
-            Q{number}. {item.q}
+          <h2 className="text-lg leading-7 font-bold text-slate-900">
+            <span className="text-(--accent)">{number}.</span> {item.q}
           </h2>
           <TryItButton open={open} onClick={() => setOpen(!open)} />
         </div>
-        <p className="mt-3 text-xs font-semibold text-slate-400 uppercase">Answer</p>
-        <HighlightText title={item.q} text={item.a} className="mt-1 text-sm leading-relaxed text-slate-700" />
+        <p className="mt-3 text-sm font-semibold text-(--accent)">Answer</p>
+        <HighlightText title={item.q} text={item.a} className="mt-1 max-w-prose text-base leading-7 text-slate-800" />
 
-        <p className="mt-3 text-xs font-semibold text-slate-400 uppercase">HTML</p>
+        <p className="mt-3 text-sm font-semibold text-(--accent)">HTML</p>
         <CodeBlock code={item.html} language="html" className="mt-1" />
 
-        <p className="mt-3 text-xs font-semibold text-slate-400 uppercase">CSS</p>
+        <p className="mt-3 text-sm font-semibold text-(--accent)">CSS</p>
         <CodeBlock code={item.css} language="css" className="mt-1" />
       </div>
 
       <div className="flex min-w-0 flex-col">
-        <p className="text-xs font-semibold text-slate-400 uppercase">Output</p>
+        <p className="text-sm font-semibold text-(--accent)">Output</p>
         <Preview html={item.html} css={item.css} />
       </div>
 
@@ -1606,9 +1606,9 @@ function CssCard({ item, number }) {
 
 function CssQuestions() {
   return (
-    <div className="p-2">
-      <h1 className="text-2xl font-bold text-slate-900">CSS Interview Questions</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="px-4 py-6 sm:px-6">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">CSS Interview Questions</h1>
+      <p className="mt-2 text-slate-600">
         {questions.length} questions · Click "Try it" to edit the HTML and CSS
       </p>
 

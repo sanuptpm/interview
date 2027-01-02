@@ -1,7 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import CodeBlock from '../components/CodeBlock.jsx'
+import { RowList, TopicRow } from '../components/TopicRow.jsx'
 import { slug } from '../lib/levels.js'
+import { questionPages } from '../lib/questionIndex.js'
+import { accentOf } from '../lib/topicLook.js'
 import { questions } from './mcqData.js'
 
 const MIXED_SIZE = 20
@@ -13,6 +16,8 @@ const topics = [...new Set(questions.map((item) => item.topic))].map((name) => (
   id: slug(name),
   items: questions.filter((item) => item.topic === name),
 }))
+// Question page of a quiz topic, for its color and icon
+const pathOf = (topic) => questionPages.find((page) => slug(page.title) === topic.id)?.path
 const subTopicCount = topics.reduce((sum, topic) => sum + new Set(topic.items.map((item) => item.sub)).size, 0)
 
 // Answers are { [question]: index of the chosen option }, kept in this browser.
@@ -51,12 +56,12 @@ function Question({ item, number, chosen, onChoose, showTopic }) {
   }
 
   return (
-    <li className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" data-print-card>
-      <p className="text-xs font-medium text-slate-400">
+    <li className="py-8" data-print-card>
+      <p className="text-sm text-slate-600">
         {showTopic ? `${item.topic} · ${item.sub} · ` : ''}
         {item.level}
       </p>
-      <h3 id={'mcq-' + number} className="mt-1 font-semibold text-slate-900">
+      <h3 id={'mcq-' + number} className="mt-1 text-lg leading-7 font-bold text-slate-900">
         {number}. {item.q}
       </h3>
       {item.code && <CodeBlock code={item.code} language={item.lang === 'jsx' ? 'javascript' : item.lang === 'ts' ? 'typescript' : item.lang} className="mt-3" />}
@@ -68,7 +73,7 @@ function Question({ item, number, chosen, onChoose, showTopic }) {
             type="button"
             disabled={done}
             onClick={() => onChoose(index)}
-            className={`flex items-start gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition ${styleOf(index)}`}
+            className={`flex items-start gap-3 rounded-lg border px-3 py-3 text-left text-base transition ${styleOf(index)}`}
           >
             <span className="font-semibold">{LETTERS[index]}</span>
             <span className="min-w-0 flex-1 break-words">{option}</span>
@@ -80,7 +85,7 @@ function Question({ item, number, chosen, onChoose, showTopic }) {
 
       <div aria-live="polite">
         {done && (
-          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+          <p className="mt-3 rounded-lg bg-slate-50 p-4 text-base leading-7 text-slate-800">
             <strong className={right ? 'text-emerald-700' : 'text-rose-700'}>
               {right ? 'Right. ' : `Not quite. The answer is ${LETTERS[item.answer]}. `}
             </strong>
@@ -111,7 +116,7 @@ function Quiz({ title, items: allItems, answers, onChoose, onClear, onNew, showT
   return (
     <div className="mx-auto max-w-4xl" ref={top}>
       <Link to="/mcq" className="text-sm text-slate-500 hover:text-indigo-600">← All topics</Link>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">{title}</h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
 
       <div className="sticky top-0 z-10 mt-3 border-b border-slate-200 bg-white/95 py-3 backdrop-blur md:top-0" data-print-hide>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -143,7 +148,7 @@ function Quiz({ title, items: allItems, answers, onChoose, onClear, onNew, showT
                   setSub(e.target.value)
                   toTop()
                 }}
-                className="w-full cursor-pointer appearance-none truncate rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-base font-medium text-slate-800 shadow-sm transition hover:border-indigo-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none sm:text-sm"
+                className="w-full cursor-pointer appearance-none truncate rounded-lg border border-slate-300 bg-white py-2 pr-10 pl-3 text-base font-medium text-slate-800 transition hover:border-indigo-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none sm:text-sm"
               >
                 <option value="">All sub-topics ({allItems.length})</option>
                 {subs.map((name) => (
@@ -159,16 +164,16 @@ function Quiz({ title, items: allItems, answers, onChoose, onClear, onNew, showT
           </label>
         )}
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-          <div className="h-full bg-indigo-500 transition-all" style={{ width: (answered / items.length) * 100 + '%' }} />
+          <div className="h-full bg-(--accent) transition-all" style={{ width: (answered / items.length) * 100 + '%' }} />
         </div>
       </div>
 
-      <ol className="mt-4 space-y-4">
+      <ol className="mt-2 divide-y divide-slate-200">
         {items.map((item, index) => (
           <Fragment key={item.q}>
             {!showTopic && item.sub !== items[index - 1]?.sub && (
-              <li className="pt-3">
-                <h2 className="text-sm font-semibold text-indigo-600">{item.sub}</h2>
+              <li className="pt-10 pb-2">
+                <h2 className="text-xl font-bold text-(--accent)">{item.sub}</h2>
               </li>
             )}
             <Question
@@ -231,7 +236,7 @@ function McqPractice() {
 
   if (topic) {
     return (
-      <div className="p-4">
+      <div className="p-4" style={accentOf(pathOf(topic))}>
         <Quiz
           key={topic.id}
           title={topic.name + ' MCQ'}
@@ -249,9 +254,9 @@ function McqPractice() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl p-4">
-      <h1 className="text-2xl font-bold text-slate-900">MCQ Practice</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="mx-auto max-w-4xl px-4 py-6">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">MCQ Practice</h1>
+      <p className="mt-2 max-w-prose text-slate-600">
         {questions.length} multiple-choice questions covering all {subTopicCount} sub-topics on this site. Choose a topic, pick an answer and read why it is right.
       </p>
 
@@ -263,24 +268,22 @@ function McqPractice() {
         <span className="font-semibold">Start →</span>
       </Link>
 
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {topics.map((t) => {
-          const { answered, correct } = scoreOf(t.items, answers)
-          return (
-            <li key={t.id}>
-              <Link to={'/mcq#' + t.id} className="block rounded-xl border border-slate-200 p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
-                <span className="font-semibold text-slate-900">{t.name}</span>
-                <span className="mt-1 block text-sm text-slate-500">
-                  {answered ? `${answered} of ${t.items.length} answered, ${correct} right` : `${t.items.length} questions`}
-                </span>
-                <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-                  <span className="block h-full bg-emerald-500" style={{ width: (correct / t.items.length) * 100 + '%' }} />
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="mt-6">
+        <RowList>
+          {topics.map((t) => {
+            const { answered, correct } = scoreOf(t.items, answers)
+            return (
+              <TopicRow
+                key={t.id}
+                to={'/mcq#' + t.id}
+                look={pathOf(t)}
+                title={t.name}
+                info={answered ? `${answered} of ${t.items.length} answered, ${correct} right` : `${t.items.length} questions`}
+              />
+            )
+          })}
+        </RowList>
+      </div>
     </div>
   )
 }

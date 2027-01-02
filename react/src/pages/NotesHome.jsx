@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { RowList, TopicRow } from '../components/TopicRow.jsx'
 import { noteTopics } from '../lib/noteTopics.js'
 import { groupPages } from '../lib/topicGroups.js'
 
@@ -9,27 +9,22 @@ const groups = groupPages(noteTopics.map((topic) => ({ ...topic, path: topic.que
 function NotesHome() {
   return (
     <div className="px-4 py-6 sm:px-6">
-      <h1 className="text-2xl font-bold text-slate-900">Short Notes</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Short Notes</h1>
+      <p className="mt-2 max-w-prose text-slate-600">
         Tables, key facts, small examples, tips and easy memory tricks for quick revision before an interview. Choose a topic.
       </p>
+      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-x-12 gap-y-10">
       {groups.map((group) => (
-        <section key={group.title} className="mt-6">
-          <h2 className="border-b border-slate-200 pb-2 font-semibold text-slate-700">{group.title}</h2>
-          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
+        <section key={group.title}>
+          <h2 className="border-b-2 border-slate-900 pb-2 text-lg font-bold">{group.title}</h2>
+          <RowList>
             {group.pages.map((page) => (
-              <Link
-                key={page.notes}
-                to={page.notes}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-800 shadow-sm transition hover:border-indigo-300 hover:text-indigo-600"
-              >
-                {page.title}
-                <span className="text-slate-300">→</span>
-              </Link>
+              <TopicRow key={page.notes} to={page.notes} look={page.path} title={page.title} />
             ))}
-          </div>
+          </RowList>
         </section>
       ))}
+      </div>
     </div>
   )
 }

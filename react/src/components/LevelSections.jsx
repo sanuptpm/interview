@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { filterGroups, groupByLevel, keepItems } from '../lib/levels.js'
+import { filterGroups, groupByLevel, keepItems, questionAnchor } from '../lib/levels.js'
 import { highlightId, useAllHighlights } from '../lib/highlights.js'
 import HighlightLock from './HighlightLock.jsx'
 import { Link } from 'react-router-dom'
@@ -17,24 +17,24 @@ function Contents({ groups, idPrefix, showLevels }) {
           {showLevels && (
             <a
               href={'#' + idPrefix + group.id}
-              className="block font-semibold text-slate-900 hover:text-indigo-600"
+              className="block font-semibold text-slate-900 hover:text-(--accent)"
             >
-              {group.level} <span className="font-normal text-slate-400">({group.count})</span>
+              {group.level} <span className="font-normal text-slate-500">({group.count})</span>
             </a>
           )}
           <ul className="mt-1 space-y-0.5">
             {group.subGroups.map((sub) => (
               <li key={sub.id}>
                 <details>
-                  <summary className="cursor-pointer rounded px-1 py-0.5 text-slate-600 hover:bg-slate-100 hover:text-indigo-600">
+                  <summary className="cursor-pointer rounded px-1 py-0.5 text-slate-700 hover:bg-(--accent-soft) hover:text-(--accent)">
                     {sub.topic || 'Questions'}{' '}
-                    <span className="text-slate-400">({sub.items.length})</span>
+                    <span className="text-slate-500">({sub.items.length})</span>
                   </summary>
                   <ul className="mb-1 ml-3 border-l border-slate-200 pl-2">
                     <li>
                       <a
                         href={'#' + idPrefix + sub.id}
-                        className="block py-0.5 text-xs font-medium text-indigo-600 hover:underline"
+                        className="block py-0.5 text-xs font-medium text-(--accent) hover:underline"
                       >
                         Go to section
                       </a>
@@ -43,7 +43,7 @@ function Contents({ groups, idPrefix, showLevels }) {
                       <li key={title}>
                         <a
                           href={'#' + idPrefix + 'q' + number}
-                          className="block py-0.5 text-xs text-slate-500 hover:text-indigo-600"
+                          className="block py-1 text-sm text-slate-600 hover:text-(--accent)"
                         >
                           Q{number}. {title}
                         </a>
@@ -92,11 +92,11 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
   }, [])
 
   return (
-    <div className="mt-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+    <div className="mt-4 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
       {/* Sidebar on large screens */}
       <aside data-print-hide className="hidden lg:block">
-        <div className="sticky top-4 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-          <p className="mb-3 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+        <div className="sticky top-4 max-h-[calc(100vh-6rem)] overflow-y-auto border-r border-slate-200 pr-4">
+          <p className="mb-3 font-bold text-slate-900">
             Contents
           </p>
           <Contents groups={groups} idPrefix={idPrefix} showLevels={showLevels} />
@@ -127,7 +127,7 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
               <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm bg-yellow-300" />
               Highlighted only ({markedCount})
             </button>
-            <Link to="/index#my-highlights" className="px-2 py-1 text-xs text-slate-400 hover:text-indigo-600">
+            <Link to="/index#my-highlights" className="px-2 py-1 text-sm text-slate-600 hover:text-(--accent)">
               Backup
             </Link>
             <AccountButton compact />
@@ -146,7 +146,7 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
         )}
 
         {/* Dropdown on small screens */}
-        <details data-print-hide className="mb-4 rounded-xl border border-slate-200 bg-slate-50/60 p-3 lg:hidden">
+        <details data-print-hide className="my-4 rounded-xl border border-slate-200 bg-slate-50/60 p-3 lg:hidden">
           <summary className="cursor-pointer text-sm font-semibold text-slate-700">Contents</summary>
           <div className="mt-3">
             <Contents groups={groups} idPrefix={idPrefix} showLevels={showLevels} />
@@ -159,7 +159,7 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
               <a
                 key={group.id}
                 href={'#' + idPrefix + group.id}
-                className="rounded-full bg-indigo-50 px-3 py-1 text-indigo-700 hover:bg-indigo-100"
+                className="rounded-full bg-(--accent-soft) px-3 py-1 font-medium text-(--accent) hover:underline"
               >
                 {group.level} ({group.count})
               </a>
@@ -171,21 +171,22 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
           <section
             key={group.id}
             id={idPrefix + group.id}
-            className={showLevels ? 'mt-8 scroll-mt-4' : 'mt-2'}
+            className={showLevels ? 'mt-8 scroll-mt-12' : 'mt-2'}
           >
-            {showLevels && <h2 data-print-heading className="text-lg font-bold text-slate-900">{group.level}</h2>}
+            {showLevels && <h2 data-print-heading className="border-b-2 border-slate-900 pb-2 text-2xl font-bold text-slate-900">{group.level}</h2>}
             {group.subGroups.map((sub) => (
-              <div key={sub.id} id={idPrefix + sub.id} className="mt-3 scroll-mt-4">
-                {sub.anchor && <span id={idPrefix + sub.anchor} className="block scroll-mt-4" />}
+              <div key={sub.id} id={idPrefix + sub.id} className="mt-3 scroll-mt-12">
+                {sub.anchor && <span id={idPrefix + sub.anchor} className="block scroll-mt-12" />}
                 {sub.topic && (
-                  <h3 data-print-heading className="mt-5 mb-2 text-xs font-semibold tracking-wider text-indigo-500 uppercase">
+                  <h3 data-print-heading className="mt-10 mb-2 text-xl font-bold text-(--accent)">
                     {sub.topic}
                   </h3>
                 )}
                 {sub.topic && renderTopicInfo?.(sub.topic)}
-                <div className="space-y-4">
+                <div className="divide-y divide-slate-200">
                   {sub.items.map(({ item, title, number }) => (
-                    <div key={title} id={idPrefix + 'q' + number} data-print-card className="scroll-mt-4">
+                    <div key={title} id={idPrefix + 'q' + number} data-print-card className="scroll-mt-12">
+                      <span id={idPrefix + questionAnchor(title)} className="block scroll-mt-12" />
                       {renderItem(item, number)}
                     </div>
                   ))}
