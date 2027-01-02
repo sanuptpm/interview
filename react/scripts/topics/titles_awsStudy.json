@@ -52,6 +52,22 @@
   "level": "Basics"
  },
  {
+  "title": "Cloud economics: costs, licences, rightsizing, automation",
+  "level": "Basics"
+ },
+ {
+  "title": "CAF business benefits",
+  "level": "Basics"
+ },
+ {
+  "title": "Why more zones and more Regions?",
+  "level": "Basics"
+ },
+ {
+  "title": "The real exam in numbers",
+  "level": "Basics"
+ },
+ {
   "title": "Shared responsibility model",
   "level": "Basics"
  },
@@ -97,6 +113,34 @@
  },
  {
   "title": "CloudTrail events",
+  "level": "Basics"
+ },
+ {
+  "title": "How responsibility changes with the service",
+  "level": "Basics"
+ },
+ {
+  "title": "Encryption at rest and in transit",
+  "level": "Basics"
+ },
+ {
+  "title": "Tasks that only the root user can do",
+  "level": "Basics"
+ },
+ {
+  "title": "Policies, passwords and ways to sign in",
+  "level": "Basics"
+ },
+ {
+  "title": "ACM, Directory Service and Resource Access Manager",
+  "level": "Basics"
+ },
+ {
+  "title": "Where are the security logs?",
+  "level": "Basics"
+ },
+ {
+  "title": "Compliance and security information",
   "level": "Basics"
  },
  {
@@ -152,6 +196,10 @@
   "level": "Basics"
  },
  {
+  "title": "AWS Backup",
+  "level": "Basics"
+ },
+ {
   "title": "Which database should I choose?",
   "level": "Basics"
  },
@@ -161,6 +209,14 @@
  },
  {
   "title": "DynamoDB extras",
+  "level": "Basics"
+ },
+ {
+  "title": "Database on EC2 or a managed database?",
+  "level": "Basics"
+ },
+ {
+  "title": "DMS or SCT?",
   "level": "Basics"
  },
  {
@@ -184,11 +240,19 @@
   "level": "Basics"
  },
  {
+  "title": "API Gateway and Client VPN",
+  "level": "Basics"
+ },
+ {
   "title": "SQS, SNS, EventBridge, MQ or Kinesis?",
   "level": "Basics"
  },
  {
   "title": "Analytics services",
+  "level": "Basics"
+ },
+ {
+  "title": "Business apps: Amazon Connect and SES",
   "level": "Basics"
  },
  {
@@ -209,6 +273,26 @@
  },
  {
   "title": "Names that changed",
+  "level": "Basics"
+ },
+ {
+  "title": "Desktops and frontend apps",
+  "level": "Basics"
+ },
+ {
+  "title": "Migration services",
+  "level": "Basics"
+ },
+ {
+  "title": "Service Quotas, License Manager and other management tools",
+  "level": "Basics"
+ },
+ {
+  "title": "Amazon Q",
+  "level": "Basics"
+ },
+ {
+  "title": "One time or again and again?",
   "level": "Basics"
  },
  {
@@ -245,6 +329,26 @@
  },
  {
   "title": "Cost allocation tags and budgets",
+  "level": "Basics"
+ },
+ {
+  "title": "Dedicated Instances and Capacity Reservations",
+  "level": "Basics"
+ },
+ {
+  "title": "Reserved Instance flexibility",
+  "level": "Basics"
+ },
+ {
+  "title": "Data transfer and storage prices",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS Partners and what they do",
+  "level": "Basics"
+ },
+ {
+  "title": "Where to find AWS technical help",
   "level": "Basics"
  }
 ]
