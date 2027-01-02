@@ -19,6 +19,8 @@ import databaseTopics from './topics/databaseTopics.js'
 import gitTopics from './topics/gitTopics.js'
 import dockerTopics from './topics/dockerTopics.js'
 import awsTopics from './topics/awsTopics.js'
+import awsStudyTopics from './topics/awsStudyTopics.js'
+import awsExamTopics from './topics/awsExamTopics.js'
 
 // Every question page and its sub-topic lists. `prefix` matches the idPrefix the
 // page uses for its anchors (the JavaScript page has two lists).
@@ -46,6 +48,8 @@ const pages = [
   { title: 'Git', path: '/git-questions', lists: [{ prefix: '', topics: gitTopics }] },
   { title: 'Docker', path: '/docker-questions', lists: [{ prefix: '', topics: dockerTopics }] },
   { title: 'AWS', path: '/aws-questions', lists: [{ prefix: '', topics: awsTopics }] },
+  { title: 'AWS Study Guide', path: '/aws-study', lists: [{ prefix: '', topics: awsStudyTopics }] },
+  { title: 'AWS Practice Test', path: '/aws-exam', lists: [{ prefix: '', topics: awsExamTopics }] },
 ]
 
 const countOf = (lists) =>

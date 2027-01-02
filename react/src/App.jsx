@@ -41,6 +41,8 @@ const DatabaseQuestions = lazy(() => import('./pages/DatabaseQuestions.jsx'))
 const GitQuestions = lazy(() => import('./pages/GitQuestions.jsx'))
 const DockerQuestions = lazy(() => import('./pages/DockerQuestions.jsx'))
 const AwsQuestions = lazy(() => import('./pages/AwsQuestions.jsx'))
+const AwsExam = lazy(() => import('./pages/AwsExam.jsx'))
+const AwsStudy = lazy(() => import('./pages/AwsStudy.jsx'))
 const AiMlQuestions = lazy(() => import('./pages/AiMlQuestions.jsx'))
 const GenAiQuestions = lazy(() => import('./pages/GenAiQuestions.jsx'))
 
@@ -270,6 +272,24 @@ const programs = [
     title: 'AWS Interview Questions',
     description: 'EC2, S3, IAM, VPC, Lambda, RDS and deploying applications.',
     component: AwsQuestions,
+  },
+  {
+    path: '/aws-study',
+    group: 'questions',
+    badge: 'AWS Study',
+    badgeColor: 'bg-amber-50 text-amber-700',
+    title: 'AWS Study Guide',
+    description: 'Cloud Practitioner notes: comparison tables, key facts and exam tips.',
+    component: AwsStudy,
+  },
+  {
+    path: '/aws-exam',
+    group: 'questions',
+    badge: 'AWS Exam',
+    badgeColor: 'bg-amber-50 text-amber-700',
+    title: 'AWS Practice Test',
+    description: 'Six Cloud Practitioner tests, 390 questions, with an explanation for every option.',
+    component: AwsExam,
   },
   {
     path: '/ai-ml-questions',

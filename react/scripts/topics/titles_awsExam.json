@@ -1,0 +1,1562 @@
+[
+ {
+  "title": "Shield Advanced gives extra DDoS protection for which two of these?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to create its own encryption keys for AWS services and control how they are used. What should it choose?",
+  "level": "Basics"
+ },
+ {
+  "title": "A serverless app made of many microservices is slow. Which service shows where the time is spent?",
+  "level": "Basics"
+ },
+ {
+  "title": "What lets you call AWS services from code in your own programming language?",
+  "level": "Basics"
+ },
+ {
+  "title": "For which three services can you make a reservation to pay less?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want an alert when reservation use drops below a limit that you set. Which service can send it?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company runs MySQL on its own servers and wants to move to a managed AWS database, with little change to the app. Which migration strategy is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service studies your workload and suggests the best resource size, to cut cost and improve performance?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is encrypted even if you do not turn on any setting?",
+  "level": "Basics"
+ },
+ {
+  "title": "A startup knows which AWS services it wants and needs an estimate of the monthly bill. What should it use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Who are two typical stakeholders in the Platform perspective of the AWS CAF?",
+  "level": "Basics"
+ },
+ {
+  "title": "How can a company connect its office network to a VPC without using the public internet?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want to send 80% of the traffic to one server and 20% to another. Which Route 53 policy does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "A fault-tolerant science app on EC2 needs very fast disk I/O at the lowest cost. Which storage fits best?",
+  "level": "Basics"
+ },
+ {
+  "title": "A finance company must be able to audit all activity in its AWS account. Which service helps most?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company is moving to AWS and wants to react faster to customer feedback. Which two organization changes does the AWS CAF suggest?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about a VPC are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "A medical startup wants to read AWS documents about HIPAA compliance. Where should it look?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services can you reach from a VPC through a gateway endpoint?",
+  "level": "Basics"
+ },
+ {
+  "title": "Project data is read rarely but must open at once when needed. Which S3 class costs the least for this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Older support plans: which was the cheapest one with architecture advice for your own use case?",
+  "level": "Basics"
+ },
+ {
+  "title": "What must be true before you can take an account out of AWS Organizations?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service automatically checks many EC2 instances for operating system vulnerabilities?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is a database service?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to try ideas and release new features quickly, using AWS services when it needs them. Which cloud benefit is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Who patches the operating system under Amazon Aurora?",
+  "level": "Basics"
+ },
+ {
+  "title": "Each unit has its own AWS account. Some have unused Reserved Instances and others need more. What is the cheapest solution?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do EBS and EFS differ in their use of Availability Zones?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service shares incoming traffic between many targets?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company has software licences that are tied to a physical server. Which EC2 option lets it use them on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "A large company wants paid experts to help it migrate to AWS and manage its apps there. Who should it ask?",
+  "level": "Basics"
+ },
+ {
+  "title": "At which network layer does AWS WAF work?",
+  "level": "Basics"
+ },
+ {
+  "title": "A startup needs help moving its data and apps to AWS. Which two options fit?",
+  "level": "Basics"
+ },
+ {
+  "title": "From which S3 storage class does it take the longest to get data back?",
+  "level": "Basics"
+ },
+ {
+  "title": "You have a $100 credit for EC2 or S3 that ends in July, and a $50 credit for EC2 only that ends in December. Your bill is $1,000 for EC2 and $500 for S3. Which two things happen?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service helps you withstand a DDoS attack?",
+  "level": "Basics"
+ },
+ {
+  "title": "You copy 500 GB from an EC2 instance to an S3 bucket in the same Region. What do you pay for the transfer?",
+  "level": "Basics"
+ },
+ {
+  "title": "In the shared responsibility model, which two jobs does AWS do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the biggest discount that Spot Instances can give compared with On-Demand?",
+  "level": "Basics"
+ },
+ {
+  "title": "Older support plans: which two helped with third-party software running on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these services is serverless?",
+  "level": "Basics"
+ },
+ {
+  "title": "A health startup keeps data in S3 and wants to find any sensitive personal data that should not be there. Which service helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "An RDS database runs in one Availability Zone. If that zone fails, it must continue at the same address without any manual work. What should the team do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Hundreds of EC2 instances must add data to the same files at the same time. Which storage fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services help to separate the parts of a microservices app, so that they do not call each other directly?",
+  "level": "Basics"
+ },
+ {
+  "title": "A client says data must be encrypted before it is sent to S3. What should the app do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which three are advantages of cloud computing?",
+  "level": "Basics"
+ },
+ {
+  "title": "You see attacks coming from IP addresses that belong to AWS. Whom should you tell?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which security service is on for every AWS customer at no extra cost?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which statement about scaling is WRONG?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are AWS storage services?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which control is shared by both AWS and the customer?",
+  "level": "Basics"
+ },
+ {
+  "title": "An EC2 instance must run for years without interruption at the lowest cost. What should you buy?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company has just moved from its data center to AWS. What is AWS now responsible for?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about the AWS global infrastructure are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Reserved Instance choice costs the least in total?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are two advantages of AWS over your own data center?",
+  "level": "Basics"
+ },
+ {
+  "title": "A Linux On-Demand instance with per-second billing was stopped for good after 30 seconds. How much time is charged?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants private connections between its VPCs and to AWS services, without the public internet. Which two services help?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a program use to sign its calls to AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which cloud computing type is Amazon EC2?",
+  "level": "Basics"
+ },
+ {
+  "title": "When a company leaves its data center for AWS, which two costs go down?",
+  "level": "Basics"
+ },
+ {
+  "title": "An app must listen to users and answer them with speech. Which pair of services does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "An app needs a managed NoSQL database that accepts writes in two US Regions at the same time. What fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two support plans gave only the core Trusted Advisor checks?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two can connect your on-premises network to AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which statement about AWS Auto Scaling is WRONG?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where do a security group and a network ACL work?",
+  "level": "Basics"
+ },
+ {
+  "title": "Windows apps need a managed, fast shared file system. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Admins need a shell on EC2 instances without opening ports or using public IP addresses. What should they use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which security task on EC2 belongs to the customer?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services are global, not regional?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is an example of Software as a Service (SaaS)?",
+  "level": "Basics"
+ },
+ {
+  "title": "A shop wants to store results from its recommendation engine at any scale with the least work. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do a VPC and a subnet relate to Availability Zones?",
+  "level": "Basics"
+ },
+ {
+  "title": "For which two groups does AWS Compute Optimizer give advice?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which support plan gives you your own designated Technical Account Manager (TAM)?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Route 53 policy sends each user to the AWS Region that answers fastest?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service runs big data jobs on Hadoop clusters?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company is planning its move to AWS. Which two can help it find the right services and solutions?",
+  "level": "Basics"
+ },
+ {
+  "title": "Thumbnails are rarely used, must open at once and can be made again if lost. Which S3 class is the cheapest fit?",
+  "level": "Basics"
+ },
+ {
+  "title": "How does AWS charge for data moving in and out of a Region?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service keeps a history of how the settings of each resource changed?",
+  "level": "Basics"
+ },
+ {
+  "title": "Older support plans: which was the cheapest with phone support 24 hours a day?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the ability to get resources when you need them and release them when you do not?",
+  "level": "Basics"
+ },
+ {
+  "title": "A game company wants to block players from some countries. Which service can do this?",
+  "level": "Basics"
+ },
+ {
+  "title": "An app uses a standard message broker such as RabbitMQ. How can it move to AWS with few changes?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want an email when EC2 CPU use goes above 80%. Which two services do you need?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which AWS CAF phase do you show how the cloud will help your business results?",
+  "level": "Basics"
+ },
+ {
+  "title": "A game needs very low delay for players in certain large cities. Which option puts AWS compute and storage near them?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a Multi-AZ deployment an example of?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can anyone see the general status of all AWS services in all Regions?",
+  "level": "Basics"
+ },
+ {
+  "title": "For Amazon RDS, which task belongs to the customer?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which gateway types does AWS Storage Gateway have?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service warns you when your AWS cost goes above the amount you planned?",
+  "level": "Basics"
+ },
+ {
+  "title": "A rule says encryption must use a hardware device that only you control. Which service meets this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service uses the AWS global network to make an app faster and more available for users worldwide, without caching?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the three main things you pay for on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which security task is done by AWS, not by you?",
+  "level": "Basics"
+ },
+ {
+  "title": "Data is in S3 and a team wants to query it with SQL with very little setup. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company has one AWS account for each department and wants one bill and one payment method. What should it use?",
+  "level": "Basics"
+ },
+ {
+  "title": "A shop wants to check its EC2 apps for weaknesses and unwanted network exposure. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which tool compares your AWS resources with best practices for cost, security and performance and tells you what to improve?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company runs some systems in its own data center and some on AWS. What is this model called?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where do you store and manage Docker images on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want to run containers without patching or scaling any servers. What should you choose?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are examples of horizontal scaling?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is the base for controlling who can use your AWS resources?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can you find, buy and start using software from other companies on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which document lists what you are not allowed to do with AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which three are ways to access and manage AWS services?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which EC2 option has no commitment and no upfront payment, and is never interrupted by AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "A 5-minute backup job must run every Monday at 2 AM with no servers. Which two services do this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about AWS Lambda are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "To which IAM identity do long-term access keys belong?",
+  "level": "Basics"
+ },
+ {
+  "title": "EC2 instances in different zones must read, edit and share the same files. Which storage fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS has a problem. Where can you see if it affects your own resources?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which database has a flexible schema and can store documents?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the main benefit of RDS Multi-AZ with one standby?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which three help to protect against DDoS attacks?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service keeps the amount of resources equal to demand, so you do not pay for idle ones?",
+  "level": "Basics"
+ },
+ {
+  "title": "A developer wants to upload a PHP app and let AWS deploy it, but still be able to reach the operating system. What fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services have no charge of their own?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service protects a web app from SQL injection and cross-site scripting?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about the AWS root user are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "What can Amazon Rekognition NOT do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which storage types are S3, EBS and EFS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are pillars of the Well-Architected Framework?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which capability belongs to the Operations perspective of the AWS CAF?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service gives resizable servers with per-second billing and full access to the operating system?",
+  "level": "Basics"
+ },
+ {
+  "title": "You have a main site and a backup site that is used only if the main one fails. Which Route 53 policy fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is true about the price of AWS Shield Advanced?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about security groups and network ACLs are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can developers find common customer questions with answers from AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Old records must be kept for 10 years and are almost never read. Which storage is the cheapest durable choice?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services are regional?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two tasks must the customer do under the shared responsibility model?",
+  "level": "Basics"
+ },
+ {
+  "title": "What holds the information needed to launch an EC2 instance, such as the OS and software?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are good practices in IAM?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these S3 classes is made for archiving data?",
+  "level": "Basics"
+ },
+ {
+  "title": "By law, a shop must block its website in certain countries. Which service is best?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which elements must be in every statement of an IAM policy?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to attack its own AWS systems to test them, without asking AWS first. What is this called?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which three types of budget can you create in AWS Budgets?",
+  "level": "Basics"
+ },
+ {
+  "title": "A startup wants to run Docker containers but also reach the servers under them. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A static website is in S3, but visitors cannot open it. What should you fix?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is made for online analytical processing (OLAP)?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Well-Architected pillar tells you to keep infrastructure as code?",
+  "level": "Basics"
+ },
+ {
+  "title": "A static website is in an S3 bucket in Asia. How can it be made faster for users around the world?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants separate invoices for development and production. What should it do?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you best protect S3 objects from being deleted by mistake?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about the shared responsibility model are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which security service does AWS run for you without any setup?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the two main parts of the AWS Lambda price?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you improve the availability of a group of EC2 instances?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service releases code to both EC2 instances and on-premises servers?",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS hardware failed and damaged one of your EBS volumes. What tells you about it and what to do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services always encrypt data at rest without any action from you?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about cost allocation tags are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "Code must run each time a new file is uploaded to S3. Which service is best?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service watches your AWS account for threats and malicious activity?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants its cloud spending to match its business goals. Which AWS CAF perspective has strategy management?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which S3 storage class has the lowest availability?",
+  "level": "Basics"
+ },
+ {
+  "title": "What can Amazon Rekognition do without any training?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about EFS and EBS prices are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two give block-level storage?",
+  "level": "Basics"
+ },
+ {
+  "title": "You launch an EC2 instance in a Region. Which AMI can you use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services are made for moving data to AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which AWS Lambda task is done by the customer?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which cloud model is Gmail?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services can show EC2 instances that are hardly used, without any setup?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are categories of AWS Trusted Advisor checks?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are parts of a Site-to-Site VPN?",
+  "level": "Basics"
+ },
+ {
+  "title": "A research app is flexible and can be interrupted. Which EC2 option is the cheapest?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about an EC2 Auto Scaling group are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the main benefit of an RDS read replica?",
+  "level": "Basics"
+ },
+ {
+  "title": "A bank must keep copies of its S3 data in places far from each other. What needs the least effort?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company has many VPCs, one for each department, and wants to connect them all in a simple way. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A remote site has a slow internet line and must move a very large amount of data to AWS. Which service is made for this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Employees travel a lot and do not want to carry an extra device for MFA. What fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these belongs to the AWS global infrastructure?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which Region does CloudWatch keep billing metrics?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the biggest discount that Reserved Instances can give compared with On-Demand?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to move its systems from a US Region to a Region in Europe. What is the right way?",
+  "level": "Basics"
+ },
+ {
+  "title": "A research company wants a smart search tool over its old PDFs, Word files and text files. Which service is made for this?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants all server logs in one place, from EC2 and from its own data center. What is best?",
+  "level": "Basics"
+ },
+ {
+  "title": "From where can EC2 instances reach files in Amazon EFS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are highly available without any extra work from you?",
+  "level": "Basics"
+ },
+ {
+  "title": "A CTO wants detailed cost reports, hour by hour, saved in an S3 bucket. Which service does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "For an audit, a company must show how its EC2 instances were configured in the past. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is an in-memory data store with very low latency?",
+  "level": "Basics"
+ },
+ {
+  "title": "What connects a VPC to Amazon S3 privately?",
+  "level": "Basics"
+ },
+ {
+  "title": "When is EFS Standard-Infrequent Access the best choice?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which cloud feature lets you develop, test and launch apps quickly?",
+  "level": "Basics"
+ },
+ {
+  "title": "A science app on EC2 needs fast temporary space for its cache. Which storage is best?",
+  "level": "Basics"
+ },
+ {
+  "title": "What can AWS WAF do for a web application?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which S3 storage class has no minimum storage duration charge?",
+  "level": "Basics"
+ },
+ {
+  "title": "A customer database app must stay reachable 24/7, but it is not mission-critical. In a disaster it can run on fewer servers for a while. Which disaster recovery strategy fits at a fair cost?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company is moving to serverless. Which jobs suit AWS Lambda?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team wants one place to patch servers, run commands and collect software inventory, both on AWS and on-premises. Which service should it use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these are parts of an Amazon VPC?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are serverless compute services?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which S3 data transfers are free?",
+  "level": "Basics"
+ },
+ {
+  "title": "Under the shared responsibility model, which task belongs to AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service automates releasing application code to existing EC2 instances?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company has one VPC for each department and wants to link them all to its own data center. Which two services work together best?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two support plans let you open and manage support cases through the AWS Support API?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which storage service has lifecycle rules that move objects to cheaper classes or delete them?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an Availability Zone?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service gives you a logically isolated network in AWS for your resources?",
+  "level": "Basics"
+ },
+ {
+  "title": "Teams around the world upload large videos to one S3 bucket. How can the uploads be made faster?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can you see all IAM users with the state of their passwords, access keys and MFA?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a best practice for application design on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Two accounts are in one AWS organization. Susan owns five Reserved Instances bought for one specific Availability Zone. In one hour she runs three matching instances and Bob runs six. What is true?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two S3 storage classes have no data retrieval fee?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team runs its application on EC2 in two AWS Regions. What does this improve most?",
+  "level": "Basics"
+ },
+ {
+  "title": "Before migrating, a company wants to estimate what its systems would cost on AWS, to compare with its data center. Which tool fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS can lower its prices because many thousands of customers share its cloud. What is this advantage called?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are two benefits of AWS Organizations?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service gives a shared file system that on-premises Linux servers and EC2 instances can both mount?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service creates the same infrastructure in many accounts and Regions?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about Amazon S3 are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants S3 data in production copied automatically to its test accounts, keeping the object metadata. What should it use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which load balancer is best for HTTP and HTTPS traffic?",
+  "level": "Basics"
+ },
+ {
+  "title": "For which two services can you buy Reserved Instances?",
+  "level": "Basics"
+ },
+ {
+  "title": "Two departments have one VPC each and need to share data privately. What is the simplest way?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you connect a VPC privately to an Amazon SQS queue?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Route 53 routing policy sends traffic to one single resource, such as one web server?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which MFA option is a device that you plug into a USB port?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can a company download AWS compliance reports, such as the PCI report?",
+  "level": "Basics"
+ },
+ {
+  "title": "When are EC2 Spot Instances the best choice?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Well-Architected pillar is about choosing the right resource types and sizes for the workload?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about AWS Global Accelerator are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "A data project needs a database without a fixed schema. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Testers need to try an app on many real phones with different OS versions. Which service helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the easiest way to host a static website on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is a perspective of the AWS Cloud Adoption Framework (CAF)?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you run a setup script when an EC2 instance starts for the first time?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service points out EBS volumes that are unattached or hardly used?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants the lowest EC2 cost. Which two choices are right?",
+  "level": "Basics"
+ },
+ {
+  "title": "How can you connect to an EC2 Linux server from the browser on any computer?",
+  "level": "Basics"
+ },
+ {
+  "title": "A media company wants to turn English subtitles into Spanish. Which service does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "What makes sure your app always has the right number of EC2 instances for the traffic?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two services together can alert you when the root user signs in?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is an AWS container service?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which tool shows your past AWS costs in charts and also forecasts future costs?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service alerts you when your Reserved Instances are not used enough?",
+  "level": "Basics"
+ },
+ {
+  "title": "After moving to AWS, which cost does the company still have to handle itself?",
+  "level": "Basics"
+ },
+ {
+  "title": "For IAM, which two tasks are the customer's responsibility?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two security problems can Trusted Advisor warn you about?",
+  "level": "Basics"
+ },
+ {
+  "title": "How should an EC2 instance get permission to read a DynamoDB table?",
+  "level": "Basics"
+ },
+ {
+  "title": "What can you do with AWS Marketplace?",
+  "level": "Basics"
+ },
+ {
+  "title": "How is Amazon EC2 different from traditional hosting?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two resources can AWS Shield Advanced protect against DDoS attacks?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which EC2 option is most cost-effective for short, spiky and critical work?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are best practices for the AWS root user?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which statement about Amazon RDS is correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is included in every AWS Support plan, even the free one?",
+  "level": "Basics"
+ },
+ {
+  "title": "A bank must keep all customer data in S3 private at all times. What is the most efficient solution?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service can raise a billing alarm on your estimated AWS charges?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is NOT a job of Amazon Inspector?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team new to AWS wants a simple test server at a low, fixed monthly price. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are best practices with AWS Organizations?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two things decide the price of an EBS volume?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which tool gives advice on performance, service limits and cost?",
+  "level": "Basics"
+ },
+ {
+  "title": "Employees travel between offices around the world. What must a company change in IAM so they can sign in everywhere?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these tasks is yours, not the job of AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "For which two tasks do AWS and the customer both have a part?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two costs belong in a Total Cost of Ownership (TCO) comparison?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two actions reduce the cost of EC2?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is a good design principle for the cloud?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the main use of Amazon GuardDuty?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service stores messages between app components until they are read, at any volume?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to move an old app to AWS as fast as possible, with no changes. Which migration strategy is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team has 300 microservices and wants automatic code reviews. Which service was made for this?",
+  "level": "Basics"
+ },
+ {
+  "title": "In the AWS CAF, where does strategy management belong?",
+  "level": "Basics"
+ },
+ {
+  "title": "What area does one VPC cover?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where does AWS store EBS snapshots?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team must run hundreds of thousands of batch jobs at a low cost. Which service plans and runs them?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are always the responsibility of AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two terms can you choose for an EC2 Reserved Instance?",
+  "level": "Basics"
+ },
+ {
+  "title": "A lab must be told when the configuration of a resource changes. Which service helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can you subscribe to an RSS feed about problems with AWS services?",
+  "level": "Basics"
+ },
+ {
+  "title": "A team wants to break parts of its app on purpose, to see if it survives. Which service does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which statement about EBS volumes is WRONG?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company needs a private, high-bandwidth connection from its data centers to AWS. What should it choose?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these can create and manage encryption keys?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which serverless service prepares data for analytics?",
+  "level": "Basics"
+ },
+ {
+  "title": "You give an EC2 instance more CPU and RAM. What is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "A shop wants a customer service chatbot that understands natural language. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want to deploy the same resources in all Regions and accounts from a template. Which service does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "How can a company move S3 objects to cheaper classes with a set of rules?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company must keep sensitive data in its own data center but wants to use AWS for the rest. Which model is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "A database is slow because of very many reads. Which service takes load off it?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants a second backup copy of its on-premises data in S3, cheap but quick to open. Which class fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "An app runs on EC2 in Sydney. The company wants the same instances in a Region in Europe. What does it need?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company will reserve EC2 for three years but expects its needs to change. Which Reserved Instance fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are two benefits of Elastic Load Balancing?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is for building and training your own machine learning models?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two things can Amazon CloudWatch monitor?",
+  "level": "Basics"
+ },
+ {
+  "title": "A growing startup must find and protect sensitive data in a large amount of files. Which managed service helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which IAM tool shows which services a user can reach and when they last used them?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are benefits of using the AWS Cloud?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants a record of all requests made to an S3 bucket. Which S3 feature helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service adds sign-up and sign-in to your web or mobile app?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants automatic, secure online transfers from on-premises storage to AWS, again and again, copying only what changed. What fits best?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two does Amazon Route 53 offer?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where do you get the most complete billing details for last month?",
+  "level": "Basics"
+ },
+ {
+  "title": "What describes AWS Elastic Beanstalk best?",
+  "level": "Basics"
+ },
+ {
+  "title": "For a managed VPN between a company and AWS, what is set up on the company side?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which action follows the Security pillar of the Well-Architected Framework?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which EC2 Auto Scaling feature gives fault tolerance?",
+  "level": "Basics"
+ },
+ {
+  "title": "How can you block traffic from one specific IP address?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service gives trusted users short-lived credentials for AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "How is a Windows On-Demand EC2 instance billed?",
+  "level": "Basics"
+ },
+ {
+  "title": "You want to define infrastructure in Python or JavaScript, not in YAML. What do you use?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are principles of the Operational Excellence pillar?",
+  "level": "Basics"
+ },
+ {
+  "title": "A film site wants to suggest movies to each user from what they watched before. Which service is made for this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Employees need one sign-in for several AWS accounts. Which service does this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service helps you to choose the best Savings Plan?",
+  "level": "Basics"
+ },
+ {
+  "title": "A startup wants to look only after its apps, not the infrastructure. Which cloud type is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the simplest way to see AWS cost for each department?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service can inspect web requests that go through a CloudFront distribution?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service lets you see and manage all your servers from one place and find problems quickly?",
+  "level": "Basics"
+ },
+ {
+  "title": "Older support plans: which was the cheapest with enhanced technical support from Cloud Support Engineers?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two things should you think about when you choose an AWS Region?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about Regions and Availability Zones are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "A game company needs very low delay for players on mobile networks. Which service fits best?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which pillar is about using computing resources efficiently, with the right types and sizes?",
+  "level": "Basics"
+ },
+ {
+  "title": "A learning company wants a managed database for a knowledge graph. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is delivered globally, not from one Region?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which S3 class gives steady single-digit millisecond access for data that is used very often?",
+  "level": "Basics"
+ },
+ {
+  "title": "Employees start more resources through API calls than the plan allows. Which service can spot this unusual activity?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service connects IoT devices to AWS without any servers to manage?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about AWS Elastic Beanstalk are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service stores software packages for tools such as npm and Maven?",
+  "level": "Basics"
+ },
+ {
+  "title": "An advertising platform must process streaming big data in real time. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "In holiday seasons, many reads make a DynamoDB app slow. Which feature helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company needs infrastructure for a new product quickly, with little setup time. Which two cloud advantages help?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the easiest way to encrypt data of AWS services with KMS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which list has only services that AWS WAF can protect directly?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company runs a finished product for you, and you only use it. Which cloud model is this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about Amazon API Gateway are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "A factory wants AWS hardware and services inside its own data center, for apps that need very low delay. What fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which tool gives a forecast of your AWS spending for the next 12 months?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about health checks in Elastic Beanstalk are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "You run an app on AWS Lambda. What is your responsibility?",
+  "level": "Basics"
+ },
+ {
+  "title": "A finance company wants ready-made, automatic reference deployments that it can change. What helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which group are all services encrypted by default?",
+  "level": "Basics"
+ },
+ {
+  "title": "What gives your AWS resources a private network that is separate from other customers?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which AWS service is a private Git repository?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company uses Amazon WorkSpaces. Which task does AWS do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two should a person use to sign in to the AWS console safely?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service gives a private, dedicated connection between AWS and your data center?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which two do you write an IP range in CIDR notation, such as 10.0.0.0/16?",
+  "level": "Basics"
+ },
+ {
+  "title": "Your server is being port-scanned from IP addresses of AWS. Where do you report it?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are included in the free AWS Basic Support?",
+  "level": "Basics"
+ },
+ {
+  "title": "A bank must keep data for 10 years at the lowest cost. Which S3 class is best?",
+  "level": "Basics"
+ },
+ {
+  "title": "A manager wants to see how AWS resources changed in the last two weeks. Which service shows this?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which events does CloudTrail log by default?",
+  "level": "Basics"
+ },
+ {
+  "title": "One app sends each order directly to another app. How can you separate them without losing messages?",
+  "level": "Basics"
+ },
+ {
+  "title": "With which service does the customer have the most to manage?",
+  "level": "Basics"
+ },
+ {
+  "title": "What helps you group many AWS resources and run tasks on all of them together?",
+  "level": "Basics"
+ },
+ {
+  "title": "A shop wants weekly sales reports in interactive dashboards that open on any device. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants cheap and easy hosting for WordPress blogs, without setting up servers and databases. What fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "In the past, IT teams bought too many servers for peak times. Which cloud feature lets you use only the right amount?",
+  "level": "Basics"
+ },
+ {
+  "title": "Where can you find examples of good AWS solution designs?",
+  "level": "Basics"
+ },
+ {
+  "title": "Each department and project must be charged for the AWS resources it uses. Which feature helps?",
+  "level": "Basics"
+ },
+ {
+  "title": "A company wants to build and update its server images automatically, for EC2 and for on-premises. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A hospital wants to copy its servers to AWS all the time, so it can recover fast after a disaster. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which pair are both Savings Plans from AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which tool manages Snowball devices through a graphical screen, without commands?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about Control Tower and service control policies (SCPs) are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which free tool asks you questions about your workload and compares it with AWS best practices?",
+  "level": "Basics"
+ },
+ {
+  "title": "When is predictive scaling the best choice for an Auto Scaling group?",
+  "level": "Basics"
+ },
+ {
+  "title": "An app keeps large caches in memory. Which type of EC2 instance fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A university can lose a few hours of data after a disaster and wants the cheapest recovery plan. Which one is it?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two of these are free in themselves?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are security best practices for IAM?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two are NoSQL databases on AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Older support plans: which two statements are correct?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service watches all the time for malicious and unauthorized behavior in your accounts and workloads?",
+  "level": "Basics"
+ },
+ {
+  "title": "Someone changed a security group. Where can you see who did it?",
+  "level": "Basics"
+ },
+ {
+  "title": "A media company cannot predict when its S3 data will be read. Which class saves the most?",
+  "level": "Basics"
+ },
+ {
+  "title": "On-premises apps share files over NFS. They will move to EC2. Which storage needs the fewest changes?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which data does Amazon Detective use to study security problems?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which two statements about sharing responsibility with AWS are true?",
+  "level": "Basics"
+ },
+ {
+  "title": "What controls the traffic that comes in to one EC2 instance?",
+  "level": "Basics"
+ },
+ {
+  "title": "Employees must use desktop apps in a browser, and the company wants no servers to manage. Which service fits?",
+  "level": "Basics"
+ },
+ {
+  "title": "A CRM app uses MySQL. Which AWS database is the right one?",
+  "level": "Basics"
+ }
+]

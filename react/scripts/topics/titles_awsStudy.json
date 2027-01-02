@@ -1,0 +1,250 @@
+[
+ {
+  "title": "Six advantages of cloud computing",
+  "level": "Basics"
+ },
+ {
+  "title": "Regions, Availability Zones and edge locations",
+  "level": "Basics"
+ },
+ {
+  "title": "Well-Architected Framework: the six pillars",
+  "level": "Basics"
+ },
+ {
+  "title": "Cloud Adoption Framework (CAF)",
+  "level": "Basics"
+ },
+ {
+  "title": "Loose coupling",
+  "level": "Basics"
+ },
+ {
+  "title": "Disaster recovery strategies",
+  "level": "Basics"
+ },
+ {
+  "title": "IaaS, PaaS and SaaS",
+  "level": "Basics"
+ },
+ {
+  "title": "Cloud, hybrid and on-premises",
+  "level": "Basics"
+ },
+ {
+  "title": "Migration strategies (the seven Rs)",
+  "level": "Basics"
+ },
+ {
+  "title": "Scaling words: up, out, elasticity, agility",
+  "level": "Basics"
+ },
+ {
+  "title": "Local Zones, Wavelength and Outposts",
+  "level": "Basics"
+ },
+ {
+  "title": "Global or regional service?",
+  "level": "Basics"
+ },
+ {
+  "title": "Who can help you? People and resources",
+  "level": "Basics"
+ },
+ {
+  "title": "Shared responsibility model",
+  "level": "Basics"
+ },
+ {
+  "title": "IAM and the root user",
+  "level": "Basics"
+ },
+ {
+  "title": "MFA options",
+  "level": "Basics"
+ },
+ {
+  "title": "Security services: which one does what?",
+  "level": "Basics"
+ },
+ {
+  "title": "Monitoring and audit: CloudWatch, CloudTrail, Config, Trusted Advisor",
+  "level": "Basics"
+ },
+ {
+  "title": "Keeping S3 data private",
+  "level": "Basics"
+ },
+ {
+  "title": "More security and identity services",
+  "level": "Basics"
+ },
+ {
+  "title": "KMS keys: who owns what?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is encrypted by default?",
+  "level": "Basics"
+ },
+ {
+  "title": "Security group or network ACL?",
+  "level": "Basics"
+ },
+ {
+  "title": "IAM parts and access keys",
+  "level": "Basics"
+ },
+ {
+  "title": "CloudTrail events",
+  "level": "Basics"
+ },
+ {
+  "title": "EC2 basics",
+  "level": "Basics"
+ },
+ {
+  "title": "Which compute service should I choose?",
+  "level": "Basics"
+ },
+ {
+  "title": "Auto Scaling and load balancers",
+  "level": "Basics"
+ },
+ {
+  "title": "EC2 instance families",
+  "level": "Basics"
+ },
+ {
+  "title": "ECR, ECS, Fargate and EKS",
+  "level": "Basics"
+ },
+ {
+  "title": "Kinds of scaling policies",
+  "level": "Basics"
+ },
+ {
+  "title": "S3, EBS, EFS or instance store?",
+  "level": "Basics"
+ },
+ {
+  "title": "S3 storage classes compared",
+  "level": "Basics"
+ },
+ {
+  "title": "S3 features to remember",
+  "level": "Basics"
+ },
+ {
+  "title": "EBS facts",
+  "level": "Basics"
+ },
+ {
+  "title": "FSx and Storage Gateway types",
+  "level": "Basics"
+ },
+ {
+  "title": "Moving data to AWS",
+  "level": "Basics"
+ },
+ {
+  "title": "S3 Express One Zone and access logs",
+  "level": "Basics"
+ },
+ {
+  "title": "Which database should I choose?",
+  "level": "Basics"
+ },
+ {
+  "title": "RDS Multi-AZ or read replica?",
+  "level": "Basics"
+ },
+ {
+  "title": "DynamoDB extras",
+  "level": "Basics"
+ },
+ {
+  "title": "Parts of a VPC",
+  "level": "Basics"
+ },
+ {
+  "title": "How to connect networks",
+  "level": "Basics"
+ },
+ {
+  "title": "Route 53 routing policies",
+  "level": "Basics"
+ },
+ {
+  "title": "CloudFront or Global Accelerator?",
+  "level": "Basics"
+ },
+ {
+  "title": "Parts of a Site-to-Site VPN",
+  "level": "Basics"
+ },
+ {
+  "title": "SQS, SNS, EventBridge, MQ or Kinesis?",
+  "level": "Basics"
+ },
+ {
+  "title": "Analytics services",
+  "level": "Basics"
+ },
+ {
+  "title": "Deployment tools",
+  "level": "Basics"
+ },
+ {
+  "title": "AI services in one line each",
+  "level": "Basics"
+ },
+ {
+  "title": "More developer tools",
+  "level": "Basics"
+ },
+ {
+  "title": "Three ways to use AWS",
+  "level": "Basics"
+ },
+ {
+  "title": "Names that changed",
+  "level": "Basics"
+ },
+ {
+  "title": "EC2 pricing options",
+  "level": "Basics"
+ },
+ {
+  "title": "Cost tools",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS Organizations and consolidated billing",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS Support plans: old and new names",
+  "level": "Basics"
+ },
+ {
+  "title": "AWS Marketplace",
+  "level": "Basics"
+ },
+ {
+  "title": "Billing facts to remember",
+  "level": "Basics"
+ },
+ {
+  "title": "Services that are free in themselves",
+  "level": "Basics"
+ },
+ {
+  "title": "Reserved Instances and Savings Plans in detail",
+  "level": "Basics"
+ },
+ {
+  "title": "Cost allocation tags and budgets",
+  "level": "Basics"
+ }
+]
