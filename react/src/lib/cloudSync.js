@@ -151,6 +151,7 @@ export async function startCloud() {
 export async function signIn() {
   const fb = await load()
   const provider = new fb.auth.GoogleAuthProvider()
+  setState({ error: '' })
   try {
     await fb.auth.signInWithPopup(fb.authApi, provider)
   } catch (error) {

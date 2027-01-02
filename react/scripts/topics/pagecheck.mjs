@@ -1,4 +1,5 @@
 // Loads each page in headless Chrome (real time) and counts questions, Try-it buttons and sub-topic headings.
+// Build without the login page first: VITE_REQUIRE_LOGIN=false npm run build && npm run preview -- --port 4179
 // Usage: node scripts/topics/pagecheck.mjs http://localhost:4179/interview
 import { spawn } from 'node:child_process'
 const base = process.argv[2]

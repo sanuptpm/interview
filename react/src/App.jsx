@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
+import UserMenu from './components/UserMenu.jsx'
+import RequireLogin from './components/RequireLogin.jsx'
 import HighlightToolbar from './components/HighlightToolbar.jsx'
 import { highlightLines } from './lib/highlight.js'
 import TryIt from './tryit/TryIt.jsx'
@@ -299,7 +301,10 @@ function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-medium tracking-wide text-indigo-600 uppercase">Interview prep</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-lg font-bold text-indigo-600">SmAll Interview Cracker</p>
+          <UserMenu />
+        </div>
         <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
           Crack your frontend &amp; backend interview
         </h1>
@@ -378,7 +383,7 @@ function ProgramPage({ title, source, files, Page }) {
 
   return (
     <div className="flex h-screen flex-col bg-white max-md:h-auto print:block print:h-auto">
-      <header data-print-hide className="flex items-center gap-4 border-b border-slate-200 px-4 py-3 text-slate-900 sm:px-6">
+      <header data-print-hide className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 px-4 py-3 text-slate-900 sm:px-6">
         <Link
           to="/"
           className="rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
@@ -393,11 +398,10 @@ function ProgramPage({ title, source, files, Page }) {
         </Link>
         <span className="text-slate-300">/</span>
         <h1 className="font-semibold">{title}</h1>
-        {sources && (
-          <div className="ml-auto">
-            <TryItButton open={editing} onClick={() => setEditing(!editing)} />
-          </div>
-        )}
+        <div className="ml-auto flex items-center gap-3">
+          {sources && <TryItButton open={editing} onClick={() => setEditing(!editing)} />}
+          <UserMenu />
+        </div>
       </header>
 
       {editing && (
@@ -448,7 +452,7 @@ function ProgramPage({ title, source, files, Page }) {
 
 function App() {
   return (
-    <>
+    <RequireLogin>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route
@@ -469,7 +473,7 @@ function App() {
     </Routes>
     {/* Select answer text on any question page to highlight it */}
     <HighlightToolbar />
-    </>
+    </RequireLogin>
   )
 }
 
