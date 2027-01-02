@@ -4,6 +4,8 @@ import UserMenu from './components/UserMenu.jsx'
 import RequireLogin from './components/RequireLogin.jsx'
 import HighlightToolbar from './components/HighlightToolbar.jsx'
 import { highlightLines } from './lib/highlight.js'
+import { groupPages } from './lib/topicGroups.js'
+import { listsOf, noteTopics, notesPathOf } from './lib/noteTopics.js'
 import TryIt from './tryit/TryIt.jsx'
 import TryItButton from './tryit/TryItButton.jsx'
 import postSearchSource from './pages/PostSearch.jsx?raw'
@@ -43,11 +45,13 @@ const DockerQuestions = lazy(() => import('./pages/DockerQuestions.jsx'))
 const AwsQuestions = lazy(() => import('./pages/AwsQuestions.jsx'))
 const AwsExam = lazy(() => import('./pages/AwsExam.jsx'))
 const AwsStudy = lazy(() => import('./pages/AwsStudy.jsx'))
+const NotesHome = lazy(() => import('./pages/NotesHome.jsx'))
 const AiMlQuestions = lazy(() => import('./pages/AiMlQuestions.jsx'))
 const GenAiQuestions = lazy(() => import('./pages/GenAiQuestions.jsx'))
 
 // Add each new page here: it shows up on the home page and gets its own route.
 // mcq: the page's topic on the MCQ page (/mcq#<mcq>), for the link in the header.
+// A question page also goes in a topic group: see lib/topicGroups.js.
 // group: 'questions' (interview Q&A) or 'program' (coding program with its code shown).
 // Import the file a second time with `?raw` to show its code beside the output.
 // Leave out `source` for question-and-answer pages: they show full width with no code pane.
@@ -123,6 +127,15 @@ const programs = [
       { name: 'zustandQuery/PostList.jsx', code: zqListSource, sandpack: '/zustandQuery/PostList.js' },
       { name: 'ZustandQuery.jsx (App)', code: zqAppSource, sandpack: '/App.js' },
     ],
+  },
+  {
+    path: '/notes',
+    group: 'questions',
+    badge: 'Notes',
+    badgeColor: 'bg-teal-50 text-teal-700',
+    title: 'Short Notes',
+    description: 'Quick revision for every topic: comparison tables, key facts, small examples and easy memory tricks.',
+    component: NotesHome,
   },
   {
     path: '/mcq',
@@ -279,7 +292,7 @@ const programs = [
     badge: 'AWS Study',
     badgeColor: 'bg-amber-50 text-amber-700',
     title: 'AWS Study Guide',
-    description: 'Cloud Practitioner notes: comparison tables, key facts and exam tips.',
+    description: 'Cloud Practitioner notes: comparison tables, key facts, exam tips and easy memory tricks.',
     component: AwsStudy,
   },
   {
@@ -303,6 +316,25 @@ const programs = [
   },
 ]
 
+// The short notes page of each topic (AWS has its own page in the list above)
+const notePages = noteTopics
+  .filter((topic) => topic.name)
+  .map((topic) => ({
+    ...topic,
+    title: topic.title + ' Short Notes',
+    questionsPath: topic.questions,
+    mcq: programs.find((page) => page.path === topic.questions)?.mcq,
+    component: lazy(async () => {
+      const [{ default: ShortNotes }, { sections }, ...files] = await Promise.all([
+        import('./pages/ShortNotes.jsx'),
+        import(`./pages/notes/${topic.name}Notes.js`),
+        ...listsOf(topic).map(({ file }) => import(`./pages/topics/${file}Topics.js`)),
+      ])
+      const lists = listsOf(topic).map(({ prefix }, index) => ({ prefix, topics: files[index].default }))
+      return { default: () => <ShortNotes title={topic.title} questionsPath={topic.questions} sections={sections} lists={lists} /> }
+    }),
+  }))
+
 function PageCard({ page, number }) {
   return (
     <Link
@@ -315,38 +347,47 @@ function PageCard({ page, number }) {
         </span>
         <span className="font-mono text-xs text-slate-400">{String(number).padStart(2, '0')}</span>
       </div>
-      <h3 className="mt-4 flex items-center justify-between text-lg font-semibold">
+      <h4 className="mt-4 flex items-center justify-between gap-2 text-lg font-semibold">
         {page.title}
         <span className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-600">
           →
         </span>
-      </h3>
+      </h4>
       <p className="mt-1 text-sm text-slate-500">{page.description}</p>
     </Link>
   )
 }
 
-function Section({ title, subtitle, pages }) {
+// The cards stretch to fill the row. `columns` changes the grid columns.
+function CardGrid({ pages, firstNumber = 1, columns = 'grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]' }) {
+  return (
+    <div className={`mt-4 grid gap-4 ${columns}`}>
+      {pages.map((page, index) => (
+        <PageCard key={page.path} page={page} number={firstNumber + index} />
+      ))}
+    </div>
+  )
+}
+
+function Section({ title, subtitle, children }) {
   return (
     <section className="mt-14">
       <h2 className="text-xl font-bold">{title}</h2>
       <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {pages.map((page, index) => (
-          <PageCard key={page.path} page={page} number={index + 1} />
-        ))}
-      </div>
+      {children}
     </section>
   )
 }
 
 function Home() {
-  const questionPages = programs.filter((p) => p.group === 'questions')
+  const groups = groupPages(programs.filter((p) => p.group === 'questions'))
+  // Groups in order, so the card numbers can continue from one group to the next
+  const questionPages = groups.flatMap((group) => group.pages)
   const programPages = programs.filter((p) => p.group === 'program')
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-[1800px] px-4 py-10 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-lg font-bold text-indigo-600">SmAll Interview Cracker</p>
           <UserMenu />
@@ -379,14 +420,21 @@ function Home() {
         <Section
           title="Interview Questions"
           subtitle="Question, interview-style answer, example and output for each topic."
-          pages={questionPages}
-        />
+        >
+          {groups.map(({ title, pages }) => (
+            <div key={title} className="mt-8">
+              <h3 className="border-b border-slate-200 pb-2 font-semibold text-slate-700">{title}</h3>
+              <CardGrid pages={pages} firstNumber={questionPages.indexOf(pages[0]) + 1} />
+            </div>
+          ))}
+        </Section>
 
         <Section
           title="Coding Programs"
           subtitle="Small programs with the code on the left and the live output on the right."
-          pages={programPages}
-        />
+        >
+          <CardGrid pages={programPages} columns="sm:grid-cols-2 lg:grid-cols-3" />
+        </Section>
       </div>
     </div>
   )
@@ -418,7 +466,7 @@ function PaneLabel({ children }) {
   )
 }
 
-function ProgramPage({ title, source, files, mcq, Page }) {
+function ProgramPage({ title, source, files, mcq, notesPath, questionsPath, Page }) {
   // "Try it" swaps the code + output view for a live editor of the same program
   const [editing, setEditing] = useState(false)
   // A program is one `source` file or several `files` (shown in order)
@@ -444,7 +492,17 @@ function ProgramPage({ title, source, files, mcq, Page }) {
         </Link>
         <span className="text-slate-300">/</span>
         <h1 className="font-semibold">{title}</h1>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex flex-wrap items-center gap-3">
+          {notesPath && (
+            <Link to={notesPath} className="rounded-lg bg-teal-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-teal-700 hover:bg-teal-100">
+              Short notes
+            </Link>
+          )}
+          {questionsPath && (
+            <Link to={questionsPath} className="rounded-lg bg-teal-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-teal-700 hover:bg-teal-100">
+              Interview questions
+            </Link>
+          )}
           {mcq && (
             <Link to={'/mcq#' + mcq} className="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-indigo-700 hover:bg-indigo-100">
               Practice MCQ
@@ -514,11 +572,11 @@ function App() {
           </Suspense>
         }
       />
-      {programs.map(({ path, title, component, source, files, mcq }) => (
+      {[...programs, ...notePages].map(({ path, title, component, source, files, mcq, questionsPath }) => (
         <Route
           key={path}
           path={path}
-          element={<ProgramPage title={title} source={source} files={files} mcq={mcq} Page={component} />}
+          element={<ProgramPage title={title} source={source} files={files} mcq={mcq} notesPath={notesPathOf(path)} questionsPath={questionsPath} Page={component} />}
         />
       ))}
     </Routes>

@@ -66,7 +66,8 @@ function Contents({ groups, idPrefix, showLevels }) {
 // inOrder: keep the order of `topics` instead of splitting by level (implies no level headings).
 // A search box filters the questions; pass `query` to control it from the page instead
 // (e.g. one search box for several sections), which hides the built-in box.
-function LevelSections({ questions, renderItem, idPrefix = '', topics = [], showLevels: levelHeadings = true, inOrder = false, query }) {
+// renderTopicInfo(topic): optional extra line under each sub-topic heading.
+function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', topics = [], showLevels: levelHeadings = true, inOrder = false, query }) {
   const showLevels = levelHeadings && !inOrder
   const [ownQuery, setOwnQuery] = useState('')
   const [onlyMarked, setOnlyMarked] = useState(false)
@@ -168,7 +169,7 @@ function LevelSections({ questions, renderItem, idPrefix = '', topics = [], show
         </details>
 
         {showLevels && (
-          <div data-print-hide className="flex flex-wrap gap-2 text-sm">
+          <div data-print-hide className="mt-4 flex flex-wrap gap-2 text-sm">
             {groups.map((group) => (
               <a
                 key={group.id}
@@ -196,6 +197,7 @@ function LevelSections({ questions, renderItem, idPrefix = '', topics = [], show
                     {sub.topic}
                   </h3>
                 )}
+                {sub.topic && renderTopicInfo?.(sub.topic)}
                 <div className="space-y-4">
                   {sub.items.map(({ item, title, number }) => (
                     <div key={title} id={idPrefix + 'q' + number} data-print-card className="scroll-mt-4">
