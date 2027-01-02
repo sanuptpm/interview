@@ -393,7 +393,7 @@ function Home() {
           <UserMenu />
         </div>
         <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-          Crack your frontend &amp; backend interview
+          Crack your next tech interview
         </h1>
         <p className="mt-4 max-w-2xl text-slate-500">
           Interview questions with answers you can say out loud, plus working examples and their
