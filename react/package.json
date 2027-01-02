@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:slate": "vite build --base=/ && node scripts/slate-pages.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

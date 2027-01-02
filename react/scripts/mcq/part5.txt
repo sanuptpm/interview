@@ -1,0 +1,466 @@
+## Java
+@ Control flow, methods & arrays
+? B | What does this array code print?
+|java int[] a = new int[3];
+|java System.out.println(a[0] + " " + a.length);
++ 0 3
+- null 3
+- 0 2
+- 1 3
+= Number arrays are filled with 0. length is a field, so it has no brackets.
+@ Variables, types & operators
+? B | What does this string and number expression print?
+|java System.out.println(1 + 2 + "3" + 4 + 5);
++ 3345
+- 12345
+- 339
+- 15
+= It goes from left to right: 1 + 2 = 3, and after the first string, everything is joined as text.
+@ OOP: classes & objects
+? B | Which access modifier allows access only inside the same class?
++ private
+- protected
+- public
+- default (no keyword)
+= protected also allows the same package and subclasses.
+? B | What does the super keyword refer to?
++ The parent class
+- The current object
+- The main class
+- The first object
+= super() calls the parent's constructor. this refers to the current object.
+? B | What does a static method not have?
++ Access to this
+- A return type
+- Any parameters
+- A method name
+= It belongs to the class, so there may be no object.
+@ Variables, types & operators
+? B | What does this post-increment print?
+|java int x = 5;
+|java System.out.println(x++ + " " + ++x);
++ 5 7
+- 6 7
+- 5 6
+- 6 6
+= x++ gives 5 and then adds 1. ++x adds 1 first and then gives 7.
+@ Collections
+? I | What does this map code print?
+|java Map<String, Integer> m = new HashMap<>();
+|java m.put("a", 1);
+|java m.put("a", 2);
+|java System.out.println(m.size() + " " + m.get("a") + " " + m.get("b"));
++ 1 2 null
+- 2 1 null
+- 2 2 0
+- 1 1 null
+= A key is unique, so the second put replaces the value. A missing key gives null.
+@ OOP: inheritance, polymorphism & interfaces
+? I | What does this polymorphic call print?
+|java class A { String hi() { return "A"; } }
+|java class B extends A { String hi() { return "B"; } }
+|java A obj = new B();
+|java System.out.println(obj.hi());
++ B
+- A
+- AB
+- Compile error
+= The method is chosen from the real object, which is a B.
+@ Collections
+? I | What happens when you change an immutable list?
+|java List<Integer> list = List.of(1, 2);
+|java try { list.add(3); System.out.println(list); }
+|java catch (Exception e) { System.out.println(e.getClass().getSimpleName()); }
++ UnsupportedOperationException
+- [1, 2, 3]
+- NullPointerException
+- [1, 2]
+= List.of() can't be changed. Use new ArrayList<>(List.of(1, 2)).
+@ Exception handling
+? I | What is the difference between throw and throws?
++ throw raises an exception; throws declares it in the method
+- throw declares it in the method; throws raises an exception
+- throw is for checked exceptions; throws for unchecked ones
+- throw stops the program; throws only prints a warning
+= For example void read() throws IOException.
+@ OOP: inheritance, polymorphism & interfaces
+? I | Which statement about an interface is true?
++ It can have default methods with a body
+- It can have normal instance fields
+- It can have a constructor of its own
+- A class can implement only one
+= Default methods came in Java 8. Fields in an interface are always constants.
+@ Java 8+: lambdas, streams & modern features
+? I | What does this Optional code print?
+|java Optional<String> name = Optional.empty();
+|java System.out.println(name.map(String::toUpperCase).orElse("none"));
++ none
+- NONE
+- null
+- Optional.empty
+= map() does nothing on an empty Optional, and orElse() gives the default.
+? I | What does a Java record give you automatically?
++ Constructor, accessors, equals, hashCode and toString
+- Getters and setters that can change every field
+- A database table with the same column names
+- A JSON file with all the values of the object
+= The fields are final, so there are no setters.
+@ Collections
+? A | What is the average time of HashMap.get()?
++ O(1)
+- O(log n)
+- O(n)
+- O(n log n)
+= It goes directly to a bucket. With very many collisions in one bucket, it becomes O(log n).
+@ Memory & JVM
+? A | Where are Java objects stored?
++ In the heap
+- In the stack
+- In the registers
+- In the class file
+= The stack keeps method calls, local primitives and references to the objects.
+
+## Spring Boot
+@ Configuration & profiles
+? B | Which file usually holds the settings of a Spring Boot app?
++ application.properties
+- settings.json
+- web.config
+- config.env
+= It is in src/main/resources. application.yml works too.
+@ REST APIs
+? B | Which annotation turns the JSON body into a Java object?
++ @RequestBody
+- @ResponseBody
+- @PathVariable
+- @ModelAttribute
+= @ResponseBody does the opposite: it writes the returned object as JSON.
+@ Beans & dependency injection
+? B | Which annotation is used for a class with business logic?
++ @Service
+- @Entity
+- @Repository
+- @Configuration
+= @Repository is for database access, and @Entity marks a database table class.
+@ Database with Spring Data JPA
+? B | What do you need to write for a basic Spring Data JPA repository?
++ Only an interface that extends JpaRepository
+- A class with SQL for save, find and delete
+- An XML file with one entry for each table
+- A controller with one method per operation
+= Spring creates the implementation when the application starts.
+@ REST APIs
+? B | Which status code should a POST that creates something return?
++ 201 Created
+- 200 OK
+- 204 No Content
+- 302 Found
+= Use @ResponseStatus(HttpStatus.CREATED) or ResponseEntity.created(uri).
+@ Getting started with Spring Boot
+? B | Which server is inside a Spring Boot web app by default?
++ Tomcat
+- Nginx
+- Apache HTTP Server
+- Jetty
+= Jetty can be used instead by changing the dependency.
+@ REST APIs
+? I | What does @Valid do on a @RequestBody?
++ Checks the object's rules, such as @NotBlank
+- Changes the JSON text into the right format
+- Checks that the user has the needed role
+- Saves the object if all its fields are filled
+= If a rule fails, Spring returns 400 before your method runs.
+@ Beans & dependency injection
+? I | What is the difference between @Component and @Bean?
++ @Component goes on a class; @Bean goes on a method
+- @Component goes on a method; @Bean goes on a class
+- @Component makes one object; @Bean makes many objects
+- @Component is for the web; @Bean is for the database
+= Use @Bean for classes from a library that you can't change.
+@ Database with Spring Data JPA
+? I | Which relationship owns the foreign key column?
++ The side with @ManyToOne
+- The side with mappedBy
+- Always the parent entity
+- Both of the two sides
+= mappedBy means that the other side owns the relationship.
+@ REST APIs
+? I | What does ResponseEntity let you set?
++ The status, the headers and the body
+- Only the JSON format of the body
+- The database entity to be returned
+- The time limit for the request
+= For example ResponseEntity.notFound().build().
+@ Database with Spring Data JPA
+? I | Which setting is safest for ddl-auto in production?
++ validate
+- create
+- create-drop
+- update
+= create deletes existing tables. Change tables with Flyway or Liquibase.
+@ Testing
+? I | What does @WebMvcTest load?
++ Only the web layer, such as controllers
+- The complete application and database
+- Only the repositories and entities
+- Nothing, it is a plain unit test
+= Services are replaced with @MockitoBean. @SpringBootTest loads everything.
+@ Spring Security
+? I | How are passwords stored with Spring Security?
++ As a hash, for example with BCrypt
+- As encrypted text that can be read again
+- As plain text in a protected table
+- As a JWT that never becomes invalid
+= A hash can't be turned back into the password. matches() compares them at login.
+@ Database with Spring Data JPA
+? A | What does @Transactional(propagation = REQUIRES_NEW) do?
++ Pauses the current transaction and starts a separate one
+- Joins the current transaction, or fails if there is none
+- Runs the method without using any transaction at all
+- Starts the same transaction again after an error
+= It is useful for an audit log that must be saved even if the main work fails.
+@ Getting started with Spring Boot
+? A | What makes auto-configuration skip its own bean?
++ You have defined your own bean of that type
+- You have more than one controller class
+- You have set the server port to another value
+- You have added comments to the main class
+= This is done with @ConditionalOnMissingBean.
+
+## Python
+@ Sets & dicts
+? B | What does len() return for this dict?
+|python print(len({"a": 1, "b": 2, "a": 3}))
++ 2
+- 3
+- 1
+- 6
+= A key can appear only once, so the last "a" replaces the first one.
+@ Lists & tuples
+? B | What does this negative index print?
+|python print([10, 20, 30][-1])
++ 30
+- 10
+- 20
+- IndexError
+= -1 is the last item and -2 is the one before it.
+@ Control flow
+? B | What does this loop with range print?
+|python print(list(range(2, 10, 3)))
++ [2, 5, 8]
+- [2, 5, 8, 11]
+- [2, 3, 10]
+- [3, 6, 9]
+= It starts at 2, adds 3 each time and stops before 10.
+@ Coding: arrays & lists
+? B | How do you remove duplicates from a list and keep the order?
++ list(dict.fromkeys(items))
+- list(set(items))
+- items.unique()
+- sorted(items)
+= A set does not keep the order, but dict keys do.
+@ Strings
+? B | What does this f-string print?
+|python price = 3.14159
+|python print(f"{price:.2f}")
++ 3.14
+- 3.15
+- 3.1
+- 3.14159
+= .2f means two digits after the point.
+@ Operators & truthiness
+? B | What is the result of bool on these values?
+|python print(bool([]), bool("False"), bool(0.0))
++ False True False
+- False False False
+- True True False
+- False True True
+= Empty collections and zero are false. A string with any text is true.
+@ Python basics
+? I | What does this unpacking print?
+|python a, *b, c = [1, 2, 3, 4]
+|python print(b)
++ [2, 3]
+- [2, 3, 4]
+- (2, 3)
+- 2
+= The star collects what is left in a list.
+@ Errors & files
+? I | What does the else of a try block do?
+|python try:
+|python     x = 1
+|python except ValueError:
+|python     print("A")
+|python else:
+|python     print("B")
+|python finally:
+|python     print("C")
++ B C
+- A C
+- C
+- A B C
+= else runs only when there was no exception. finally always runs.
+@ Lists & tuples
+? I | What does this sort with a key print?
+|python print(sorted(["bbb", "a", "cc"], key=len, reverse=True))
++ ['bbb', 'cc', 'a']
+- ['a', 'cc', 'bbb']
+- ['cc', 'bbb', 'a']
+- ['a', 'bbb', 'cc']
+= It sorts by length, and reverse puts the longest first.
+? I | What is the difference between sort() and sorted()?
++ sort() changes the list; sorted() returns a new one
+- sort() returns a new list; sorted() changes the list
+- sort() works on any type; sorted() works on lists only
+- sort() is for numbers; sorted() is for strings
+= sort() returns None, which is a common mistake.
+@ Comprehensions & functional tools
+? I | What is the difference between a list and a generator expression?
++ A generator makes values one by one and uses less memory
+- A generator makes all the values first and sorts them
+- A generator can be read many times, but a list only once
+- A generator can hold only numbers, but a list any type
+= (x for x in data) is a generator. It can be read only once.
+@ OOP
+? I | What does this class variable print?
+|python class A:
+|python     items = []
+|python a, b = A(), A()
+|python a.items.append(1)
+|python print(b.items)
++ [1]
+- []
+- None
+- AttributeError
+= items belongs to the class, so all objects share it. Set it in __init__ to give each object its own.
+@ Modules & standard library
+? I | What does if __name__ == "__main__" check?
++ If the file is run directly and not imported
+- If the file has a function that is called main
+- If the program is running on the main server
+- If the user is the owner of the program
+= Code inside it does not run when another file imports this one.
+@ OOP
+? A | What is the method resolution order here?
+|python class A: x = "A"
+|python class B(A): pass
+|python class C(A): x = "C"
+|python class D(B, C): pass
+|python print(D.x)
++ C
+- A
+- B
+- D
+= The order is D, B, C, A. B has no x, so C comes next.
+@ Concurrency & async
+? A | When is asyncio a good choice?
++ For many tasks that wait for network or files
+- For heavy calculations that use the processor
+- For programs that run only one short function
+- For making a for loop over a list run faster
+= For heavy calculations use multiprocessing.
+
+## FastAPI
+@ FastAPI basics
+? B | Which command starts a FastAPI app with reload while developing?
++ fastapi dev main.py
+- python run main.py
+- fastapi build main.py
+- flask run main.py
+= uvicorn main:app --reload does the same.
+@ Responses & status codes
+? B | What does FastAPI return when a route returns a dict?
++ JSON
+- HTML
+- Plain text
+- XML
+= Pydantic models and lists are also turned into JSON.
+@ Routes & parameters
+? B | How do you mark a path parameter in FastAPI?
++ @app.get("/users/{user_id}")
+- @app.get("/users/:user_id")
+- @app.get("/users/<user_id>")
+- @app.get("/users?user_id")
+= :id is the Express style, and <id> is the Flask style.
+@ Request bodies & Pydantic
+? B | What does a Pydantic model describe?
++ The fields of some data and their types
+- The layout of a page in the browser
+- The way two servers are connected
+- The order in which the routes are run
+= FastAPI also uses it for the documentation in /docs.
+? B | How do you make a field optional in a Pydantic model?
++ nickname: str | None = None
+- nickname?: str
+- optional nickname: str
+- nickname: str = required
+= Without the default value, the field must be sent, even if it can be None.
+? I | How do you add a rule such as "greater than 0" to a field?
++ Field(gt=0)
+- Depends(gt=0)
+- Query.min(0)
+- validate(0)
+= Field also supports ge, lt, le, min_length, max_length and pattern.
+@ Middleware & CORS
+? I | What does middleware do in FastAPI?
++ Runs code before and after every request
+- Runs code only once when the app starts
+- Connects the app with a front-end library
+- Keeps the user's data in the web browser
+= It is useful for logging, timing and CORS.
+@ Project structure & config
+? I | How do you run code at startup and shutdown in FastAPI?
++ With a lifespan function
+- With a background task
+- With a response model
+- With a path operation
+= The code before yield runs at startup, and the code after it at shutdown.
+@ Headers, cookies, forms & files
+? I | How do you receive an uploaded file?
++ With an UploadFile parameter
+- With a str query parameter
+- With a Pydantic model field
+- With a Header parameter
+= UploadFile keeps large files on disk and not fully in memory.
+@ Auth & security
+? I | How does FastAPI read a Bearer token from the header?
++ With OAuth2PasswordBearer as a dependency
+- With a BackgroundTasks parameter in the route
+- With response_model set to the type Token
+- With a special path that ends with /token
+= It gives the token text. Checking the token is still your job.
+@ Testing
+? I | How do you replace a dependency in a test?
++ app.dependency_overrides[get_db] = fake_db
+- app.test_dependencies(get_db, fake_db)
+- Depends(get_db, test=fake_db)
+- TestClient.replace(get_db, fake_db)
+= Clear it after the test, so other tests are not affected.
+@ Async & background work
+? I | What happens when you call time.sleep(5) in an async def route?
++ The whole event loop is blocked for 5 seconds
+- Only that one request waits, others continue
+- FastAPI moves the route to another thread
+- FastAPI raises an error when the app starts
+= Use await asyncio.sleep(5), or a normal def route for blocking code.
+@ Responses & status codes
+? I | How do you return a status code of 201 from a route?
++ @app.post("/items", status_code=201)
+- @app.post("/items", response=201)
+- @app.post("/items", code="created")
+- @app.post("/items/201")
+= To change it only in some cases, set response.status_code.
+@ Production & performance
+? A | How do you run several worker processes in production?
++ uvicorn main:app --workers 4
+- uvicorn main:app --reload 4
+- uvicorn main:app --threads 4
+- uvicorn main:app --async 4
+= Each worker is a separate process, so they don't share variables in memory.
+@ Async & background work
+? A | What does StreamingResponse do?
++ Sends the response in parts while it is being made
+- Sends the same response to many users at one time
+- Sends the response only after the client asks twice
+- Sends the response as a video file in every case
+= It is often used to show the answer of an LLM word by word.

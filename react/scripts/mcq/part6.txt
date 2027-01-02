@@ -1,0 +1,641 @@
+## Database
+@ Keys & constraints
+? B | What does a foreign key do?
++ Links a row to a row in another table
+- Makes every value in a column unique
+- Encrypts the values that are in a column
+- Sorts the rows of a table automatically
+= The database also stops you from linking to a row that does not exist.
+@ Joins
+? B | What does an INNER JOIN return?
++ Only rows that match in both tables
+- All rows from both of the tables
+- All rows from the left table only
+- Only rows that have no match at all
+= LEFT JOIN also keeps the rows of the left table that have no match.
+@ CRUD & querying
+? B | Which keyword removes duplicate rows from a result?
++ DISTINCT
+- UNIQUE
+- LIMIT
+- ORDER BY
+= UNIQUE is a rule for a column, not for a query result.
+@ Filtering & functions
+? B | What does this LIKE query return?
+|sql SELECT name FROM (SELECT 'Anu' AS name UNION ALL SELECT 'Banu' UNION ALL SELECT 'Arun')
+|sql WHERE name LIKE 'A%'
++ Anu, Arun
+- Anu, Banu, Arun
+- Banu
+- Anu
+= % means any number of characters, so the name must start with A.
+@ CRUD & querying
+? B | In which order does SQL run these parts?
++ FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY
+- SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY
+- FROM, SELECT, WHERE, ORDER BY, GROUP BY, HAVING
+- WHERE, FROM, HAVING, GROUP BY, ORDER BY, SELECT
+= That is why most databases don't let you use a SELECT alias in WHERE.
+@ Aggregation & grouping
+? I | What does this GROUP BY query return?
+|sql SELECT dept, SUM(pay) FROM (SELECT 'HR' AS dept, 40 AS pay
+|sql UNION ALL SELECT 'IT', 70 UNION ALL SELECT 'IT', 30)
+|sql GROUP BY dept HAVING SUM(pay) > 50 ORDER BY dept
++ IT 100
+- HR 40, IT 100
+- IT 70, IT 30
+- IT 70
+= The rows are added for each department, and HAVING removes HR.
+@ Coding: top-N & ranking
+? I | What does this query for the second highest value return?
+|sql SELECT MAX(s) FROM (SELECT 90 AS s UNION ALL SELECT 80 UNION ALL SELECT 90)
+|sql WHERE s < 90
++ 80
+- 90
+- NULL
+- 170
+= The highest value is removed first. In a real query, use a subquery: WHERE s < (SELECT MAX(s) ...).
+@ Filtering & functions
+? I | What does COALESCE return here?
+|sql SELECT COALESCE(NULL, NULL, 'Kochi', 'Pune')
++ Kochi
+- Pune
+- NULL
+- KochiPune
+= It returns the first value that is not NULL.
+@ Transactions & concurrency
+? I | What is a transaction?
++ A group of steps that succeed or fail together
+- A single query that reads from two tables
+- A copy of the database made every night
+- A connection between an app and a database
+= COMMIT saves the steps, and ROLLBACK cancels them.
+@ Database basics
+? I | What is the difference between CHAR and VARCHAR?
++ CHAR has a fixed length; VARCHAR has a variable length
+- CHAR has a variable length; VARCHAR has a fixed length
+- CHAR is for letters only; VARCHAR is for numbers only
+- CHAR is for one language; VARCHAR is for all languages
+= VARCHAR(50) can hold up to 50 characters.
+@ Views, procedures & triggers
+? I | What is a view in SQL?
++ A saved query that can be used like a table
+- A full copy of a table for faster reading
+- A picture of how the tables are connected
+- A list of the users who can read a table
+= A normal view stores no data. A materialized view does store the result.
+@ Indexes & performance
+? I | Which command shows how the database will run a query?
++ EXPLAIN
+- DESCRIBE
+- SHOW TABLES
+- ANALYZE TABLE
+= It shows, for example, if an index is used or the whole table is read.
+@ Design & normalization
+? I | What is a many-to-many relationship built with?
++ A third table that holds both ids
+- A list of ids inside one column
+- Two columns with the same name
+- One table that has all the data
+= For example student_courses with student_id and course_id.
+@ Transactions & concurrency
+? A | What is a dirty read?
++ Reading data that another transaction has not committed
+- Reading a row that has some empty or wrong values in it
+- Reading the same row twice and getting the same answer
+- Reading from an old backup instead of the main database
+= The isolation level READ COMMITTED prevents it.
+@ Scaling, NoSQL & operations
+? A | What is the difference between sharding and replication?
++ Sharding splits the data; replication copies the data
+- Sharding copies the data; replication splits the data
+- Sharding is for backups; replication is for old data
+- Sharding is for SQL; replication is only for NoSQL
+= Replication helps with reads and failures. Sharding also helps with many writes.
+
+## Git
+@ Staging & committing
+? B | Which command shows changed files that are not committed yet?
++ git status
+- git log
+- git show
+- git branch
+= It shows staged, changed and untracked files.
+@ Git basics
+? B | What does git clone do?
++ Copies a remote repository to your computer
+- Creates a second branch with the same files
+- Saves a copy of your last commit as a file
+- Downloads only the newest version of one file
+= It also gets the full history and sets the remote called origin.
+@ Remotes
+? B | What is origin in Git?
++ The default name of the remote repository
+- The first branch that is made in a project
+- The person who created the first commit
+- The folder in which Git keeps its data
+= It is only a name. git remote -v shows its address.
+? B | Which command sends your commits to GitHub?
++ git push
+- git commit
+- git fetch
+- git add
+= The first time on a new branch, use git push -u origin branch-name.
+@ History & inspection
+? B | How do you see the changes that are not staged?
++ git diff
+- git diff --staged
+- git log -p
+- git show HEAD
+= git diff --staged shows what will go into the next commit.
+@ Staging & committing
+? I | How do you change the message of the last commit, not pushed yet?
++ git commit --amend
+- git revert HEAD
+- git rename HEAD
+- git push --force
+= It makes a new commit in place of the old one, so don't do it after pushing to a shared branch.
+@ Undoing changes
+? I | How do you remove a file from staging but keep your changes?
++ git restore --staged file.txt
+- git rm file.txt
+- git restore file.txt
+- git clean file.txt
+= git restore file.txt without --staged would throw away the changes.
+@ Merging & rebasing
+? I | What is a fast-forward merge?
++ The branch pointer moves ahead without a merge commit
+- All the commits are joined into a single new commit
+- The merge skips every file that has a conflict in it
+- The merge is done on the server and not on your computer
+= It is possible only if the target branch has no new commits.
+? I | What does "squash and merge" do?
++ Puts all the commits of a branch into one commit
+- Deletes the commits that have errors in them
+- Merges the branch without checking conflicts
+- Merges two branches into a third new branch
+= It keeps the history of the main branch short.
+@ Branches
+? I | What is a detached HEAD?
++ You are on a commit and not on a branch
+- Your branch was deleted on the remote
+- Your repository has no commits in it yet
+- Your last merge was not finished
+= Create a branch with git switch -c name to keep any new commits.
+@ Stash, tags & cherry-pick
+? I | What is a Git tag used for?
++ Marking a version, such as v1.0
+- Marking a file as read-only
+- Giving a branch a new color
+- Assigning a task to a person
+= A tag stays on one commit, but a branch moves with new commits.
+@ Undoing changes
+? I | Why is git push --force-with-lease safer than --force?
++ It stops if someone else has pushed new commits
+- It asks the repository owner for a permission
+- It makes a backup branch before it is pushing
+- It sends only the files that were changed
+= --force would delete the other person's commits from the branch.
+@ Merging & rebasing
+? I | What does git rebase -i let you do?
++ Edit, join, reorder or drop commits
+- Choose which files should be ignored
+- Install a newer version of Git
+- Merge several repositories into one
+= -i means interactive. It rewrites history, so use it before pushing.
+@ Undoing changes
+? A | You committed a password and pushed it. What should you do first?
++ Change the password at once
+- Delete the file in a new commit
+- Make the repository private
+- Delete the local repository
+= The old commit still has it, and someone may have copied it. Cleaning the history comes after that.
+@ Workflows & collaboration
+? A | What does a pre-commit hook do?
++ Runs a script before a commit is made
+- Sends an email after a commit is made
+- Blocks all the commits from one user
+- Creates a commit at a fixed time
+= It is often used for linting and formatting.
+
+## Docker
+@ Docker basics
+? B | What is Docker Hub?
++ A registry for storing and sharing images
+- A tool for writing a Dockerfile faster
+- A server that runs all your containers
+- A program that shows a container's logs
+= docker pull downloads an image, and docker push uploads one.
+@ Dockerfile
+? B | Which Dockerfile line must come first in a normal build?
++ FROM
+- RUN
+- COPY
+- CMD
+= It sets the base image. Only ARG and comments may come before it.
+? B | What is the difference between RUN and CMD?
++ RUN works while building; CMD runs when the container starts
+- RUN runs when the container starts; CMD works while building
+- RUN is for Linux commands; CMD is for Windows commands
+- RUN can be used only once; CMD can be used many times
+= If there are several CMD lines, only the last one is used.
+@ Docker Compose
+? B | Which command starts all services in a Compose file?
++ docker compose up
+- docker compose run
+- docker start all
+- docker build up
+= Add -d to run in the background. docker compose down stops and removes them.
+@ Images & containers
+? B | How do you see what a container has printed?
++ docker logs web
+- docker ps web
+- docker inspect web
+- docker top web
+= Add -f to follow new lines.
+@ Configuration & runtime
+? B | How do you pass an environment variable to a container?
++ docker run -e KEY=value app
+- docker run -v KEY=value app
+- docker run -p KEY=value app
+- docker run -d KEY=value app
+= -v is for volumes, -p for ports and -d for the background. --env-file reads a whole file.
+@ Dockerfile
+? I | What is the difference between COPY and ADD?
++ ADD can also unpack archives and download URLs
+- COPY can also unpack archives and download URLs
+- COPY works for folders, and ADD works only for files
+- ADD is the newer and recommended form of COPY
+= Use COPY unless you need the extra features.
+@ Volumes & data
+? I | What is the difference between a volume and a bind mount?
++ A volume is managed by Docker; a bind mount is a folder you choose
+- A volume is a folder you choose; a bind mount is managed by Docker
+- A volume is deleted with the container; a bind mount always stays
+- A volume is read-only for the container; a bind mount can be changed
+= Bind mounts are good for development, and volumes are good for databases.
+@ Networking
+? I | What does EXPOSE 3000 do?
++ Documents the port, but does not publish it
+- Opens port 3000 on the host computer
+- Blocks all the other ports in the container
+- Changes the port that the application uses
+= You still need -p 3000:3000 to reach it from the host.
+@ Docker Compose
+? I | Does depends_on wait until the database is ready?
++ No, only until its container has started
+- Yes, it always waits until it accepts queries
+- Yes, but only if the image is made by Docker
+- No, it starts both in a random order
+= Use a healthcheck with condition: service_healthy to wait until it is ready.
+@ Debugging & operations
+? I | Why does a container stop right after starting?
++ Its main process has finished
+- It has no name given to it
+- It was not given any port
+- It has no volume attached
+= A container lives only as long as its main process.
+@ Images & containers
+? I | Why is the tag "latest" risky in production?
++ It can point to a different image later
+- It always downloads the image two times
+- It can be used only on a local computer
+- It makes the image bigger than other tags
+= Use an exact version, such as node:24.1-alpine.
+@ Debugging & operations
+? I | How do you remove stopped containers and unused images?
++ docker system prune
+- docker clean all
+- docker stop all
+- docker reset
+= Look at what it lists first. Add -a to remove all images without a container.
+@ Dockerfile
+? A | What is the exec form of CMD, and why use it?
+|dockerfile CMD ["node", "server.js"]
++ It runs without a shell, so the app gets stop signals
+- It runs in a shell, so variables are always replaced
+- It runs the command two times if the first try fails
+- It runs the command only while the image is built
+= With the shell form, sh gets the signal, and the app may not stop cleanly.
+@ Security
+? A | How do you use a secret while building, without leaving it in the image?
++ RUN --mount=type=secret
+- ENV with the secret value
+- ARG with the secret value
+- COPY the .env file, then delete it
+= ENV, ARG and deleted files can still be found in the image history or layers.
+
+## AWS
+@ Cloud & AWS basics
+? B | What is an AWS Region?
++ A place in the world with several data centers
+- A single computer inside of one data center
+- A group of users who have the same permissions
+- A folder for files inside of an S3 bucket
+= Each Region has several Availability Zones.
+@ Serverless & APIs
+? B | What is AWS Lambda?
++ A service that runs code without managing servers
+- A virtual server that is always switched on
+- A tool for designing the tables of a database
+- A service for storing very old backup files
+= You pay for the requests and the time that the code runs.
+@ Networking (VPC, DNS, CDN)
+? B | Which service is used for DNS and domain names?
++ Route 53
+- CloudFront
+- VPC
+- API Gateway
+= The name comes from port 53, which DNS uses.
+? B | What is a VPC?
++ Your own private network in AWS
+- A type of very fast hard disk
+- A backup copy of an EC2 server
+- A price plan for big companies
+= You divide it into public and private subnets.
+@ Monitoring & logging
+? B | Which service shows logs and metrics, and sends alarms?
++ CloudWatch
+- CloudTrail
+- CloudFront
+- CloudFormation
+= For example, an alarm when the CPU is above 80%.
+@ Load balancing & scaling
+? I | What does a load balancer do?
++ Sends requests to several healthy servers
+- Copies the database to a second server
+- Makes one server use less electricity
+- Saves files close to the user's location
+= An Application Load Balancer can also choose by URL path or host.
+@ Storage (S3, EBS, EFS)
+? I | Which S3 storage class is the cheapest for files that are almost never read?
++ Glacier Deep Archive
+- Standard
+- Standard-IA
+- Intelligent-Tiering
+= Getting the files back takes hours.
+@ IAM & security
+? I | What is the difference between an IAM user and an IAM role?
++ A role has temporary keys and can be used by services
+- A user has temporary keys and can be used by services
+- A role is for one person; a user is for a whole team
+- A role can only read data; a user can also change it
+= For example, a Lambda function uses a role to read S3.
+@ Deployment & IaC
+? I | What is CloudFormation used for?
++ Creating AWS resources from a template file
+- Showing a map of all the servers in the world
+- Caching the static files of a website
+- Changing the format of uploaded files
+= This is infrastructure as code. CDK and Terraform are other choices.
+@ Networking (VPC, DNS, CDN)
+? I | What does a NAT gateway allow?
++ Private servers to reach the internet, but not the other way
+- People on the internet to reach all of the private servers
+- Two different AWS accounts to use the same IP address
+- A Lambda function to run for more than fifteen minutes
+= It is used, for example, to download updates.
+@ Containers & PaaS
+? I | What is the difference between ECS and EKS?
++ ECS is AWS's own container service; EKS runs Kubernetes
+- ECS runs Kubernetes; EKS is AWS's own container service
+- ECS is for virtual machines; EKS is only for functions
+- ECS is for storing images; EKS is for building the images
+= Images are stored in ECR. Both can run on Fargate without managing servers.
+@ IAM & security
+? I | Where should an app on AWS keep its database password?
++ AWS Secrets Manager
+- A public S3 bucket
+- The Git repository
+- The EC2 instance name
+= It can also change the password automatically. Parameter Store is another choice.
+@ Storage (S3, EBS, EFS)
+? I | What is the difference between EBS and EFS?
++ EBS is a disk for one server; EFS can be shared by many
+- EBS can be shared by many; EFS is a disk for one server
+- EBS is for databases only; EFS is for images only
+- EBS is free of charge; EFS must be paid each month
+= EBS has a limited multi-attach option, but normally one volume belongs to one instance.
+@ Messaging & streaming
+? A | How do you protect a system when a message fails again and again in SQS?
++ Send it to a dead-letter queue
+- Make the queue's name longer
+- Delete the whole queue each day
+- Turn off the queue for an hour
+= After a set number of tries, the message moves there, and you can look at it later.
+@ Deployment & IaC
+? A | Which is the best way for GitHub Actions to deploy to AWS?
++ OIDC with a role and short-lived keys
+- The root user's keys in the workflow file
+- One access key that is used for many years
+- A password that is sent in the commit message
+= No long-lived keys need to be stored in GitHub.
+
+## AI/ML
+@ ML fundamentals
+? B | What is the difference between AI, ML and deep learning?
++ ML is a part of AI; deep learning is a part of ML
+- AI is a part of ML; ML is a part of deep learning
+- They are three different names for the same thing
+- AI is for robots; ML and deep learning are for text
+= Deep learning is ML that uses neural networks with many layers.
+? B | What is a feature in machine learning?
++ An input value that the model uses
+- The answer that the model predicts
+- A new function in an ML library
+- A mistake made by the model
+= For a house price, features can be the size and the location. The answer is the label.
+@ Data preparation
+? B | Why do we split data into train and test sets?
++ To check the model on data it has not seen
+- To make the training finish in half the time
+- To remove the wrong values from the data
+- To train two different models at one time
+= A good score on the training data alone does not mean much.
+@ Supervised algorithms
+? B | Which algorithm predicts a number?
++ Linear regression
+- Logistic regression
+- K-means
+- Naive Bayes
+= Logistic regression is used for classification, even though its name says regression.
+@ Evaluation metrics
+? I | What is precision?
++ The share of predicted positives that are correct
+- The share of real positives that were found
+- The share of all predictions that are correct
+- The share of negatives that were not found
+= TP / (TP + FP). The share of real positives that were found is recall.
+? I | What does the F1 score combine?
++ Precision and recall
+- Accuracy and loss
+- Bias and variance
+- Training and test time
+= It is their harmonic mean, so it is low if one of them is low.
+? I | What does this precision calculation print?
+|python tp, fp, fn = 8, 2, 8
+|python print(tp / (tp + fp), tp / (tp + fn))
++ 0.8 0.5
+- 0.5 0.8
+- 0.8 0.8
+- 0.5 0.5
+= The first is precision, and the second is recall.
+@ Data preparation
+? I | Why do we scale features for KNN?
++ Big numbers would control the distance
+- KNN can work only with whole numbers
+- Scaling makes the data set have fewer rows
+- KNN needs all the values to be negative
+= Income in thousands would hide the effect of age. Trees don't need scaling.
+@ Supervised algorithms
+? I | What is gradient descent?
++ Changing weights step by step to lower the loss
+- Removing the features one by one to save time
+- Sorting the data from the lowest to the highest
+- Choosing the best model from a list of models
+= The learning rate sets the size of each step.
+@ Deep learning
+? I | What does dropout do in a neural network?
++ Turns off random neurons during training
+- Removes the rows that have missing values
+- Deletes the last layer after the training
+- Stops the training when the loss goes up
+= It reduces overfitting. It is not used when predicting.
+@ Data preparation
+? I | What is one-hot encoding?
++ A separate 0 or 1 column for each category
+- One number between 0 and 1 for each row
+- Changing all the text to lower case letters
+- Keeping only the most common category
+= Without it, a model may think that city 3 is "more" than city 1.
+@ Unsupervised learning
+? I | What does PCA do?
++ Reduces the number of features and keeps most of the variation
+- Groups similar rows into a number of clusters chosen by you
+- Predicts the probability that a row belongs to a class
+- Fills the missing values with the average of the column
+= It makes new features, called principal components.
+@ Deep learning
+? I | What is early stopping?
++ Ending training when the validation score stops improving
+- Ending training when the first epoch has been completed
+- Ending training when the training loss reaches exactly 0
+- Ending training when one of the features is missing
+= It saves time and reduces overfitting.
+@ Evaluation metrics
+? A | What does ROC AUC of 0.5 mean?
++ The model is no better than guessing
+- The model is right in every second class
+- The model is perfect on half of the data
+- The model has used half of the features
+= 1.0 is perfect.
+@ Deep learning
+? A | What is the vanishing gradient problem?
++ Early layers learn very slowly in deep networks
+- The training data is deleted after each epoch
+- The loss becomes a very big number suddenly
+- The network forgets its weights after saving
+= ReLU, residual connections and normalization help.
+
+## GenAI & RAG
+@ GenAI, LLMs & evaluation
+? B | What is a Large Language Model trained to do?
++ Predict the next token in a text
+- Search the internet for an answer
+- Store every document word by word
+- Translate text with a set of rules
+= Further training then teaches it to follow instructions.
+? B | What is a system prompt?
++ Instructions that set the model's role and rules
+- The first question that a user asks the model
+- An error message from the operating system
+- The code that starts the model on the server
+= It has more weight than the user's message, but it is not a security wall.
+? B | What is the context window?
++ The maximum number of tokens the model can use at once
+- The part of the screen where the answer is displayed
+- The time that the model remembers a user's questions
+- The number of users who can call the model together
+= It includes the prompt, the documents, the chat history and the answer.
+? B | What is few-shot prompting?
++ Giving some examples in the prompt
+- Asking the question a few times
+- Using a model with few weights
+- Limiting the answer to a few words
+= It helps the model to follow a format. Without examples it is called zero-shot.
+@ RAG & retrieval concepts
+? B | What are the two main steps of answering in RAG?
++ Retrieve relevant text, then generate an answer
+- Train the model, then delete the documents
+- Translate the question, then count its words
+- Generate an answer, then retrieve the question
+= Before that, the documents are split, embedded and stored.
+? I | What does this cosine similarity print?
+|python a, b = (1, 0), (0, 1)
+|python dot = sum(x * y for x, y in zip(a, b))
+|python print(dot / (1 * 1))
++ 0.0
+- 1.0
+- -1.0
+- 0.5
+= The vectors point in completely different directions, so they have nothing in common. The same direction gives 1.
+@ Interview questions
+? I | Why must documents and questions use the same embedding model?
++ Vectors from different models can't be compared
+- Two models would need twice as much disk space
+- The LLM can read only one type of vector
+- The database would delete the older vectors
+= If you change the model, you must create all the embeddings again.
+@ RAG & retrieval concepts
+? I | What is metadata filtering in a vector search?
++ Limiting the search by fields such as date or user
+- Removing the small words from the user's question
+- Hiding the source of the answer from the user
+- Sorting the results by the length of the text
+= It is also how you make sure users see only documents they are allowed to read.
+@ Other questions
+? I | What does an HNSW index do?
++ Finds similar vectors quickly, but approximately
+- Finds the exact same words in all the documents
+- Makes the vectors shorter to save some memory
+- Encrypts the vectors before they are stored
+= It is available in pgvector and most vector databases.
+@ RAG & retrieval concepts
+? I | What is top-k in retrieval?
++ The number of chunks that are returned
+- The number of words in each chunk
+- The best score that a chunk can have
+- The number of documents in the store
+= Too few can miss the answer. Too many add noise and cost.
+@ Interview questions
+? I | Why ask an LLM for structured output with a JSON schema?
++ So your code can read the answer safely
+- So the answer is always factually correct
+- So the model needs no prompt at all
+- So the answer uses a larger context
+= The format is right, but the values can still be wrong, so validate them.
+? I | How do you reduce hallucinations in a RAG app?
++ Tell it to answer only from the given text, or say it does not know
+- Set the temperature to the highest value that the model allows
+- Remove the sources from the prompt so that it becomes shorter
+- Ask the question in capital letters so the model is more careful
+= Showing the sources also lets the user check the answer.
+@ GenAI, LLMs & evaluation
+? I | What is an AI agent?
++ An LLM that plans steps and uses tools in a loop
+- A person who checks all the answers of an LLM
+- A small model that runs only on a mobile phone
+- A chatbot that has a fixed answer for each question
+= Set limits on the number of steps and on what the tools may do.
+? A | What is LoRA?
++ Fine-tuning by training only small added weights
+- A method for splitting documents into chunks
+- A database that is made for storing vectors
+- A way to call several tools at the same time
+= It needs much less memory than training all the weights.
+? A | What does prompt caching save?
++ Cost and time for a repeated start of the prompt
+- The need to send a question to the model at all
+- The user's password between two different chats
+- The answer, so that it is always exactly the same
+= Put the fixed parts, such as instructions and documents, first.

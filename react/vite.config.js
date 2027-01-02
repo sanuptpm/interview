@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // The site is served from https://<user>.github.io/interview/
+  // GitHub Pages serves the site from https://<user>.github.io/interview/.
+  // Zoho Slate serves it from /, so `npm run build:slate` overrides this with --base=/
   base: '/interview/',
   plugins: [react(), tailwindcss()],
   build: {

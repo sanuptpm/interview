@@ -32,8 +32,15 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener)
 }
 
+// Every id of this page starts with this, e.g. "/interview/java-questions|". It is the same
+// on every host, whatever base path the site is built with, so synced highlights match.
+export const pagePrefix = (pathname = window.location.pathname) => {
+  const path = pathname.slice(import.meta.env.BASE_URL.length).replace(/\/$/, '')
+  return '/interview/' + path + '|'
+}
+
 // Same id for the answer text and for the page's "Highlighted only" filter
-export const highlightId = (title) => window.location.pathname + '|' + title
+export const highlightId = (title) => pagePrefix() + title
 
 // Ask the browser not to clear this site's storage on its own (e.g. when disk is low)
 let askedPersist = false
@@ -93,7 +100,7 @@ export function removeHighlight(id, index) {
 // Remove every highlight whose id starts with this page path
 export function clearPageHighlights() {
   if (locked) return
-  const prefix = window.location.pathname + '|'
+  const prefix = pagePrefix()
   save(Object.fromEntries(Object.entries(data).filter(([id]) => !id.startsWith(prefix))))
 }
 

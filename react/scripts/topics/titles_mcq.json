@@ -1,0 +1,3150 @@
+[
+ {
+  "title": "What does typeof null return in JavaScript?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which keyword declares a variable that cannot be reassigned?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between null and undefined?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this ternary print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What happens without break in this switch?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does optional chaining give here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the rest parameter print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this arrow function with braces print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this default parameter print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does slice with a negative number print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does replace change here?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does padStart print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this destructuring print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this object spread print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does spreading a string print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which array method adds an item to the end?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you check if a value is an array?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does setting the length do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which method returns a new array with only the items that pass a test?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this map call print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this reduce call print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between slice() and splice()?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the output of this sort?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does toSorted leave unchanged?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does parseInt print for this text?",
+  "level": "Basics"
+ },
+ {
+  "title": "What do these rounding methods print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What type does toFixed() return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does getMonth() return for January?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does subtracting two dates give?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which built-in tool formats a date for a language and country?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Object.entries return here?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the size of this Set?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does Object.freeze do with a nested object?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the output of adding a string and a number?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these values is truthy?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does NaN === NaN give?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the output of the ?? and || operators here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens when you read a let variable before its declaration?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this var inside a block print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does hoisting do with this function?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this var loop with setTimeout print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a closure?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this counter closure print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does \"this\" refer to in this method call?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between call() and bind()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is \"this\" lost when you pass obj.method as a callback?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the output of this array comparison?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this nested copy print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does JSON.parse(JSON.stringify(obj)) lose?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What must a child class constructor do first?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this prototype lookup print?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does the new keyword do first?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between for...in and for...of?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does forEach return?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which method changes the original array?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In which order are these logged?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does an async function always return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Promise.all do when one promise rejects?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this await order print?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between localStorage and sessionStorage?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between preventDefault() and stopPropagation()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is event delegation?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is debouncing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is throttling?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does memoization do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a polyfill?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should your own version of map() return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What must a polyfill for Promise.all keep correct?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does a unit test check?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between toBe and toEqual?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why do you mock an API call in a unit test?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the shortest way to remove duplicates from an array?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does flat(Infinity) print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find the missing number from 1 to n fastest?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this string reversal print?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which data structure is best for checking balanced brackets?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the time complexity of Two Sum with a Map?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is TypeScript?",
+  "level": "Basics"
+ },
+ {
+  "title": "What happens to TypeScript types at runtime?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the strict option in tsconfig.json turn on?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which type turns off type checking for a value?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you write the type of an array of numbers?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the void return type mean?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between unknown and any?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a tuple?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the never type used for?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you write a function type that takes a string and returns a number?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which parameter must come last?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are function overloads?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the type string | number mean?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does TypeScript infer for this variable?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does \"as const\" do here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you mark a property as optional in an interface?",
+  "level": "Basics"
+ },
+ {
+  "title": "What can an interface do that a type alias cannot?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does structural typing mean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the ! do here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the satisfies operator do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does \"as\" do in TypeScript?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is type narrowing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a user-defined type guard?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a discriminated union?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Why use generics in a function?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you limit a generic T to types that have an id?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does keyof User give for { id: number; name: string }?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which utility type makes all properties optional?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Omit<User, \"password\"> create?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which type describes an object with any string keys and number values?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does ReturnType<typeof getUser> give?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between private and #field in a class?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this constructor parameter do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is true about an abstract class?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a .d.ts file?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why write import type instead of import?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is module augmentation used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this mapped type do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does infer do in a conditional type?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this template literal type allow?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the usual type for the children prop in React?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you type a state that starts as null?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the type of an input's change event in React?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you make API data really safe in TypeScript?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does strictNullChecks do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does noUncheckedIndexedAccess change?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Does a passing type check replace unit tests?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does vi.mocked(fn) give you?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does expectTypeOf test?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which signature is right for a generic pick function?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should a typed groupBy function return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How is DeepReadonly<T> different from Readonly<T>?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the virtual DOM?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does one-way data flow mean in React?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is React?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does JSX become after the build?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which attribute replaces class in JSX?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a Fragment (<>...</>) used for?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the main difference between props and state?",
+  "level": "Basics"
+ },
+ {
+  "title": "Can a component change its own props?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does \"lifting state up\" mean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is this state update wrong?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you update one item in an array state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is derived state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is wrong with this button?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between e.target and e.currentTarget?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a SyntheticEvent?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does a list need a key prop?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this render when count is 0?",
+  "level": "Basics"
+ },
+ {
+  "title": "What should a component return to show nothing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a controlled input?",
+  "level": "Basics"
+ },
+ {
+  "title": "How can one onChange handler work for several inputs?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why use React Hook Form?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you write an inline style in React?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you use an image from the src folder with Vite?",
+  "level": "Basics"
+ },
+ {
+  "title": "What do CSS Modules solve?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which of these is not a built-in React hook?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is useId for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which rule must hooks follow?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is count after one click, if it starts at 0?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When should you use useReducer instead of useState?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you get the previous value in a state update?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When does this effect run?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the function returned from useEffect do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between useEffect and useLayoutEffect?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does React StrictMode do in development?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a stale closure in React?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does useRef return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When should you use a ref and not state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does a child get a ref from its parent in React 19?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between useMemo and useCallback?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does useTransition do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is wrong with useCallback and an empty array here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a custom hook?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Two components use the same custom hook. Do they share its state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does a \"click outside\" hook close a dropdown?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What problem does the Context API solve?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When is Zustand or Redux better than Context?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens when a Context value changes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a reducer in Redux?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why can you write state.count++ in a Redux Toolkit slice?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between useSelector and useDispatch?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is TanStack Query mainly for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does changing a component's key reset its state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What are the two phases of React's work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is automatic batching in React 18?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does React.memo do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you load a component only when it is needed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the React Compiler do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a portal used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the compound components pattern?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does an error boundary catch?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is Sentry used for in a React app?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why upload source maps to an error tracker?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do errors from React rendering reach a tracker?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which element is best for a clickable action?",
+  "level": "Basics"
+ },
+ {
+  "title": "How does React protect you from XSS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should happen to the focus when a modal opens?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a protected route?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is an axios interceptor often used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is an HttpOnly cookie safer for a token than localStorage?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a React Server Component?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is hydration?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does useOptimistic do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which prefix do Vite variables need to reach the browser?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why use <Link> and not <a> for a page inside the app?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does <Outlet /> do in React Router?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which query should you use to check that something is not there?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is findBy used for in React Testing Library?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does React Testing Library want you to test?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In a stopwatch, where should the interval id be kept?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you show page 3 with 10 items per page?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you store data for undo and redo?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Angular?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which command creates a new component with the Angular CLI?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a standalone component?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which lifecycle hook runs once after the first inputs are set?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does ng-content do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between the constructor and ngOnInit?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which syntax is used for two-way binding?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does {{ name }} do in an Angular template?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you listen to a click in an Angular template?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which block shows content only when a condition is true?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is required in an @for block?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between attribute and structural directives?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does a child component send data to its parent?",
+  "level": "Basics"
+ },
+ {
+  "title": "How does a parent pass a value to a child?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do two components without a parent-child link share data?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the async pipe do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a pipe used for?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between a pure and an impure pipe?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which decorator marks a class that can be injected as a service?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an InjectionToken for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does providedIn: 'root' allow the build to do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does an Angular signal do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does computed() create?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you add an item to an array inside a signal?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between an Observable and a Promise?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which RxJS operator cancels the previous request in a search box?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Subject and BehaviorSubject?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which operator stops a subscription when the component is destroyed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is an HTTP interceptor used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When does HttpClient send the GET request?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which RxJS operator handles an HTTP error?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a route guard used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you read the id from the route /users/:id?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does lazy loading a route do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where is the login token usually added to requests in Angular?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should a role guard return when access is not allowed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Is a route guard enough to protect private data?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which form type keeps its rules in TypeScript, not in the template?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between setValue and patchValue?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a FormArray used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does ChangeDetectionStrategy.OnPush do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @defer do in an Angular template?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How does zoneless Angular know when to update the view?",
+  "level": "Advanced"
+ },
+ {
+  "title": "In NgRx, what changes the state?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a selector in NgRx?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When is a service with signals enough, without NgRx?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is TestBed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does fixture.detectChanges() do in a test?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you test a service that uses HttpClient?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between AOT and JIT?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does Angular protect against XSS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a custom ErrorHandler do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What must a custom pipe class have?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which operators are the best for a search box?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In a cart built with signals, how do you make the total price?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which selector has the highest specificity?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which CSS has the highest priority here?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does @layer control?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does the selector div > p select?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does li:nth-child(odd) select?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the :has() selector do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What must ::before have to be visible?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between a pseudo-class and a pseudo-element?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the benefit of :focus-visible over :focus?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is 2rem equal to when the root font size is 16px?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between vh and %?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you show only one line of text with \"...\" at the end?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you remove the bullets from a list?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does border-collapse: collapse do in a table?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you color every second row of a table?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a CSS variable, and how do you use it?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the clamp function do here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does calc(100% - 200px) do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the order of the box model from inside to outside?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does box-sizing: border-box do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is margin collapsing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which elements are inline by default?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between inline and inline-block?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between display: none and visibility: hidden?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the default value of the position property?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you center an item both ways with flexbox?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an absolutely positioned element placed relative to?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which value keeps an element in view after scrolling to a point?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does z-index sometimes have no effect?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which property aligns items on the main axis in flexbox?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does flex: 1 do to an item?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does flex-wrap: wrap do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does 1fr mean in CSS Grid?",
+  "level": "Basics"
+ },
+ {
+  "title": "When is Grid a better choice than Flexbox?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this grid rule create?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between background-size: cover and contain?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you make a square box into a circle?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between box-shadow and filter: drop-shadow()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which properties are the cheapest to animate?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between transition and animation?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does animation-fill-mode: forwards do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which media query is for screens 768px wide and larger?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does mobile-first mean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do container queries react to?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What contrast does WCAG AA need for normal text?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you hide text visually but keep it for screen readers?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is prefers-reduced-motion for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the BEM name card__title--large mean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between reflow and repaint?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the idea of utility-first CSS such as Tailwind?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In the shared responsibility model, what is your job?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between IaaS and PaaS?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an AWS Region?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does IAM control?",
+  "level": "Basics"
+ },
+ {
+  "title": "How should an EC2 server get access to S3?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between an IAM user and an IAM role?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where should an app on AWS keep its database password?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is an AMI?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is Amazon EC2?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is EC2 user data?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which AWS service stores files as objects?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you give a user temporary access to one private S3 file?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which S3 storage class is the cheapest for files that are almost never read?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between EBS and EFS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which service is a CDN in AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which service is used for DNS and domain names?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a VPC?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between a security group and a network ACL?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What makes a subnet public?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a NAT gateway allow?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between an ALB and an NLB?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does an Auto Scaling group do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a load balancer do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which AWS database is a managed NoSQL service?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does ElastiCache do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is RDS Multi-AZ mainly for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AWS Lambda?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the maximum time one normal Lambda function call can run?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a Lambda cold start?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the SQS visibility timeout?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between SQS and SNS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you protect a system when a message fails again and again in SQS?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does Amazon Athena do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which AWS service reads text from scanned documents?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AWS Glue for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which service shows logs and metrics, and sends alarms?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does AWS X-Ray show?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which service records the API calls made in an AWS account?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where do you store Docker images in AWS?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is AWS Fargate?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between ECS and EKS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you design for high availability?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the cheapest disaster recovery strategy?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which service protects a web app from SQL injection requests?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does AWS DMS do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How can you move many terabytes when the network is slow?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the \"rehost\" migration strategy?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a canary deployment?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is CloudFormation used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which is the best way for GitHub Actions to deploy to AWS?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which tool warns you when your costs are too high?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which EC2 pricing is cheapest, but can be stopped by AWS?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which data transfer is usually free?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "An EC2 website does not open. What do you check first?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "S3 returns 403 Access Denied. What is the likely cause?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "A Lambda in a VPC can't reach the internet. What is missing?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between supervised and unsupervised learning?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is overfitting?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these is a classification problem?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between AI, ML and deep learning?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a feature in machine learning?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the bias-variance tradeoff about?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between loc and iloc in pandas?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is broadcasting in NumPy?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is a vectorized operation better than apply()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why do we split data into train and test sets?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is data leakage?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the job of the validation set?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why do we scale features for KNN?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is one-hot encoding?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is feature engineering?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which feature is useful for a sales forecast?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do SHAP values explain?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which algorithm predicts a number?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does L1 regularization (Lasso) do that L2 does not?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens if the learning rate is too high?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is gradient descent?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between bagging and boosting?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What can happen if boosting uses too many trees?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does a random forest make a prediction?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does K-means do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a benefit of DBSCAN over K-means?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does PCA do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which metric matters most when missing a sick patient is very bad?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is accuracy misleading on data with 99% negatives?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is precision?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the F1 score combine?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this precision calculation print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does ROC AUC of 0.5 mean?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between GridSearchCV and RandomizedSearchCV?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a learning curve with a big gap between train and validation show?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is k-fold cross-validation?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is an activation function such as ReLU needed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does dropout do in a neural network?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is early stopping?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the vanishing gradient problem?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does TF-IDF give a high weight to?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a benefit of embeddings over one-hot vectors?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the key idea of the Transformer?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "You need a fixed answer format. What should you try first?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does top-p sampling limit?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How can you lower the cost of an LLM app?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a vector database store?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does recall@5 measure in retrieval?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens if chunks are too large in RAG?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How is a scikit-learn model usually saved?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is data drift?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you check a model for unfair results?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the best way to upload a 1 GB file to S3?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How should a browser upload a big file to S3 safely?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the right order in an ingestion pipeline?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do you need for a scanned PDF?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why put a queue between S3 uploads and the ingestion workers?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why are documents split into chunks in RAG?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why do chunks often overlap?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens in tool calling (function calling)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is prompt injection?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why must documents and questions use the same embedding model?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why ask an LLM for structured output with a JSON schema?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you reduce hallucinations in a RAG app?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which Python package is used to extract text from PDFs?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the type vector(1536) mean in pgvector?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should a web crawler check before reading a site?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How should a GenAI container get its API key?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is MCP (Model Context Protocol)?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does an HNSW index do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a token for an LLM?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a Large Language Model trained to do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a system prompt?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the context window?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is few-shot prompting?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a lower temperature do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When is fine-tuning better than RAG?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is an AI agent?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the faithfulness metric check in RAG?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is LoRA?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does prompt caching save?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does RAG stand for?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an embedding?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a hallucination in an LLM?",
+  "level": "Basics"
+ },
+ {
+  "title": "What are the two main steps of answering in RAG?",
+  "level": "Basics"
+ },
+ {
+  "title": "Will BM25 find \"car\" when the user searches for \"automobile\"?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which measure is commonly used to compare embeddings?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a reranker do in a RAG pipeline?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is hybrid search?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this cosine similarity print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is metadata filtering in a vector search?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is top-k in retrieval?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which part of Java runs the compiled bytecode?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the javac command do?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why is Java called platform independent?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the output of integer division in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which one is not a primitive type in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this string and number expression print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this post-increment print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this Integer comparison print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this array code print?",
+  "level": "Basics"
+ },
+ {
+  "title": "How many times does this do-while loop run?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this pass-by-value code print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this String comparison print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this code with an immutable String print?",
+  "level": "Basics"
+ },
+ {
+  "title": "Why use StringBuilder in a loop?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which access modifier allows access only inside the same class?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does the super keyword refer to?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a static method not have?",
+  "level": "Basics"
+ },
+ {
+  "title": "If you override equals(), which method must you also override?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How many classes can a Java class extend?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between overloading and overriding in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this polymorphic call print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which statement about an interface is true?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which exception must be caught or declared?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this try-finally print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between throw and throws?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which collection has unique items in sorted order?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this map code print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens when you change an immutable list?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens here when a list is changed in a for-each loop?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the average time of HashMap.get()?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this enum code print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the main benefit of generics in Java?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does List<? extends Number> allow?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this stream return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this Optional code print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does a Java record give you automatically?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When can the garbage collector remove an object?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where are Java objects stored?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a common cause of memory leaks in Java?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the benefit of an ExecutorService?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the volatile keyword guarantee?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What happens when you call run() instead of start() on a Thread?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which line reverses a String in Java?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which class counts characters and keeps their first order?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Up to which number must you test to see if n is prime?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @SpringBootApplication combine?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the default port of a Spring Boot web application?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which server is inside a Spring Boot web app by default?",
+  "level": "Basics"
+ },
+ {
+  "title": "What makes auto-configuration skip its own bean?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which type of dependency injection is recommended in Spring?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which annotation is used for a class with business logic?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the default scope of a Spring bean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Two beans have the same type. How do you choose one where it is injected?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between @Component and @Bean?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which annotation makes a class return JSON from its methods?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which annotation reads the 5 in the URL /users/5?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which annotation turns the JSON body into a Java object?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which status code should a POST that creates something return?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which annotation handles exceptions for all controllers?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @Valid do on a @RequestBody?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does ResponseEntity let you set?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which file usually holds the settings of a Spring Boot app?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you use different settings for dev and production?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which setting wins if all of them set the port?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @ConfigurationProperties(prefix = \"mail\") do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do you need to write for a basic Spring Data JPA repository?",
+  "level": "Basics"
+ },
+ {
+  "title": "By default, when does @Transactional roll back?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this repository method do without any code?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the N+1 query problem?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which relationship owns the foreign key column?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which setting is safest for ddl-auto in production?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is @Transactional ignored when a method calls another in the same class?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does @Transactional(propagation = REQUIRES_NEW) do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which status does a logged-in user without the right role get?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How are passwords stored with Spring Security?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens after you add only the security starter?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When is it fine to disable CSRF protection?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @WebMvcTest load?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @MockitoBean do in a Spring test?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is MockMvc used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which starter adds the /actuator/health endpoint?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does @Cacheable do on a method?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is AOP used for in Spring?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is needed for @Scheduled to work?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which status should DELETE return when there is no body?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "In a layered API, where does the business logic belong?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why use ConcurrentHashMap for an in-memory store in a controller?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between == and is in Python?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between type() and isinstance() here?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this unpacking print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do these two division operators print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the result of bool on these values?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does and / or return here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which of these Python types is immutable?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which of these can be a dictionary key?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this copied list print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this slice print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this f-string print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does join print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between find() and index() for missing text?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this negative index print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this sort with a key print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between sort() and sorted()?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you safely read a key that may be missing in a dict?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does len() return for this dict?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this set operation print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this loop with range print?",
+  "level": "Basics"
+ },
+ {
+  "title": "When does the else of a for loop run?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this match statement print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the mutable default argument print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does *args collect in a function definition?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this late-binding closure print?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this list comprehension print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does zip print?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between a list and a generator expression?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the with statement do for a file?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the else of a try block do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does \"raise ValueError() from err\" do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does if __name__ == \"__main__\" check?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Counter print here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does defaultdict(list) do for a missing key?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does functools.lru_cache do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between @staticmethod and @classmethod?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this class variable print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the method resolution order here?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does yield do in a function?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a decorator?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does next() do at the end of an iterator?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the GIL in CPython?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does asyncio.gather() do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When is asyncio a good choice?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Does Python check type hints when the program runs?",
+  "level": "Basics"
+ },
+ {
+  "title": "How does CPython mainly free memory?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is typing.Protocol for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How does pytest find a test function?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a pytest fixture?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you check that code raises an error in pytest?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you check for a palindrome in one line?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this anagram check print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a good key for grouping anagrams?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you remove duplicates from a list and keep the order?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the time complexity of merging two sorted lists?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Kadane's algorithm find?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does binary search need?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the average time of bubble sort?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is simple recursive Fibonacci slow?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where is the automatic API documentation in FastAPI?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which server usually runs a FastAPI application?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which command starts a FastAPI app with reload while developing?",
+  "level": "Basics"
+ },
+ {
+  "title": "In FastAPI, what is page in this function?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you mark a path parameter in FastAPI?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which order should these two routes be written?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which library does FastAPI use to validate data?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a Pydantic model describe?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you make a field optional in a Pydantic model?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you add a rule such as \"greater than 0\" to a field?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does FastAPI return when a route returns a dict?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does response_model do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you return a status code of 201 from a route?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which status code does FastAPI return for invalid request data?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you return a 404 error in FastAPI?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does @app.exception_handler(MyError) do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between PUT and PATCH?",
+  "level": "Basics"
+ },
+ {
+  "title": "What do limit and offset do in pagination?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the benefit of cursor pagination over offset?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you receive an uploaded file?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does Form() do in a route?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you read the User-Agent header in FastAPI?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Depends() used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "A dependency is used twice in one request. How often does it run?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does yield do in a FastAPI dependency?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How does FastAPI read a Bearer token from the header?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is inside a JWT?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why have a refresh token?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you allow a React app on another origin to call the API?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does middleware do in FastAPI?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is allow_origins=[\"*\"] risky with cookies?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When should a route be a normal def and not async def?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you run a small task after the response is sent?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What happens when you call time.sleep(5) in an async def route?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does StreamingResponse do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How does a route usually get a database session?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is Alembic used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is SQLModel?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which tool do you use to test FastAPI routes without a running server?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you replace a dependency in a test?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which client tests async endpoints with await?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is APIRouter for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you run code at startup and shutdown in FastAPI?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a good way to manage settings in FastAPI?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What should a health check endpoint do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you run several worker processes in production?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does an idempotency key prevent?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which SQL command belongs to DDL?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is an RDBMS?",
+  "level": "Basics"
+ },
+ {
+  "title": "When is a NoSQL database like MongoDB a good choice?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between CHAR and VARCHAR?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a primary key?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a foreign key do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does ON DELETE CASCADE do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which keyword removes duplicate rows from a result?",
+  "level": "Basics"
+ },
+ {
+  "title": "In which order does SQL run these parts?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between DELETE and TRUNCATE?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find rows where email has no value?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this LIKE query return?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does COALESCE return here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which SQL clause filters groups after GROUP BY?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this COUNT query return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this GROUP BY query return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which join returns all rows from the left table?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does an INNER JOIN return?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does a SELF JOIN help with?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between UNION and UNION ALL?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does EXCEPT return here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a correlated subquery?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a view in SQL?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a trigger?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is special about a materialized view?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What do these two ranking functions return for tied scores?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does LAG return here?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a CTE?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the main cost of adding an index?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you prevent SQL injection?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which command shows how the database will run a query?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "For an index on (city, age), which filter can't use it well?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the goal of normalization?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a many-to-many relationship built with?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is denormalization?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does the A in ACID stand for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a transaction?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a deadlock in a database?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is a dirty read?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How is Redis often used next to a SQL database?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between sharding and replication?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does the CAP theorem say about a network failure?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does this query for the second highest value return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which function is best for the top 2 rows in each group?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this Nth highest query return?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find duplicate emails?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find customers without any orders?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you delete duplicates but keep one row?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does this running total print?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which function is used for month-over-month growth?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find users who logged in on 3 days in a row?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does git clone do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between Git and GitHub?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is HEAD in Git?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does git add do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the .gitignore file for?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which command shows changed files that are not committed yet?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you change the message of the last commit, not pushed yet?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which command shows who last changed each line of a file?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you see the changes that are not staged?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does git log --oneline show?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you find commits that added or removed a certain text?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which command creates a new branch and switches to it?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a branch in Git?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is a detached HEAD?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between git branch -d and -D?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between git fetch and git pull?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is origin in Git?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which command sends your commits to GitHub?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between merge and rebase?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "When does a merge conflict happen?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a fast-forward merge?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does \"squash and merge\" do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does git rebase -i let you do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which command safely undoes a commit that is already pushed?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does git reset --soft HEAD~1 do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you remove a file from staging but keep your changes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is git push --force-with-lease safer than --force?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you find lost commits after a wrong reset?",
+  "level": "Advanced"
+ },
+ {
+  "title": "You committed a password and pushed it. What should you do first?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does git stash do?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does git cherry-pick do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a Git tag used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a pull request?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which command finds the commit that added a bug with a binary search?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What does a pre-commit hook do?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is Git LFS for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does git worktree let you do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which objects does Git store?",
+  "level": "Advanced"
+ },
+ {
+  "title": "What is the difference between an image and a container?",
+  "level": "Basics"
+ },
+ {
+  "title": "How is a container different from a virtual machine?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is Docker Hub?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which command shows the running containers?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you open a shell inside a running container?",
+  "level": "Basics"
+ },
+ {
+  "title": "How do you see what a container has printed?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does this command do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why is the tag \"latest\" risky in production?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which file describes how to build a Docker image?",
+  "level": "Basics"
+ },
+ {
+  "title": "Which Dockerfile line must come first in a normal build?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between RUN and CMD?",
+  "level": "Basics"
+ },
+ {
+  "title": "What is the difference between CMD and ENTRYPOINT?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is .dockerignore for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between COPY and ADD?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the exec form of CMD, and why use it?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Why copy package.json before the rest of the code?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the benefit of a multi-stage build?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why are Alpine-based images popular?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a Docker volume used for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between a volume and a bind mount?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Where does this command keep the database files?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does -p 8080:80 mean in docker run?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does EXPOSE 3000 do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which network lets containers find each other by name?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you pass an environment variable to a container?",
+  "level": "Basics"
+ },
+ {
+  "title": "What does --restart unless-stopped do?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does HEALTHCHECK do in a Dockerfile?",
+  "level": "Advanced"
+ },
+ {
+  "title": "Which command starts all services in a Compose file?",
+  "level": "Basics"
+ },
+ {
+  "title": "In Docker Compose, how does the api service reach the db service?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Does depends_on wait until the database is ready?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why does a container stop right after starting?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "How do you remove stopped containers and unused images?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does docker stats show?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What does an image scan look for?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Why should a container not run as root?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How do you use a secret while building, without leaving it in the image?",
+  "level": "Advanced"
+ },
+ {
+  "title": "How is a React (Vite) app usually served in production with Docker?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which host must a FastAPI app use inside a container?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "Which is a good Docker practice?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is the difference between Docker and Kubernetes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a Pod in Kubernetes?",
+  "level": "Intermediate"
+ },
+ {
+  "title": "What is a good image tag in a CI/CD pipeline?",
+  "level": "Intermediate"
+ }
+]

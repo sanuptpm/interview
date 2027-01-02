@@ -1,0 +1,830 @@
+## JavaScript
+@ Operators & control flow
+? B | What does this ternary print?
+|js const age = 17
+|js console.log(age >= 18 ? "adult" : "minor")
++ minor
+- adult
+- true
+- 17
+= If the condition is false, the value after the colon is used.
+? I | What happens without break in this switch?
+|js switch (1) {
+|js   case 1: console.log("one")
+|js   case 2: console.log("two")
+|js   default: console.log("other")
+|js }
++ one two other
+- one
+- one two
+- one other
+= Without break, the code continues into the next cases.
+? I | What does optional chaining give here?
+|js const user = {}
+|js console.log(user.address?.city)
++ undefined
+- null
+- TypeError
+- ""
+= ?. stops at a missing value and gives undefined, where user.address.city would throw.
+@ Functions
+? B | What does the rest parameter print?
+|js const f = (first, ...others) => others.length
+|js console.log(f(1, 2, 3))
++ 2
+- 3
+- 1
+- 0
+= first takes 1, and the rest parameter collects 2 and 3 in an array.
+? B | What does this arrow function with braces print?
+|js const add = (a, b) => { a + b }
+|js console.log(add(1, 2))
++ undefined
+- 3
+- null
+- NaN
+= With { } you must write return. Without the braces, the value is returned automatically.
+@ Strings
+? B | What does slice with a negative number print?
+|js console.log("JavaScript".slice(-6))
++ Script
+- JavaSc
+- cript
+- Java
+= A negative number counts from the end.
+? B | What does replace change here?
+|js console.log("a-b-c".replace("-", "+"))
++ a+b-c
+- a+b+c
+- a-b+c
+- abc
+= With a string, replace() changes only the first match. replaceAll() changes every match.
+? I | What does padStart print?
+|js console.log("7".padStart(3, "0"))
++ 007
+- 700
+- 0007
+- 7
+= It adds characters at the start until the length is 3. It is useful for times and ids.
+@ Spread & destructuring
+? B | What does this destructuring print?
+|js const { name, age = 20 } = { name: "Anu" }
+|js console.log(name, age)
++ Anu 20
+- Anu undefined
+- undefined 20
+- Anu null
+= A default is used when the property is undefined.
+? I | What does spreading a string print?
+|js console.log([..."abc"].length)
++ 3
+- 1
+- 0
+- undefined
+= Each character becomes one item of the array.
+@ Arrays & objects
+? B | How do you check if a value is an array?
++ Array.isArray(value)
+- typeof value === "array"
+- value.isArray()
+- value instanceof List
+= typeof gives "object" for arrays.
+? I | What does setting the length do?
+|js const a = [1, 2, 3, 4]
+|js a.length = 2
+|js console.log(a.join())
++ 1,2
+- 1,2,3,4
+- 3,4
+- 2
+= A shorter length deletes the items at the end.
+@ Slicing, sorting & copying
+? B | What is the difference between slice() and splice()?
++ slice() returns a copy of a part; splice() changes the array
+- slice() changes the array; splice() returns a copy of a part
+- slice() works on strings only; splice() works on arrays only
+- slice() removes the first item; splice() removes the last one
+= splice(start, count, ...items) can remove and add items.
+? I | What does toSorted leave unchanged?
+|js const a = [3, 1, 2]
+|js const b = a.toSorted()
+|js console.log(a[0], b[0])
++ 3 1
+- 1 1
+- 1 3
+- 3 3
+= sort() changes the original array. toSorted() returns a new one.
+@ Numbers & Math
+? B | What does parseInt print for this text?
+|js console.log(parseInt("42px"), Number("42px"))
++ 42 NaN
+- NaN NaN
+- 42 42
+- NaN 42
+= parseInt reads until the first character that is not a digit. Number needs the whole text to be a number.
+? B | What do these rounding methods print?
+|js console.log(Math.floor(-1.5), Math.trunc(-1.5))
++ -2 -1
+- -1 -2
+- -1 -1
+- -2 -2
+= floor goes down to the lower number, and trunc only removes the decimals.
+? I | What type does toFixed() return?
+|js console.log(typeof (3.14159).toFixed(2))
++ string
+- number
+- float
+- undefined
+= It returns the text "3.14", so use Number() before doing math with it.
+@ Dates
+? B | What does getMonth() return for January?
+|js console.log(new Date(2026, 0, 15).getMonth())
++ 0
+- 1
+- 15
+- 2026
+= Months start from 0, so December is 11.
+? I | What does subtracting two dates give?
+|js console.log(new Date("2026-01-02") - new Date("2026-01-01"))
++ 86400000
+- 1
+- 24
+- NaN
+= The result is in milliseconds. Divide by 86,400,000 to get days.
+? I | Which built-in tool formats a date for a language and country?
++ Intl.DateTimeFormat
+- Date.parse
+- JSON.stringify
+- Date.now
+= For example new Intl.DateTimeFormat("en-IN").format(date).
+@ Object helpers, Set & Map
+? B | What does Object.entries return here?
+|js console.log(JSON.stringify(Object.entries({ a: 1, b: 2 })))
++ [["a",1],["b",2]]
+- ["a","b"]
+- [1,2]
+- {"a":1,"b":2}
+= keys() gives the names, values() gives the values, and entries() gives pairs.
+? B | What is the size of this Set?
+|js console.log(new Set([1, 2, 2, 3, 3]).size)
++ 3
+- 5
+- 2
+- undefined
+= A Set keeps each value only once.
+? I | What does Object.freeze do with a nested object?
+|js const o = Object.freeze({ in: { x: 1 } })
+|js o.in.x = 5
+|js console.log(o.in.x)
++ 5
+- 1
+- undefined
+- TypeError
+= freeze() is shallow, so inner objects can still be changed.
+@ Scope & hoisting
+? I | What does hoisting do with this function?
+|js console.log(hi())
+|js function hi() { return "hello" }
++ hello
+- undefined
+- ReferenceError
+- TypeError
+= A function declaration is hoisted with its body. A const arrow function would throw an error here.
+@ Closures
+? I | What does this counter closure print?
+|js const make = () => { let n = 0; return () => ++n }
+|js const a = make(), b = make()
+|js a(); a()
+|js console.log(a(), b())
++ 3 1
+- 3 4
+- 1 1
+- 3 3
+= Each call of make() creates a new n, so the counters are separate.
+@ this, call & bind
+? I | Why is "this" lost when you pass obj.method as a callback?
++ It is called later without the object before the dot
+- The method is copied without any of its code
+- A callback is always an arrow function inside
+- The object is deleted after it has been passed
+= Fix it with obj.method.bind(obj) or () => obj.method().
+@ Objects & copying
+? I | What does JSON.parse(JSON.stringify(obj)) lose?
++ Functions, undefined values and Date types
+- Nested objects and the arrays inside them
+- Strings that are longer than 255 characters
+- All of the numbers that are less than zero
+= Dates become text. structuredClone() keeps dates, but it can't copy functions.
+@ Prototypes & classes
+? I | What must a child class constructor do first?
++ Call super() before using this
+- Call this() before using super
+- Return a new empty object
+- Copy the parent's methods
+= Otherwise JavaScript throws a ReferenceError.
+? A | What does the new keyword do first?
++ Creates an empty object linked to the prototype
+- Calls the function with this set to the window
+- Copies all the methods into the function's body
+- Checks that the function was made with class
+= Then it runs the constructor with this as the new object and returns it.
+@ Loops & arrays
+? B | What is the difference between for...in and for...of?
++ for...in gives keys; for...of gives values
+- for...in gives values; for...of gives keys
+- for...in is for Sets; for...of is for objects
+- for...in is async; for...of always waits
+= for...of works on arrays, strings, Maps and Sets, but not on plain objects.
+? B | What does forEach return?
+|js console.log([1, 2].forEach(n => n * 2))
++ undefined
+- [2, 4]
+- [1, 2]
+- 4
+= Use map() when you need a new array.
+? I | Which method changes the original array?
++ reverse()
+- concat()
+- map()
+- slice()
+= sort(), splice(), push() and pop() also change it.
+@ Browser & DOM
+? I | What is the difference between preventDefault() and stopPropagation()?
++ The first stops the browser's action; the second stops bubbling
+- The first stops bubbling; the second stops the browser's action
+- The first removes the listener; the second pauses the listener
+- The first is for forms only; the second is only for the links
+= For example preventDefault() stops a form from reloading the page.
+@ Patterns & utilities
+? I | What is throttling?
++ Running a function at most once in a period of time
+- Running a function only after the calls have stopped
+- Running a function only one time in its whole life
+- Running a function faster by using more memory
+= It is used for scroll and resize events.
+? I | What does memoization do?
++ Saves results, so the same input is not calculated again
+- Saves the page, so it can be opened without a network
+- Splits one big function into several smaller functions
+- Deletes unused variables from the browser's memory
+= It works well only for pure functions.
+@ Polyfills
+? I | What is a polyfill?
++ Code that adds a missing feature to an old browser
+- Code that fills an array with the same value
+- A tool that makes the JavaScript file smaller
+- A function that can take many types of values
+= For example, adding Array.prototype.at when it does not exist.
+? I | What should your own version of map() return?
++ A new array with each callback result
+- The same array with changed items
+- Only the items that pass a test
+- The last result of the callback
+= The callback should get the item, the index and the array.
+? A | What must a polyfill for Promise.all keep correct?
++ The order of the results, even if they finish in another order
+- The order in which the promises finish, from first to last one
+- Only the results of those promises that were finished quickly
+- The time that each of the promises needed before it finished
+= Save each result by its index and resolve when all are done.
+@ Unit testing
+? B | What does a unit test check?
++ One small part of the code alone
+- The complete app in a real browser
+- How fast the server can answer
+- The design of a page on a phone
+= End-to-end tests check the complete app in a browser.
+? I | What is the difference between toBe and toEqual?
++ toBe checks the same reference; toEqual checks the content
+- toBe checks the content; toEqual checks the same reference
+- toBe is for numbers only; toEqual is for strings only
+- toBe is used in Jest; toEqual is used only in Vitest
+= Use toEqual for objects and arrays.
+? I | Why do you mock an API call in a unit test?
++ To make the test fast and not depend on a network
+- To check that the real server is working correctly
+- To make the code coverage number go to 100 percent
+- To save the real data of the API in the test file
+= You also control the answer, so you can test errors.
+@ Coding: arrays & objects
+? B | What is the shortest way to remove duplicates from an array?
++ [...new Set(arr)]
+- arr.unique()
+- arr.filter()
+- arr.distinct()
+= It works for simple values. Objects are compared by reference.
+? I | What does flat(Infinity) print?
+|js console.log([1, [2, [3, [4]]]].flat(Infinity).join())
++ 1,2,3,4
+- 1,2,3
+- 1,2
+- 4
+= flat() without a number removes only one level.
+? I | How do you find the missing number from 1 to n fastest?
++ Subtract the array's sum from n(n + 1) / 2
+- Compare each number with all other numbers
+- Sort the array again after each comparison
+- Use a loop inside of another loop
+= This is O(n) time and needs no extra memory.
+@ Coding: strings & algorithms
+? B | What does this string reversal print?
+|js console.log([..."abc"].reverse().join(""))
++ cba
+- abc
+- c,b,a
+- bca
+= Strings have no reverse() method, so change it to an array first.
+? I | Which data structure is best for checking balanced brackets?
++ A stack
+- A queue
+- A linked list
+- A Set
+= The last opened bracket must be closed first.
+? I | What is the time complexity of Two Sum with a Map?
++ O(n)
+- O(n²)
+- O(log n)
+- O(n³)
+= For each number, you look for target minus that number in the Map.
+
+## TypeScript
+@ Functions
+? B | How do you write a function type that takes a string and returns a number?
++ (text: string) => number
+- (text: number) => string
+- string -> number
+- function(string): number
+= It is often used for callback props and parameters.
+? B | Which parameter must come last?
+|ts function f(a: string, b?: number) {}
++ The optional one
+- The string one
+- The required one
+- Any of them
+= A required parameter can't follow an optional one.
+? I | What are function overloads?
++ Several type signatures for one function body
+- Several functions with the same name in one file
+- A function that is called too many times at once
+- A function that gets too many parameters
+= They describe which return type belongs to which input.
+@ Object types
+? I | What does structural typing mean?
++ Types match if they have the same shape
+- Types match only if they have the same name
+- Each type must be written as a class
+- Each object must be made with the new keyword
+= So any object with the needed properties is accepted.
+@ Assertions
+? I | What does "as" do in TypeScript?
+|ts const user = data as User
++ Tells the compiler to treat data as a User
+- Converts data into a User object at runtime
+- Checks that data has every field of a User
+- Creates a new User and copies data into it
+= Nothing is checked or changed at runtime, so a wrong "as" hides bugs.
+@ Classes
+? I | What does this constructor parameter do?
+|ts constructor(private name: string) {}
++ Declares a private field and sets it
+- Hides the constructor from other files
+- Makes the parameter optional to pass
+- Creates a local variable only
+= This is called a parameter property.
+? I | What is true about an abstract class?
++ You can't create an object from it directly
+- It can't have any methods with a body
+- A class can extend several of them at once
+- It is removed from the JavaScript output
+= A child class must write its abstract methods.
+@ Modules & declarations
+? I | Why write import type instead of import?
++ The import is removed completely from the JavaScript
+- The import is loaded later, when it is first used
+- The type is checked again when the program runs
+- The type can then be changed in the other file
+= It makes clear that only a type is used.
+? I | What is module augmentation used for?
++ Adding types to a library's existing types
+- Adding new files to a library's package
+- Making a library's code run faster
+- Installing a second version of a library
+= For example, adding a user field to the Request type of Express.
+@ Type-level programming
+? A | What does this template literal type allow?
+|ts type Size = `${number}px`
++ Strings such as "10px"
+- Only the text "numberpx"
+- Any number without px
+- Any string at all
+= It builds a string type from other types.
+@ TypeScript with React
+? B | What is the usual type for the children prop in React?
++ React.ReactNode
+- JSX.Element
+- string
+- HTMLElement
+= ReactNode also allows text, numbers, arrays and null.
+? I | How do you type a state that starts as null?
++ useState<User | null>(null)
+- useState(null as User)
+- useState<User>(null!)
+- useState: User(null)
+= Then TypeScript makes you check for null before using it.
+? I | What is the type of an input's change event in React?
++ React.ChangeEvent<HTMLInputElement>
+- React.InputEvent<string>
+- Event<HTMLInput>
+- React.MouseEvent<HTMLInputElement>
+= Then e.target.value is known to be a string.
+@ Type safety in practice
+? I | How do you make API data really safe in TypeScript?
++ Validate it at runtime, for example with Zod
+- Write "as User" after the response.json() call
+- Put the type of the data in a .d.ts file
+- Turn on the strict option in tsconfig.json
+= Types do not exist at runtime, so they can't check real data.
+? I | What does strictNullChecks do?
++ Makes you handle null and undefined
+- Removes null from the JavaScript language
+- Changes every null value to undefined
+- Sets empty variables to null by default
+= Without it, null is allowed in every type, and errors show only at runtime.
+? A | What does noUncheckedIndexedAccess change?
+|ts const first = names[0]
++ The type also includes undefined
+- The index must be a constant
+- The array becomes read-only
+- The access throws an error
+= It reminds you that the array can be empty.
+@ Testing
+? I | Does a passing type check replace unit tests?
++ No, types do not check if the logic is correct
+- Yes, if the strict option has been turned on
+- Yes, but only for functions with no parameters
+- No, because types are checked only at runtime
+= add(a, b) can return a - b and still have correct types.
+? I | What does vi.mocked(fn) give you?
++ The same mock with the correct mock types
+- A new copy of the function without types
+- The real function instead of the mock
+- A list of all the mocks in the project
+= It changes only the type, so methods such as mockReturnValue are known.
+? A | What does expectTypeOf test?
++ The type of a value, not the value itself
+- The speed of a function in the test
+- The value of a variable at runtime
+- The number of types in a file
+= It is useful for libraries and generic functions.
+@ Coding round
+? I | Which signature is right for a generic pick function?
++ <T, K extends keyof T>(o: T, keys: K[]) => Pick<T, K>
+- <T>(o: T, keys: string[]) => T
+- (o: any, keys: any[]) => any
+- <K>(o: object, keys: K) => Partial<K>
+= K extends keyof T allows only keys that exist in T.
+? A | How is DeepReadonly<T> different from Readonly<T>?
++ It also makes nested objects read-only
+- It also freezes the object at runtime
+- It makes only the first level read-only
+- It removes all methods from the object
+= It is a mapped type that calls itself.
+? I | What should a typed groupBy function return?
++ Record<string, T[]>
+- T[]
+- Record<string, T>
+- string[]
+= Each group name has an array of items.
+
+## React
+@ React fundamentals
+? B | What does one-way data flow mean in React?
++ Data goes from parent to child through props
+- Data goes from child to parent through props
+- Data can be read only once by a component
+- Data goes only from the server to the page
+= A child changes data by calling a function that came from the parent.
+? B | What is React?
++ A JavaScript library for building user interfaces
+- A full framework with routing and HTTP included
+- A language that replaces HTML in the browser
+- A server for running JavaScript code
+= Routing and data loading come from other libraries or from frameworks such as Next.js.
+@ Components & JSX
+? B | What is a Fragment (<>...</>) used for?
++ Grouping elements without an extra HTML tag
+- Loading a part of the page a little later
+- Splitting one component into two files
+- Hiding some elements from the user
+= A component must return one parent element, and a Fragment adds nothing to the DOM.
+@ Props & state
+? B | Can a component change its own props?
++ No, props are read-only
+- Yes, with setProps()
+- Yes, but only in useEffect
+- Only if it is a class
+= If a value must change, keep it in the state of the parent.
+@ Updating state
+? I | How do you update one item in an array state?
++ items.map(i => i.id === id ? { ...i, done: true } : i)
+- items.find(i => i.id === id).done = true
+- items.forEach(i => { i.done = true })
+- items.splice(id, 1, { done: true })
+= map() gives a new array, and the spread gives a new object.
+? I | What is derived state?
++ A value that can be calculated from other state or props
+- A state that is copied from the parent to each child
+- A state that is saved in the browser's local storage
+- A value that is loaded from the server at the start
+= Calculate it while rendering, and don't keep it in a second useState.
+@ Events
+? B | What is wrong with this button?
+|jsx <button onClick={save()}>Save</button>
++ save runs on every render, not on a click
+- onClick should be written as onclick
+- save needs to be an async function
+- A button can't have an onClick
+= Pass the function: onClick={save} or onClick={() => save(id)}.
+? I | What is the difference between e.target and e.currentTarget?
++ target was clicked; currentTarget has the handler
+- target has the handler; currentTarget was clicked
+- target is the new value; currentTarget is the old
+- target is for forms; currentTarget is for links
+= They are different when you click a child inside the element.
+? I | What is a SyntheticEvent?
++ React's wrapper around the browser's event
+- An event that is created only in tests
+- An event that runs on the server
+- An event without any target element
+= It works in the same way in all browsers.
+@ Lists & conditional rendering
+? I | What should a component return to show nothing?
++ null
+- 0
+- "null"
+- NaN
+= 0 and NaN are shown on the page.
+@ Forms & inputs
+? I | How can one onChange handler work for several inputs?
++ Use the input's name: { ...form, [e.target.name]: e.target.value }
+- Use a different component with its own state for every input
+- Use e.target.index to find the position of the input on the page
+- Use onSubmit in place of onChange for each one of the inputs
+= The name of each input must match the key in the state.
+? I | Why use React Hook Form?
++ Fewer re-renders and built-in validation
+- It adds ready-made styles to the form
+- It sends the form without JavaScript
+- It saves the form data in a database
+= It uses uncontrolled inputs through refs.
+@ Styling & assets
+? B | How do you write an inline style in React?
++ style={{ color: "red" }}
+- style="color: red"
+- style={color: red}
+- css={{ color: red }}
+= The outer braces are for JavaScript, and the inner ones are the object.
+? I | What do CSS Modules solve?
++ Class names from different files don't clash
+- CSS files are downloaded in the right order
+- Old browsers can understand the new CSS
+- Styles can be changed only by the server
+= styles.button becomes a unique class name in the build.
+? B | How do you use an image from the src folder with Vite?
++ import logo from "./logo.png" and use src={logo}
+- Write src="src/logo.png" in the img tag
+- Use require.image("./logo.png") in the JSX
+- Put the image's text inside the component
+= The build gives the file a new name, so the import is needed.
+@ Hooks: overview & rules
+? B | Which of these is not a built-in React hook?
++ useFetch
+- useState
+- useContext
+- useReducer
+= useFetch is a common custom hook that you write yourself.
+? I | What is useId for?
++ Unique ids that match on the server and the client
+- Creating the keys for the items in a long list
+- Reading the id of the user who is logged in
+- Finding an element in the page by its id
+= It is used to connect a label and an input. Don't use it for list keys.
+@ Hooks: refs
+? I | When should you use a ref and not state?
++ When the value must not cause a new render
+- When the value is displayed on the page
+- When the value is used in a list key
+- When the value comes from the parent
+= For example a timer id or the previous value.
+? I | How does a child get a ref from its parent in React 19?
++ As a normal prop called ref
+- Only with the forwardRef function
+- With the useRef hook in the child
+- With the Context API
+= forwardRef was needed before React 19.
+@ Hooks: memo & performance hooks
+? I | What is wrong with useCallback and an empty array here?
+|jsx const log = useCallback(() => console.log(count), [])
++ It always logs the first value of count
+- It is created again at each render
+- It can be called only one time
+- It causes an endless loop
+= Add count to the dependency array.
+@ Custom hooks
+? I | Two components use the same custom hook. Do they share its state?
++ No, each one gets its own state
+- Yes, they always share one state
+- Only if they have the same parent
+- Only if they have the same props
+= A hook shares logic, not data. Use Context or a store to share data.
+? I | How does a "click outside" hook close a dropdown?
++ It listens on document and checks ref.contains(target)
+- It adds an onClick to every other component
+- It uses a timer to close it after 5 seconds
+- It makes the rest of the page not clickable
+= Remove the listener in the cleanup function.
+@ Context & state management
+? I | When is Zustand or Redux better than Context?
++ When shared state changes often and is used in many places
+- When only one component needs to use the state
+- When the theme of the page is changed once a day
+- When the app does not have any shared state
+= With Context, every component that reads it renders again at each change.
+? I | What happens when a Context value changes?
++ All components that use it render again
+- Only the Provider itself renders again
+- Only the first component renders again
+- Nothing, until the page is refreshed
+= Splitting a big context into small ones helps.
+@ Redux, Zustand & data fetching
+? B | What is a reducer in Redux?
++ A pure function that takes state and an action, and returns new state
+- A function that sends requests to the server and returns the data
+- An object that holds all of the components used in the application
+- A tool that makes the JavaScript files of the application smaller
+= The store calls it each time an action is dispatched.
+? I | Why can you write state.count++ in a Redux Toolkit slice?
++ Immer turns it into a safe, immutable update
+- Redux Toolkit allows real changes of the state
+- The state is copied to the server beforehand
+- The reducer runs in a separate browser thread
+= In plain Redux you must return a new object.
+? I | What is the difference between useSelector and useDispatch?
++ useSelector reads the store; useDispatch sends actions
+- useSelector sends actions; useDispatch reads the store
+- useSelector is for classes; useDispatch is for functions
+- useSelector makes the store; useDispatch deletes the store
+= For example dispatch(increment()).
+? I | What is TanStack Query mainly for?
++ Loading, caching and updating server data
+- Keeping the form values of a page
+- Changing the page without a reload
+- Writing SQL queries inside React
+= It also gives loading and error states and refetches old data.
+@ Rendering & reconciliation
+? I | What are the two phases of React's work?
++ Render (calculate) and commit (change the DOM)
+- Mount (add to the DOM) and sleep (wait for data)
+- Load (read the files) and paint (draw the colors)
+- Build (on the server) and run (in the browser)
+= The render phase must have no side effects, because React can repeat it.
+? I | What is automatic batching in React 18?
++ Several state updates lead to one render
+- Several components are loaded in one file
+- Several requests are sent as one request
+- Several errors are shown in one message
+= It also works inside promises and timers.
+@ Component patterns
+? I | What is a portal used for?
++ Rendering a child in another place in the DOM, like a modal
+- Moving the user from one page to another page of the website
+- Sending data from one browser tab to another browser tab
+- Loading a component that is stored on another web server
+= Events still bubble to the React parent.
+? I | What is the compound components pattern?
++ Parts like Tabs and Tabs.Panel that share state
+- Two components written in the same file
+- A component with more than ten props
+- A component that calls itself again
+= The parent usually shares its state with Context.
+@ Error monitoring & tracking
+? I | What is Sentry used for in a React app?
++ Collecting errors that happen for real users
+- Checking the types before the app is built
+- Testing the components before a release
+- Protecting the app from bad passwords
+= It shows the error, the browser and the steps before it.
+? I | Why upload source maps to an error tracker?
++ To see the original code in the error report
+- To make the website load faster for users
+- To hide the error from people using the app
+- To show the user's location on a map
+= Without them, the report shows only the minified code.
+? I | How do errors from React rendering reach a tracker?
++ Through an error boundary or the root error options
+- Through the CSS file of the component with the error
+- Through the key prop of the component that failed
+- Through the useState hook in the parent component
+= In React 19, createRoot has onCaughtError and onUncaughtError.
+@ Accessibility & security
+? I | How does React protect you from XSS?
++ It escapes values that you put in JSX
+- It blocks all scripts from other sites
+- It checks the user's password twice
+- It removes all links from the page
+= dangerouslySetInnerHTML turns this protection off, so clean the HTML first.
+? B | Which element is best for a clickable action?
++ <button>
+- <div onClick>
+- <span onClick>
+- <p onClick>
+= A button works with the keyboard and screen readers without extra code.
+? I | What should happen to the focus when a modal opens?
++ It moves into the modal and stays there
+- It stays on the page behind the modal
+- It moves to the top of the whole page
+- It is removed until the modal is closed
+= When the modal closes, the focus goes back to the button that opened it.
+@ Authentication, authorization & interceptors
+? I | What is a protected route?
++ A route that only logged-in users can open
+- A route that can't be changed in the code
+- A route that always works without a network
+- A route that is hidden from the sitemap
+= The server must still check every request, because frontend code can be changed.
+? I | What is an axios interceptor often used for?
++ Adding the login token to each request
+- Changing the design of an error page
+- Storing the response in a database
+- Choosing the fastest web server
+= It can also refresh the token after a 401 answer.
+? I | Why is an HttpOnly cookie safer for a token than localStorage?
++ JavaScript can't read it, so XSS can't steal it
+- It can be stored for a much longer time
+- It is never sent over the network
+- It can hold more data than localStorage
+= Cookies need protection against CSRF, for example with SameSite.
+@ React 18, React 19 & server
+? I | What does useOptimistic do?
++ Shows the expected result before the server answers
+- Makes the components render in the best order
+- Chooses the fastest server for each request
+- Hides errors so that the user does not see them
+= If the request fails, React shows the old value again.
+@ Routing & tooling
+? I | What does <Outlet /> do in React Router?
++ Shows the matching child route
+- Opens a link in a new browser tab
+- Sends the user out of the app
+- Closes the route that is open
+= The parent route can keep the same header and menu.
+? B | Which prefix do Vite variables need to reach the browser?
++ VITE_
+- REACT_APP_
+- PUBLIC_
+- NODE_
+= Read them with import.meta.env.VITE_NAME. Never put secrets there.
+? B | Why use <Link> and not <a> for a page inside the app?
++ It changes the page without a full reload
+- It makes the text of the link look better
+- It opens the page in another browser tab
+- It works only when the user is logged in
+= An <a> loads the whole app again, and the state is lost.
+@ Testing
+? I | Which query should you use to check that something is not there?
++ queryByText
+- getByText
+- findByText
+- getAllByText
+= getBy throws an error if nothing is found. queryBy returns null.
+? I | What is findBy used for in React Testing Library?
++ Waiting for an element that appears later
+- Finding an element by its CSS class
+- Finding all of the hidden elements
+- Counting the elements in a list
+= It returns a promise, so use await.
+? I | What does React Testing Library want you to test?
++ What the user sees and does
+- The names of state variables
+- How many hooks are used
+- The order of CSS classes
+= Then the tests still pass when you change only the code inside.
+@ Coding tasks
+? I | In a stopwatch, where should the interval id be kept?
++ In a ref
+- In the state
+- In the URL
+- In a prop
+= It is not displayed, so changing it should not cause a render.
+? I | How do you show page 3 with 10 items per page?
++ items.slice(20, 30)
+- items.slice(30, 40)
+- items.slice(3, 10)
+- items.splice(3, 10)
+= The start is (page - 1) * size, and the end is start + size.
+? I | How do you store data for undo and redo?
++ Three values: past, present and future
+- One value with the newest change only
+- A timer that saves the page each second
+- A copy of the DOM after each change
+= Undo moves the present to the future and takes the last item of the past.

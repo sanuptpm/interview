@@ -1,0 +1,490 @@
+## Angular
+@ Components & templates
+? I | What is the difference between the constructor and ngOnInit?
++ Inputs are ready in ngOnInit, but not in the constructor
+- Inputs are ready in the constructor, but not in ngOnInit
+- The constructor runs many times, and ngOnInit runs once
+- The constructor is for HTML, and ngOnInit is for CSS
+= Use the constructor or inject() for services, and ngOnInit for setup with inputs.
+@ Control flow & directives
+? I | What is the difference between attribute and structural directives?
++ Attribute ones change an element; structural ones add or remove it
+- Attribute ones add or remove an element; structural ones change it
+- Attribute ones work on text; structural ones only work on images
+- Attribute ones are built in; structural ones must be written by you
+= ngClass is an attribute directive, and *ngIf is a structural one.
+@ Component communication
+? B | How does a parent pass a value to a child?
++ <app-child [name]="userName" />
+- <app-child (name)="userName" />
+- <app-child #name="userName" />
+- <app-child *name="userName" />
+= The child reads it with input() or @Input().
+? I | How do two components without a parent-child link share data?
++ Through a shared service
+- Through an @Input property
+- Through a CSS variable
+- Through the @for block
+= The service can hold a signal or a BehaviorSubject.
+@ Services & dependency injection
+? I | What is an InjectionToken for?
++ Injecting values that are not classes, like settings
+- Checking the login token that came from the server
+- Counting how many services have been created so far
+- Making a service available on a different website
+= Classes are their own tokens, but a string or an object needs an InjectionToken.
+@ Signals
+? I | How do you add an item to an array inside a signal?
++ items.update(list => [...list, item])
+- items().push(item)
+- items.push(item)
+- items = [...items, item]
+= push() keeps the same array, so Angular does not see a change.
+@ HTTP
+? I | When does HttpClient send the GET request?
++ When someone subscribes to the Observable
+- When the http.get() line has been executed
+- When the component class has been imported
+- When the browser has nothing else to do
+= Without subscribe(), the async pipe or toSignal(), nothing is sent.
+? I | Which RxJS operator handles an HTTP error?
++ catchError
+- map
+- tap
+- filter
+= It can return a default value with of([]) or throw the error again.
+@ Authentication & authorization
+? I | Where is the login token usually added to requests in Angular?
++ In an HTTP interceptor
+- In each component's template
+- In the angular.json file
+- In the styles of the app
+= Then each component does not need to add it.
+? I | What should a role guard return when access is not allowed?
++ A UrlTree that redirects to another page
+- The password of the user who is logged in
+- An empty string with the name of the role
+- A new component with the same selector
+= Returning false only stops the navigation.
+? I | Is a route guard enough to protect private data?
++ No, the server must also check each request
+- Yes, because nobody can change a guard
+- Yes, if the guard is written in TypeScript
+- No, guards work only while developing the app
+= Frontend code can be changed or skipped by the user.
+@ Forms
+? I | What is the difference between setValue and patchValue?
++ setValue needs all fields; patchValue can set only some
+- setValue can set only some; patchValue needs all fields
+- setValue is for text; patchValue is only for numbers
+- setValue checks the form; patchValue clears the form
+= setValue throws an error if a field is missing.
+? I | What is a FormArray used for?
++ A list of controls that can grow, like phone numbers
+- A fixed group of controls with different names
+- A list of the error messages that a form can show
+- A way to send several forms to the server at once
+= Add one with push() and remove one with removeAt().
+@ State management
+? I | In NgRx, what changes the state?
++ A reducer, after an action is dispatched
+- A component, by changing the store directly
+- A selector, each time that it reads a value
+- An effect, by writing into the HTML template
+= Effects handle side work, such as HTTP calls.
+? I | What is a selector in NgRx?
++ A function that reads a part of the state
+- A CSS rule that is used for a component
+- The name of a component's HTML tag
+- A function that deletes old actions
+= Its result is saved until the needed state changes.
+? I | When is a service with signals enough, without NgRx?
++ In small or medium apps with simple shared state
+- In apps where many teams change the same state
+- When you need a full history of all the actions
+- When each state change must be replayed later
+= NgRx adds more code, but gives clear rules for big apps.
+@ Testing
+? I | What is TestBed?
++ A tool that creates an Angular test environment
+- A browser that is used only for running tests
+- A folder in which the test files are stored
+- A server that gives fake answers to the app
+= Use TestBed.createComponent() to test a component.
+? I | What does fixture.detectChanges() do in a test?
++ Updates the template with the newest data
+- Checks if the source code has been changed
+- Starts the test again from the beginning
+- Compares the page with an old screenshot
+= Without it, the HTML may still show old values.
+? I | How do you test a service that uses HttpClient?
++ With provideHttpClientTesting and HttpTestingController
+- With a real server that runs on the test computer
+- With a component that displays the data on a page
+- With a longer time limit for each one of the tests
+= You check the request and give a fake answer with flush().
+@ Advanced
+? I | What is the difference between AOT and JIT?
++ AOT compiles templates while building; JIT does it in the browser
+- AOT compiles in the browser; JIT does it while the app is built
+- AOT is for testing only; JIT is used only for production builds
+- AOT works with JavaScript; JIT works only with TypeScript code
+= AOT finds template errors early and makes the start faster.
+? I | How does Angular protect against XSS?
++ It cleans unsafe values before showing them
+- It blocks each script file on the page
+- It encrypts the HTML of the components
+- It allows only numbers in the templates
+= bypassSecurityTrustHtml() turns this off, so use it only for safe content.
+? I | What does a custom ErrorHandler do?
++ Handles uncaught errors in one place
+- Corrects wrong code automatically
+- Shows errors only while developing
+- Replaces try and catch everywhere
+= It is a good place to send errors to a tracker such as Sentry.
+@ Coding round
+? I | Which operators are the best for a search box?
++ debounceTime, distinctUntilChanged, switchMap
+- map, filter, mergeMap
+- take, first, concatMap
+- interval, delay, exhaustMap
+= Wait for a pause, skip the same text, and cancel the old request.
+? I | In a cart built with signals, how do you make the total price?
++ With computed() from the items signal
+- With a second signal that you set by hand
+- With an effect() that changes the HTML
+- With setInterval() that adds the prices
+= The total is always right, because it is calculated from the items.
+? B | What must a custom pipe class have?
++ A transform() method
+- A render() method
+- An ngOnInit() method
+- A subscribe() method
+= It also needs @Pipe with a name.
+
+## CSS
+@ Selectors
+? I | What does li:nth-child(odd) select?
++ The 1st, 3rd, 5th and so on
+- The 2nd, 4th, 6th and so on
+- Only the first list item
+- Only the last list item
+= Use even for the others, or 3n for each third one.
+@ Pseudo-classes & elements
+? B | What must ::before have to be visible?
++ The content property
+- A fixed width
+- The display property
+- A z-index
+= Even an empty text works: content: "".
+? I | What is the benefit of :focus-visible over :focus?
++ It shows the focus ring mainly for keyboard users
+- It works for elements that are hidden on the page
+- It keeps the focus when the user leaves the page
+- It gives the focus to an element automatically
+= So a mouse click on a button does not show the ring.
+@ Lists & tables
+? B | How do you remove the bullets from a list?
++ list-style: none
+- bullet: none
+- text-decoration: none
+- list-type: hidden
+= Most people also remove the padding of the list.
+? B | What does border-collapse: collapse do in a table?
++ Joins the borders of neighbouring cells
+- Hides the table when it has no rows
+- Removes all the borders of the table
+- Makes the columns as small as possible
+= Without it, there are two lines between the cells.
+? I | How do you color every second row of a table?
++ tr:nth-child(even) { background: #eee }
+- tr:second { background: #eee }
+- tr + tr { background: #eee }
+- tr::after { background: #eee }
+= These are called zebra rows, and they are easier to read.
+@ Variables & functions
+? I | What does calc(100% - 200px) do?
++ Takes 200px away from the full width of the parent
+- Sets the width to either 100% or 200px
+- Gives an error, because the units are different
+- Sets the width to exactly 100px
+= calc() can mix units, and it needs spaces around + and -.
+@ Flexbox
+? I | What does flex-wrap: wrap do?
++ Moves items to a new line if there is no space
+- Makes all the items equal in their height
+- Puts the items in the opposite direction
+- Adds the same space around every item
+= By default, items stay on one line and become smaller.
+@ Grid
+? B | What does 1fr mean in CSS Grid?
++ One part of the free space
+- One frame of an animation
+- Exactly one pixel of width
+- One row from the top
+= 1fr 2fr makes the second column twice as wide as the first.
+@ Backgrounds & shapes
+? B | What is the difference between background-size: cover and contain?
++ cover fills the box and may cut; contain shows the whole image
+- cover shows the whole image; contain fills the box and may cut
+- cover repeats the image; contain displays the image only once
+- cover is for photos; contain works only with SVG image files
+= object-fit has the same values for an <img>.
+? B | How do you make a square box into a circle?
++ border-radius: 50%
+- shape: circle
+- border: round
+- radius: 100px 0
+= The width and the height must be equal.
+? I | What is the difference between box-shadow and filter: drop-shadow()?
++ drop-shadow follows the real shape, like a transparent PNG
+- drop-shadow always makes a rectangle around the element
+- box-shadow works only on text, and drop-shadow on boxes
+- box-shadow needs JavaScript, and drop-shadow does not
+= box-shadow follows the box, including its rounded corners.
+@ Transforms & animation
+? I | What does animation-fill-mode: forwards do?
++ Keeps the last frame after the animation ends
+- Plays the animation again from the beginning
+- Starts the animation without any delay time
+- Plays the animation in the reverse direction
+= Without it, the element goes back to its normal style.
+@ Responsive design
+? I | What does mobile-first mean?
++ Basic styles for phones, then min-width queries for bigger screens
+- Basic styles for computers, then max-width queries for the phones
+- A separate website that is made only for people who use a phone
+- A design in which the phone number is shown at the top of a page
+= Phones then load simple styles, and bigger screens add more.
+@ Accessibility
+? I | What contrast does WCAG AA need for normal text?
++ 4.5 to 1
+- 2 to 1
+- 10 to 1
+- 1 to 1
+= Large text needs 3 to 1.
+? I | How do you hide text visually but keep it for screen readers?
++ With a small, clipped "sr-only" class
+- With display: none on the element
+- With visibility: hidden on the element
+- With the hidden attribute in the HTML
+= The other three also hide it from screen readers.
+? I | What is prefers-reduced-motion for?
++ Turning off animations for users who don't want them
+- Making all the animations of a page a bit faster
+- Stopping videos when the battery is almost empty
+- Checking how fast the user is scrolling the page
+= Movement can make some people feel sick.
+@ Architecture & performance
+? I | What does the BEM name card__title--large mean?
++ Block card, element title, modifier large
+- Block title, element card, modifier large
+- Three different classes on one element
+- A card that has a large number of titles
+= It keeps names clear and specificity low.
+? I | What is the difference between reflow and repaint?
++ Reflow calculates the layout again; repaint only draws again
+- Reflow only draws again; repaint calculates the layout again
+- Reflow happens on the server; repaint happens in the browser
+- Reflow is for images only; repaint is only for the text
+= Changing width causes a reflow, and changing color causes only a repaint.
+? I | What is the idea of utility-first CSS such as Tailwind?
++ Small classes with one job, used directly in the HTML
+- One big class for each page, written in a CSS file
+- Ready-made components that you can't change later
+- CSS that is written only inside of JavaScript
+= For example class="p-4 text-center".
+
+## Java
+@ Getting started with Java
+? B | What does the javac command do?
++ Compiles .java files into bytecode
+- Runs the bytecode on your computer
+- Installs the Java libraries
+- Creates a new Java project
+= The java command then runs the .class file.
+? B | Why is Java called platform independent?
++ The same bytecode runs on each system that has a JVM
+- The same JVM file is used on every operating system
+- The Java code is never compiled to any other form
+- The Java code can only run inside of a web browser
+= The JVM itself is different for each operating system.
+@ Control flow, methods & arrays
+? B | How many times does this do-while loop run?
+|java int n = 10;
+|java int runs = 0;
+|java do { runs++; n++; } while (n < 5);
+|java System.out.println(runs);
++ 1
+- 0
+- 5
+- 10
+= The condition is checked at the end, so the body runs at least once.
+? I | What does this pass-by-value code print?
+|java class T { static void change(int x) { x = 99; } }
+|java int a = 5;
+|java T.change(a);
+|java System.out.println(a);
++ 5
+- 99
+- 0
+- Compile error
+= The method gets a copy of the value.
+@ Strings
+? I | Why use StringBuilder in a loop?
++ It changes one object and does not make a new String each time
+- It makes the text read-only, so no other thread can change it
+- It checks the spelling of each word that is added to the text
+- It is the only class that can join a number and a piece of text
+= String is immutable, so + in a loop makes many objects.
+@ Collections
+? I | What happens here when a list is changed in a for-each loop?
+|java List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4));
+|java try { for (Integer n : list) if (n == 2) list.remove(n); System.out.println(list); }
+|java catch (Exception e) { System.out.println(e.getClass().getSimpleName()); }
++ ConcurrentModificationException
+- [1, 3, 4]
+- IndexOutOfBoundsException
+- [1, 2, 3, 4]
+= Use list.removeIf(n -> n == 2).
+@ Generics & enums
+? I | What is the main benefit of generics in Java?
++ Type errors are found while compiling
+- The program uses less memory
+- The methods run in parallel
+- The lists become sorted
+= With List<String>, you can't add a number by mistake.
+? A | What does List<? extends Number> allow?
++ Reading items as Number, but not adding a Number
+- Adding each type of Number, but not reading it
+- Adding and reading only values of type Integer
+- Only lists that were created as List<Number>
+= Remember PECS: producer extends, consumer super.
+? B | What does this enum code print?
+|java enum Day { MON, TUE, WED }
+|java System.out.println(Day.TUE.ordinal() + " " + Day.valueOf("WED"));
++ 1 WED
+- 2 WED
+- 1 2
+- TUE WED
+= ordinal() is the position and starts from 0.
+@ Memory & JVM
+? I | When can the garbage collector remove an object?
++ When no running code can reach it any more
+- When the method that made it has finished
+- When it is more than one minute old
+- When you call the delete keyword on it
+= Java has no delete keyword, and System.gc() is only a request.
+? A | What is a common cause of memory leaks in Java?
++ A static list that keeps growing
+- A local variable inside a method
+- A String that is never changed
+- A class without a constructor
+= The objects are still reachable, so they can't be removed.
+@ Multithreading
+? I | What is the benefit of an ExecutorService?
++ It reuses a pool of threads
+- It makes each task run two times
+- It runs all tasks in one thread
+- It removes the need for locks
+= Creating a new thread for every task is expensive.
+@ Coding problems
+? B | Which line reverses a String in Java?
+|java String s = "abc";
+|java System.out.println(new StringBuilder(s).reverse());
++ cba
+- abc
+- bca
+- acb
+= String itself has no reverse() method.
+? I | Which class counts characters and keeps their first order?
++ LinkedHashMap
+- HashMap
+- TreeMap
+- HashSet
+= HashMap has no fixed order, and TreeMap sorts by key.
+? I | Up to which number must you test to see if n is prime?
++ The square root of n
+- n divided by 10
+- n - 1, in every case
+- 2 times n
+= A bigger factor always has a smaller partner.
+
+## Spring Boot
+@ Configuration & profiles
+? I | Which setting wins if all of them set the port?
++ The command-line argument --server.port
+- The SERVER_PORT environment variable
+- application.properties in the jar
+- The default value of Spring Boot
+= Next come environment variables, and then the properties files.
+? I | What does @ConfigurationProperties(prefix = "mail") do?
++ Binds all mail.* settings to one class
+- Sends an email when the app is started
+- Creates a new file called mail.properties
+- Hides the mail settings from the log
+= It is better than many separate @Value fields.
+@ Spring Security
+? I | What happens after you add only the security starter?
++ Every URL needs a login
+- Nothing, until you add rules
+- Only POST requests are blocked
+- Every URL is open to everyone
+= Spring Boot prints a generated password in the log.
+? I | When is it fine to disable CSRF protection?
++ When the API uses Bearer tokens and no cookies
+- When the website uses a login form and sessions
+- When the application is used by many people
+- When the passwords are stored with BCrypt
+= CSRF attacks use cookies that the browser sends automatically.
+@ Testing
+? I | What does @MockitoBean do in a Spring test?
++ Replaces a bean with a mock in the context
+- Creates a second copy of the real bean
+- Runs the test without any Spring context
+- Deletes the bean after each of the tests
+= It replaced @MockBean in newer versions.
+? I | What is MockMvc used for?
++ Testing controllers without a real server
+- Testing the speed of the database
+- Testing the design of a web page
+- Testing the app in several browsers
+= For example mvc.perform(get("/users/1")).andExpect(status().isOk()).
+@ Production features & advanced topics
+? I | What does @Cacheable do on a method?
++ Returns the saved result for the same arguments
+- Runs the method again each time it is called
+- Saves the method's code in the browser
+- Deletes the old results every minute
+= It needs @EnableCaching. @CacheEvict removes a saved result.
+? I | What is AOP used for in Spring?
++ Shared code, such as logging, in one place
+- Creating the tables in the database
+- Converting Java objects into JSON
+- Choosing the port of the web server
+= @Transactional also works in this way.
+? I | What is needed for @Scheduled to work?
++ @EnableScheduling on a configuration class
+- A separate server that starts the method
+- A main method in the same class
+- A controller that calls the method
+= Each running copy of the app runs the job, so several copies need a lock.
+@ Coding tasks
+? I | Which status should DELETE return when there is no body?
++ 204 No Content
+- 201 Created
+- 302 Found
+- 500 Internal Server Error
+= Return 404 if the item does not exist.
+? I | In a layered API, where does the business logic belong?
++ In the service
+- In the controller
+- In the repository
+- In the entity's table
+= The controller handles HTTP, and the repository handles the database.
+? I | Why use ConcurrentHashMap for an in-memory store in a controller?
++ Many requests can use it at the same time
+- It saves the data to the disk by itself
+- It keeps the items sorted by their key
+- It limits the number of items to 100
+= A controller is a singleton, so all requests share its fields.

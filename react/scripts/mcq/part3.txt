@@ -1,0 +1,635 @@
+## Database
+@ Aggregation & grouping
+? B | Which SQL clause filters groups after GROUP BY?
++ HAVING
+- WHERE
+- ORDER BY
+- LIMIT
+= WHERE filters rows before they are grouped.
+@ Joins
+? B | Which join returns all rows from the left table?
++ LEFT JOIN
+- INNER JOIN
+- RIGHT JOIN
+- CROSS JOIN
+= Rows without a match get NULL in the columns of the right table.
+@ Aggregation & grouping
+? I | What does this COUNT query return?
+|sql SELECT COUNT(*), COUNT(city)
+|sql FROM (SELECT 'Kochi' AS city UNION ALL SELECT NULL)
++ 2 1
+- 2 2
+- 1 1
+- 1 2
+= COUNT(*) counts all rows. COUNT(column) skips NULL values.
+@ Keys & constraints
+? B | What is a primary key?
++ A unique, non-null value that identifies each row
+- The first column in a table, whatever its values are
+- A password that is needed for opening the table
+- A column that links to a row in another table
+= A column that links to another table is a foreign key.
+@ Indexes & performance
+? I | What is the main cost of adding an index?
++ Slower writes and more disk space
+- Slower reads on the indexed column
+- Duplicate rows inside of the table
+- Losing the order of the table's rows
+= Each INSERT, UPDATE and DELETE must also update the index.
+@ Transactions & concurrency
+? I | What does the A in ACID stand for?
++ Atomicity: all steps succeed or none do
+- Availability: the database is always online
+- Accuracy: every value is checked for errors
+- Access: only some users can read the data
+= The others are Consistency, Isolation and Durability.
+@ Subqueries & set operations
+? I | What is the difference between UNION and UNION ALL?
++ UNION removes duplicates; UNION ALL keeps them
+- UNION keeps duplicates; UNION ALL removes them
+- UNION joins columns; UNION ALL joins the rows
+- UNION is for two tables; UNION ALL is for more
+= UNION ALL is faster, because it does not look for duplicates.
+@ Filtering & functions
+? B | How do you find rows where email has no value?
++ WHERE email IS NULL
+- WHERE email = NULL
+- WHERE email == NULL
+- WHERE email = ''
+= Comparing anything with NULL gives unknown, so = NULL never matches.
+@ Indexes & performance
+? I | How do you prevent SQL injection?
++ Use parameterized queries
+- Use longer table names
+- Hide the SQL error messages
+- Use POST instead of GET
+= The values are sent separately from the SQL, so they are never run as code.
+@ Design & normalization
+? I | What is the goal of normalization?
++ To reduce repeated data by splitting it into tables
+- To make each of the queries use only a single table
+- To change all of the text values to lower case letters
+- To copy the data to several servers as a backup
+= It avoids update errors. Denormalization adds copies again to make reading faster.
+@ CRUD & querying
+? I | What is the difference between DELETE and TRUNCATE?
++ DELETE can remove chosen rows; TRUNCATE removes all rows
+- DELETE removes all rows; TRUNCATE can remove chosen rows
+- DELETE removes the table itself; TRUNCATE keeps the table
+- DELETE is only for one row; TRUNCATE is only for two or more
+= DROP removes the table itself.
+@ Window functions & CTEs
+? I | What do these two ranking functions return for tied scores?
+|sql SELECT RANK() OVER (ORDER BY s DESC), DENSE_RANK() OVER (ORDER BY s DESC)
+|sql FROM (SELECT 90 AS s UNION ALL SELECT 90 UNION ALL SELECT 80)
++ 1 1, 1 1, 3 2
+- 1 1, 1 1, 2 3
+- 1 1, 2 2, 3 3
+- 1 1, 1 1, 2 2
+= After a tie RANK leaves a gap and DENSE_RANK does not.
+@ Database basics
+? I | When is a NoSQL database like MongoDB a good choice?
++ When the data has a flexible shape and few joins
+- When many tables must be joined in every query
+- When the data must follow one strict structure
+- When there is only a very small amount of data
+= For strict structure and many relations a SQL database is usually better.
+@ Indexes & performance
+? A | For an index on (city, age), which filter can't use it well?
++ WHERE age = 30
+- WHERE city = 'Pune'
+- WHERE city = 'Pune' AND age = 30
+- WHERE city = 'Pune' AND age > 30
+= A combined index works from the left column, so the query needs city.
+@ Transactions & concurrency
+? A | What is a deadlock in a database?
++ Two transactions wait for each other's locks
+- A query that runs slowly because of a big table
+- A table that has been locked by an administrator
+- A connection that was closed by a network error
+= The database stops one of them. Locking rows in the same order helps to avoid it.
+
+## Git
+@ Remotes
+? B | What is the difference between git fetch and git pull?
++ fetch only downloads; pull downloads and merges
+- fetch downloads and merges; pull only downloads
+- fetch is for branches; pull is only for the tags
+- fetch sends commits; pull receives the commits
+= git pull is git fetch followed by a merge or a rebase.
+@ Branches
+? B | Which command creates a new branch and switches to it?
++ git switch -c feature
+- git branch feature
+- git checkout feature
+- git merge feature
+= git checkout -b feature is the older way. git branch only creates the branch.
+@ Staging & committing
+? B | What does git add do?
++ Puts changes in the staging area for the next commit
+- Saves the changes permanently in the Git history
+- Uploads the changes to the GitHub repository
+- Creates a new empty file inside of the project
+= git commit then saves what is staged.
+@ Merging & rebasing
+? I | What is the difference between merge and rebase?
++ merge keeps both histories; rebase rewrites commits on a new base
+- merge rewrites commits on a new base; rebase keeps both histories
+- merge works on remote branches; rebase only works on local files
+- merge deletes the old branch; rebase always creates a new branch
+= Don't rebase commits that other people already use.
+@ Undoing changes
+? I | Which command safely undoes a commit that is already pushed?
++ git revert
+- git reset --hard
+- git commit --amend
+- git stash
+= revert adds a new commit that undoes the change, so the shared history stays the same.
+? I | What does git reset --soft HEAD~1 do?
++ Removes the last commit and keeps its changes staged
+- Removes the last commit and deletes all its changes
+- Creates a copy of the last commit on a new branch
+- Removes the last commit from the GitHub repository
+= --hard would delete the changes too.
+@ Stash, tags & cherry-pick
+? B | What does git stash do?
++ Saves unfinished changes for later and cleans the folder
+- Deletes all of the unfinished changes in the project
+- Uploads the unfinished changes to a private branch
+- Combines the unfinished changes with the last commit
+= git stash pop brings them back.
+@ Staging & committing
+? B | What is the .gitignore file for?
++ Listing files that Git should not track
+- Listing users who cannot push any code
+- Listing branches that should be deleted
+- Listing commits that should be hidden
+= It does not affect files that are already tracked. For those use git rm --cached.
+@ Stash, tags & cherry-pick
+? I | What does git cherry-pick do?
++ Copies one chosen commit to the current branch
+- Deletes one chosen commit from all the branches
+- Merges only the newest files of another branch
+- Shows who changed each of the lines in a file
+= It is useful for moving one fix to a release branch.
+@ Merging & rebasing
+? I | When does a merge conflict happen?
++ When two branches change the same lines differently
+- When two branches have a different number of commits
+- When two people clone the repository at the same time
+- When a branch has not been pushed for a long time
+= Edit the file, remove the markers, then run git add and git commit.
+@ History & inspection
+? B | Which command shows who last changed each line of a file?
++ git blame
+- git log
+- git diff
+- git status
+= git log shows the commits, and git diff shows the changes.
+@ Git basics
+? I | What is HEAD in Git?
++ A pointer to the commit you are on now
+- The first commit made in the repository
+- The newest commit on the remote server
+- The person who owns the repository
+= Normally HEAD points to a branch. If it points to a commit, it is a detached HEAD.
+@ Undoing changes
+? A | How do you find lost commits after a wrong reset?
++ git reflog
+- git remote -v
+- git clean -f
+- git log --all
+= reflog lists every place HEAD has been, so you can go back to the commit.
+@ Workflows & collaboration
+? A | Which command finds the commit that added a bug with a binary search?
++ git bisect
+- git blame
+- git show
+- git grep
+= You mark commits as good or bad, and Git halves the range each time.
+? I | What is a pull request?
++ A request to review and merge a branch
+- A command to download the newest code
+- A request for access to a repository
+- A copy of a repository in your account
+= It is a feature of GitHub and similar sites, not of Git itself. A copy in your account is a fork.
+
+## Docker
+@ Docker basics
+? B | What is the difference between an image and a container?
++ An image is a template; a container is a running copy of it
+- An image is a running program; a container is its template
+- An image stores the data; a container stores only the code
+- An image is for Linux; a container works on every system
+= You can start many containers from one image.
+@ Dockerfile
+? B | Which file describes how to build a Docker image?
++ Dockerfile
+- compose.yaml
+- .dockerignore
+- package.json
+= compose.yaml describes how to run one or more containers.
+@ Networking
+? B | What does -p 8080:80 mean in docker run?
++ Port 8080 on the host goes to port 80 in the container
+- Port 80 on the host goes to port 8080 in the container
+- The container may use all the ports from 80 up to 8080
+- The container gets 8080 MB of memory and 80% of a CPU
+= The order is host:container.
+@ Dockerfile
+? I | What is the difference between CMD and ENTRYPOINT?
++ CMD is easily replaced at docker run; ENTRYPOINT stays fixed
+- CMD stays fixed; ENTRYPOINT is easily replaced at docker run
+- CMD runs while building; ENTRYPOINT runs when it is started
+- CMD is used for Linux; ENTRYPOINT is used only for Windows
+= They are often used together: ENTRYPOINT is the program, and CMD is its default arguments.
+@ Builds & image size
+? I | Why copy package.json before the rest of the code?
+|dockerfile COPY package*.json ./
+|dockerfile RUN npm ci
+|dockerfile COPY . .
++ So the npm ci layer is cached when only the code changes
+- So that npm can find the code while it is installing
+- So the image will not contain the package.json file
+- So both COPY commands can run at the same time
+= Docker reuses a layer if nothing before it has changed.
+@ Volumes & data
+? I | What is a Docker volume used for?
++ Keeping data after the container is removed
+- Making the final image as small as possible
+- Setting how loud the container's logs are
+- Connecting two containers over a network
+= Databases need a volume, because data inside a container is lost when it is deleted.
+@ Builds & image size
+? I | What is the benefit of a multi-stage build?
++ A smaller final image without the build tools
+- Several containers running from a single image
+- Building the image on many servers at once
+- An image that updates itself when code changes
+= The last stage copies only the finished files from the earlier stage.
+@ Docker Compose
+? I | In Docker Compose, how does the api service reach the db service?
++ By its service name, db
+- By localhost, always
+- By the container's ID
+- By the image's name
+= Compose creates a network where the service names work as host names.
+@ Images & containers
+? B | Which command shows the running containers?
++ docker ps
+- docker images
+- docker logs
+- docker run
+= docker ps -a also shows the stopped ones.
+? B | How do you open a shell inside a running container?
++ docker exec -it app sh
+- docker run -it app sh
+- docker open app sh
+- docker attach app sh
+= docker run would start a new container.
+@ Docker basics
+? B | How is a container different from a virtual machine?
++ It shares the host's kernel, so it is lighter
+- It has its own full operating system inside it
+- It always needs more memory than a VM does
+- It can run only one time and is then deleted
+= A virtual machine includes a complete operating system, so it starts more slowly.
+@ Dockerfile
+? I | What is .dockerignore for?
++ Keeping files like node_modules out of the build
+- Hiding some containers from the docker ps list
+- Ignoring the errors that happen during a build
+- Stopping some users from using the built image
+= It makes builds faster and keeps secrets such as .env out of the image.
+@ Images & containers
+? I | What does this command do?
+|bash docker run -d --name web nginx
++ Starts nginx in the background with the name web
+- Downloads nginx but does not start a container
+- Starts nginx and deletes it again when it stops
+- Builds an image named web from an nginx folder
+= -d means detached. --rm would delete the container when it stops.
+@ Security
+? A | Why should a container not run as root?
++ An attacker who gets in would have more power
+- Root can't open any network ports in Docker
+- The container starts much more slowly as root
+- Docker does not allow an image to use root
+= Add a USER line in the Dockerfile to use a normal user.
+@ Configuration & runtime
+? A | What does HEALTHCHECK do in a Dockerfile?
++ Runs a command regularly to see if the app works
+- Scans the image for known security problems
+- Restarts the container whenever it is unhealthy
+- Checks the Dockerfile for mistakes in building
+= It only sets the status. Restarting is done by another tool, such as Swarm.
+
+## AWS
+@ Storage (S3, EBS, EFS)
+? B | Which AWS service stores files as objects?
++ S3
+- EC2
+- RDS
+- Lambda
+= S3 is used for images, backups and static websites.
+@ Compute (EC2)
+? B | What is Amazon EC2?
++ Virtual servers that you can rent
+- A managed SQL database service
+- A service for sending emails
+- A network for caching files
+= You choose the size and the system, and you manage the server yourself.
+@ IAM & security
+? B | What does IAM control?
++ Who can do what in your AWS account
+- How much money your account can spend
+- Which region your servers are placed in
+- How many servers can be run at one time
+= It uses users, groups, roles and policies. Give only the access that is needed.
+@ Serverless & APIs
+? I | What is the maximum time one normal Lambda function call can run?
++ 15 minutes
+- 5 minutes
+- 30 seconds
+- 1 hour
+= For longer jobs use ECS, Batch or Step Functions.
+@ IAM & security
+? I | How should an EC2 server get access to S3?
++ With an IAM role attached to the instance
+- With access keys written in the source code
+- With the root user's password in a file
+- With a public bucket that anyone can read
+= A role gives temporary keys that change automatically.
+@ Networking (VPC, DNS, CDN)
+? I | What is the difference between a security group and a network ACL?
++ A security group is for an instance; an ACL is for a whole subnet
+- A security group is for a whole subnet; an ACL is for an instance
+- A security group only blocks traffic; an ACL only allows traffic
+- A security group is for databases; an ACL is only for web servers
+= A security group is also stateful: the answer to an allowed request is allowed automatically.
+? I | What makes a subnet public?
++ A route to an internet gateway
+- A name that starts with "public"
+- A security group without rules
+- A NAT gateway in another region
+= A private subnet can use a NAT gateway for outgoing connections only.
+? B | Which service is a CDN in AWS?
++ CloudFront
+- CloudWatch
+- CloudTrail
+- CloudFormation
+= It caches content close to the users. CloudWatch is for logs and metrics.
+@ Messaging & streaming
+? I | What is the difference between SQS and SNS?
++ SQS is a queue that is read; SNS pushes to many subscribers
+- SQS pushes to many subscribers; SNS is a queue that is read
+- SQS is only for emails; SNS is only for phone text messages
+- SQS keeps messages forever; SNS keeps them for one week only
+= They are often used together: one SNS topic sends to several SQS queues.
+@ Load balancing & scaling
+? I | What does an Auto Scaling group do?
++ Adds or removes EC2 instances as needed
+- Makes one instance bigger when it is busy
+- Copies files to several regions each day
+- Lowers the price of every running instance
+= It also replaces instances that are not healthy.
+@ Databases & caching
+? I | What is RDS Multi-AZ mainly for?
++ High availability with automatic failover
+- Faster reads by using several read copies
+- Lower cost, because the storage is shared
+- Keeping each customer in its own database
+= Read replicas are for faster reads.
+? B | Which AWS database is a managed NoSQL service?
++ DynamoDB
+- Aurora
+- RDS
+- Redshift
+= Aurora and RDS are SQL databases, and Redshift is a data warehouse.
+@ Storage (S3, EBS, EFS)
+? I | How do you give a user temporary access to one private S3 file?
++ With a presigned URL
+- By making the bucket public
+- By sending the access keys
+- With a bigger bucket size
+= The URL has a signature and an expiry time.
+@ Serverless & APIs
+? A | What is a Lambda cold start?
++ Extra delay while a new environment is being prepared
+- An error that appears when a function has not been used
+- A function that runs on a server in a cold data center
+- The first version of a function, before it was updated
+= Provisioned concurrency keeps some environments ready.
+@ Monitoring & logging
+? I | Which service records the API calls made in an AWS account?
++ CloudTrail
+- CloudWatch
+- CloudFront
+- Config
+= It shows who did what and when. Config records how resources are set up over time.
+
+## AI/ML
+@ ML fundamentals
+? B | What is the difference between supervised and unsupervised learning?
++ Supervised uses labelled data; unsupervised does not
+- Supervised does not use labels; unsupervised needs them
+- Supervised needs a person to watch it while training
+- Supervised works for images; unsupervised for text
+= Predicting a price is supervised. Grouping customers is unsupervised.
+? B | What is overfitting?
++ Good results on training data but poor results on new data
+- Poor results on the training data and also on the new data
+- A model that needs too much time for each prediction
+- A data set that has too many rows to fit in memory
+= More data, regularization or a simpler model can help.
+? B | Which of these is a classification problem?
++ Deciding if an email is spam
+- Predicting a house price
+- Forecasting the temperature
+- Grouping similar customers
+= Classification predicts a category, and regression predicts a number.
+@ Evaluation metrics
+? I | Which metric matters most when missing a sick patient is very bad?
++ Recall
+- Precision
+- Accuracy
+- R squared
+= Recall is the share of real positives that the model finds.
+? I | Why is accuracy misleading on data with 99% negatives?
++ Always predicting negative already gives 99%
+- Accuracy can only be used for regression models
+- Accuracy is always below 50% on this type of data
+- Accuracy does not use the data of the test set
+= Use precision, recall, F1 or the PR curve.
+@ Data preparation
+? I | What is data leakage?
++ Training uses information that is not available in real use
+- Private data is stolen from the database by an attacker
+- Some of the rows are lost when the data is being loaded
+- The model forgets old data while it learns from new data
+= An example is scaling the data before splitting it into train and test sets.
+@ Validation & tuning
+? I | What is k-fold cross-validation?
++ Training k times, each time testing on a different part
+- Training one model for k epochs on all the data
+- Splitting the features into k groups and using the best
+- Training k different algorithms on the same test set
+= The average score is more reliable than a single split.
+@ Supervised algorithms
+? I | What does L1 regularization (Lasso) do that L2 does not?
++ It can make some weights exactly zero
+- It makes all the weights much larger
+- It removes rows that are not normal
+- It makes the training need no data
+= So L1 also works as feature selection.
+@ Ensembles
+? I | How does a random forest make a prediction?
++ It combines the votes of many different trees
+- It uses only the single best tree that it found
+- It trains each tree on the last tree's mistakes
+- It measures the distance to the nearest points
+= Training each tree on the mistakes of the last ones is boosting, as in XGBoost.
+@ Supervised algorithms
+? I | What happens if the learning rate is too high?
++ The loss may jump around or grow
+- The training always becomes slower
+- The model always finds the best result
+- The weights stop changing completely
+= Too low makes training slow.
+@ Deep learning
+? I | Why is an activation function such as ReLU needed?
++ Without it, many layers act like one linear layer
+- Without it, the network can't read any images
+- It makes the data set smaller before the training
+- It chooses the number of layers in the network
+= Non-linear functions let the network learn complex patterns.
+@ Data preparation
+? I | What is the job of the validation set?
++ Choosing settings and comparing models
+- Giving the final score after everything
+- Training the weights of the model
+- Replacing the missing training data
+= The test set is used only once at the end.
+@ Unsupervised learning
+? B | What does K-means do?
++ Groups data into k clusters
+- Predicts one of k labels
+- Reduces the data to k rows
+- Finds the k nearest points
+= KNN, which uses the k nearest points, is a different, supervised algorithm.
+@ NLP & embeddings
+? I | What is the key idea of the Transformer?
++ Attention: each token can look at the other tokens
+- Convolution: a small filter moves over the image
+- Recursion: the words are read one after the other
+- Clustering: similar words are put in one group
+= It can process the tokens in parallel, and it is the base of modern LLMs.
+@ ML fundamentals
+? A | What is the bias-variance tradeoff about?
++ Too simple models underfit; too complex models overfit
+- Fast models are always wrong; slow models are always right
+- Small data sets have bias; large data sets have variance
+- Training data has bias; the test data has the variance
+= High bias means underfitting, and high variance means overfitting.
+
+## GenAI & RAG
+@ RAG & retrieval concepts
+? B | What does RAG stand for?
++ Retrieval-Augmented Generation
+- Rapid Answer Generation
+- Random Access Generation
+- Reinforced Agent Generation
+= The system finds relevant text first and then gives it to the LLM to answer from.
+@ GenAI, LLMs & evaluation
+? B | What is a token for an LLM?
++ A piece of text, often a part of a word
+- Always exactly one complete word
+- A password used for calling the API
+- One question together with its answer
+= Price and context limits are counted in tokens.
+@ RAG & retrieval concepts
+? B | What is an embedding?
++ A list of numbers that represents meaning
+- A short summary of a very long document
+- An image that is placed inside the text
+- A prompt that is hidden from the user
+= Texts with a similar meaning have vectors that are close to each other.
+? B | What is a hallucination in an LLM?
++ A confident answer that is not true
+- An answer that takes too much time
+- An answer in the wrong language
+- An error message from the server
+= RAG, clear instructions and asking for sources reduce it, but do not remove it.
+@ GenAI, LLMs & evaluation
+? I | What does a lower temperature do?
++ Makes the output more predictable
+- Makes the model answer much faster
+- Makes the answers much longer
+- Makes the API calls cheaper
+= Use low values for facts and code, and higher ones for creative text.
+@ Interview questions
+? I | Why are documents split into chunks in RAG?
++ To find and send only the relevant parts
+- To hide private parts from the LLM
+- To translate each part on its own
+- To store them without a database
+= Chunks that are too big add noise, and chunks that are too small lose context.
+? I | Why do chunks often overlap?
++ So a sentence at the edge keeps its context
+- So that the database uses less disk space
+- So every chunk has the same vector as the last
+- So the LLM can skip every second chunk
+= A typical overlap is about 10 to 20 percent.
+@ RAG & retrieval concepts
+? I | Which measure is commonly used to compare embeddings?
++ Cosine similarity
+- Word count
+- Edit distance
+- File size
+= It compares the direction of two vectors.
+? I | What does a reranker do in a RAG pipeline?
++ Sorts the found chunks again by how relevant they are
+- Changes the order of the words in the user's question
+- Chooses which LLM should be used for each question
+- Removes old documents from the database each night
+= It is slower but more exact, so it is used only on the best results of the first search.
+? I | What is hybrid search?
++ Vector search combined with keyword search
+- Searching in two languages at one time
+- Searching with two different LLMs together
+- Searching both images and video files
+= Keyword search helps with exact names, codes and ids.
+@ GenAI, LLMs & evaluation
+? I | When is fine-tuning better than RAG?
++ To teach a style or format, not changing facts
+- To answer from documents that change each day
+- To show the source of each of the answers
+- To add one new document to the knowledge
+= For facts that change, RAG is easier to update.
+@ Interview questions
+? I | What happens in tool calling (function calling)?
++ The model asks for a function, and your code runs it
+- The model runs the function itself on its own server
+- The user must pick a function from a list each time
+- The function writes the next prompt for the user
+= Your code sends the result back, and the model uses it in the answer.
+? I | What is prompt injection?
++ Text that tricks the model into ignoring its rules
+- Adding more examples to a prompt to improve it
+- Loading a prompt from a file when the app starts
+- Sending the same prompt to many models at once
+= It can also hide in a web page or a document, so treat such text as untrusted.
+@ Other questions
+? I | What is MCP (Model Context Protocol)?
++ An open standard for connecting AI apps to tools and data
+- A method for making a model smaller so it fits on a phone
+- A file format for saving the weights of a trained model
+- A company rule about which models the workers may use
+= One MCP server can be used by many different AI applications.
+@ GenAI, LLMs & evaluation
+? A | What does the faithfulness metric check in RAG?
++ If the answer is supported by the retrieved text
+- If the answer has the same length as the question
+- If the user was happy with the given answer
+- If the search found all of the useful chunks
+= Finding all the useful chunks is measured by context recall.

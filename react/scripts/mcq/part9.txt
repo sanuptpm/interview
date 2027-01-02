@@ -1,0 +1,615 @@
+## Python
+@ Python basics
+? B | What is the difference between type() and isinstance() here?
+|python print(type(True) == int, isinstance(True, int))
++ False True
+- True True
+- False False
+- True False
+= bool is a subclass of int, and isinstance() also accepts subclasses.
+@ Operators & truthiness
+? I | What does and / or return here?
+|python print(0 or "a", 1 and "b")
++ a b
+- True True
+- 0 1
+- a 1
+= They return one of the values, not always True or False.
+@ Data types & mutability
+? B | Which of these can be a dictionary key?
++ (1, 2)
+- [1, 2]
+- {1, 2}
+- {"a": 1}
+= A key must be hashable, and lists, sets and dicts are not.
+@ Strings
+? B | What does join print?
+|python print("-".join(["a", "b", "c"]))
++ a-b-c
+- -a-b-c
+- abc
+- ['a-b-c']
+= The text before the dot is put between the items.
+? I | What is the difference between find() and index() for missing text?
++ find() returns -1; index() raises ValueError
+- find() raises ValueError; index() returns -1
+- find() returns None; index() returns 0
+- find() returns False; index() returns -1
+= Use "in" if you only want to know whether the text is there.
+@ Sets & dicts
+? I | What does this set operation print?
+|python print({1, 2, 3} & {2, 3, 4})
++ {2, 3}
+- {1, 2, 3, 4}
+- {1, 4}
+- {1}
+= & is the intersection, | is the union, and - is the difference.
+@ Control flow
+? I | When does the else of a for loop run?
+|python for n in [1, 2, 3]:
+|python     if n == 5:
+|python         break
+|python else:
+|python     print("not found")
++ not found
+- 1 2 3
+- None
+- 5
+= It runs only if the loop was not stopped by break.
+? I | What does this match statement print?
+|python point = (0, 5)
+|python match point:
+|python     case (0, 0): print("origin")
+|python     case (0, y): print("y", y)
+|python     case _: print("other")
++ y 5
+- origin
+- other
+- y 0
+= The pattern (0, y) matches, and y gets the value 5.
+@ Comprehensions & functional tools
+? B | What does zip print?
+|python print(list(zip([1, 2, 3], ["a", "b"])))
++ [(1, 'a'), (2, 'b')]
+- [(1, 'a'), (2, 'b'), (3, None)]
+- [1, 'a', 2, 'b']
+- [(1, 2, 3), ('a', 'b')]
+= zip() stops at the shortest list.
+@ Errors & files
+? I | What does "raise ValueError() from err" do?
++ Keeps the original error as the cause
+- Hides the original error from the log
+- Ignores the error and continues
+- Runs the failed code one more time
+= It makes debugging easier, because both errors are shown.
+@ Modules & standard library
+? I | What does Counter print here?
+|python from collections import Counter
+|python print(Counter("banana").most_common(1))
++ [('a', 3)]
+- [('b', 1)]
+- {'a': 3}
+- ('n', 2)
+= most_common(1) returns a list with the most frequent item.
+? I | What does defaultdict(list) do for a missing key?
++ Creates an empty list for it
+- Raises a KeyError
+- Returns None
+- Deletes the key
+= It is useful for grouping: groups[key].append(item).
+? I | What does functools.lru_cache do?
++ Saves results of earlier calls
+- Limits the time of a function
+- Runs a function in a thread
+- Deletes the unused variables
+= It can make a recursive Fibonacci function very fast.
+@ Decorators, generators & iterators
+? I | What does next() do at the end of an iterator?
+|python it = iter([1])
+|python next(it)
+|python print(next(it, "done"))
++ done
+- 1
+- None
+- StopIteration
+= Without a default value, it raises StopIteration.
+@ Concurrency & async
+? I | What does asyncio.gather() do?
++ Runs several coroutines together and returns all results
+- Runs several coroutines one after another in a fixed order
+- Starts one coroutine in a completely separate process
+- Returns only the result of the coroutine that is first
+= The results are in the order of the arguments.
+@ Typing & memory
+? B | Does Python check type hints when the program runs?
++ No, tools such as mypy check them
+- Yes, and it raises a TypeError
+- Yes, but only inside of classes
+- No, type hints are only for numbers
+= Some libraries, such as Pydantic, use them at runtime.
+? I | How does CPython mainly free memory?
++ Reference counting, plus a collector for cycles
+- You have to call free() for each of the objects
+- It frees everything only when the program ends
+- It deletes every object after a few seconds
+= An object is removed when its reference count becomes 0.
+? I | What is typing.Protocol for?
++ Describing what methods an object must have
+- Choosing between HTTP and HTTPS
+- Limiting the values of a number
+- Making a class that can't be changed
+= It is duck typing with type checks: no inheritance is needed.
+@ Unit testing
+? B | How does pytest find a test function?
++ Its name starts with test_
+- It has the @test decorator
+- It is in a class called Test only
+- It is listed in a settings file
+= The file name should be test_*.py or *_test.py.
+? I | What is a pytest fixture?
++ A function that prepares something for tests
+- A test that is always skipped
+- A list of tests that have failed
+- A tool that corrects wrong tests
+= The test receives it by using its name as a parameter.
+? I | How do you check that code raises an error in pytest?
++ with pytest.raises(ValueError):
+- assert error == ValueError
+- try: assert ValueError
+- pytest.error(ValueError)
+= The test fails if no such error is raised.
+@ Coding: strings
+? B | How do you check for a palindrome in one line?
+|python s = "madam"
+|python print(s == s[::-1])
++ True
+- False
+- madam
+- None
+= [::-1] gives the text in reverse.
+? I | What does this anagram check print?
+|python print(sorted("listen") == sorted("silent"))
++ True
+- False
+- listen
+- ['l', 'i']
+= The same letters give the same sorted list.
+? I | What is a good key for grouping anagrams?
++ The sorted letters of the word
+- The length of the word
+- The first letter of the word
+- The position of the word
+= All anagrams have the same sorted letters.
+@ Coding: arrays & lists
+? I | What is the time complexity of merging two sorted lists?
++ O(n + m)
+- O(n × m)
+- O(log n)
+- O(1)
+= Two pointers go through each list once.
+? I | What does Kadane's algorithm find?
++ The largest sum of a continuous part of a list
+- The two numbers that add up to a given target
+- The shortest way between two points in a graph
+- The number that is missing from a sorted list
+= It goes through the list once, so it is O(n).
+@ Coding: math & algorithms
+? B | What does binary search need?
++ A sorted list
+- A list without duplicates
+- A list with an even length
+- A list that has only numbers
+= It halves the range each time, so it is O(log n).
+? I | What is the average time of bubble sort?
++ O(n²)
+- O(n)
+- O(n log n)
+- O(log n)
+= Python's own sort is O(n log n).
+? I | Why is simple recursive Fibonacci slow?
++ It calculates the same values many times
+- Python does not allow recursion at all
+- It has to sort the numbers at every step
+- It saves each of the results on the disk
+= A cache or a loop makes it O(n).
+
+## FastAPI
+@ Errors & error handling
+? I | What does @app.exception_handler(MyError) do?
++ Returns your own response when MyError is raised
+- Stops MyError from ever being raised in the app
+- Writes MyError into the automatic documentation
+- Restarts the server each time MyError is raised
+= It keeps the error format the same in all routes.
+@ CRUD & pagination
+? B | What is the difference between PUT and PATCH?
++ PUT replaces the whole item; PATCH changes some fields
+- PUT changes some fields; PATCH replaces the whole item
+- PUT creates an item; PATCH always deletes an item
+- PUT sends JSON; PATCH can send only form data
+= For PATCH, use model_dump(exclude_unset=True).
+? I | What do limit and offset do in pagination?
+|python items = list(range(1, 11))
+|python offset, limit = 4, 3
+|python print(items[offset:offset + limit])
++ [5, 6, 7]
+- [4, 5, 6]
+- [4, 3]
+- [3, 4, 5, 6]
+= offset is how many to skip, and limit is how many to return.
+? I | What is the benefit of cursor pagination over offset?
++ It stays fast and correct on large, changing lists
+- It lets the user jump directly to any page number
+- It does not need any kind of order in the query
+- It returns all of the rows in one single answer
+= With a big offset, the database still reads all the skipped rows.
+@ Headers, cookies, forms & files
+? I | What does Form() do in a route?
++ Reads a field from form data, not JSON
+- Draws an HTML form in the browser
+- Checks the format of a JSON body
+- Creates a table for the form data
+= It needs the python-multipart package.
+? I | How do you read the User-Agent header in FastAPI?
++ user_agent: str = Header()
+- user_agent: str = Body()
+- user_agent: str = Query()
+- user_agent: str = Path()
+= FastAPI changes the underscore into a hyphen.
+@ Dependencies
+? I | A dependency is used twice in one request. How often does it run?
++ Once, because the result is cached for the request
+- Twice, one time for each place where it is used
+- Never, because using it twice is not allowed
+- Once when the app starts, and then never again
+= Use Depends(fn, use_cache=False) to run it again.
+@ Auth & security
+? I | What is inside a JWT?
++ Signed data that anyone can read
+- Encrypted data that nobody can read
+- The user's password in plain text
+- A link to the user's profile page
+= So never put secrets in it. The signature only shows that it was not changed.
+? I | Why have a refresh token?
++ Access tokens can be short-lived without a new login
+- It makes the access token smaller and faster to send
+- It lets two users share the same account safely
+- It refreshes the page when the data has changed
+= If an access token is stolen, it works only for a short time.
+@ Middleware & CORS
+? I | Why is allow_origins=["*"] risky with cookies?
++ Any website could call the API as the user
+- It makes each answer of the API slower
+- It deletes the cookies of the other websites
+- It stops the API from working on phones
+= Browsers block this combination, so list your real origins.
+@ Database
+? I | How does a route usually get a database session?
++ From a yield dependency, such as Depends(get_db)
+- From a global session that is never closed
+- From the request body sent by the client
+- From the response_model of the route
+= Each request gets its own session, and it is closed at the end.
+? I | What is Alembic used for?
++ Changing the database schema step by step
+- Testing the routes of the application
+- Saving the password in a safe way
+- Running tasks in the background
+= Each change is a migration file that is kept in Git.
+? I | What is SQLModel?
++ A library that joins Pydantic and SQLAlchemy models
+- A new database that was written only for FastAPI
+- A tool that draws the tables of a database
+- A way to write SQL without any Python code
+= One class can be both the table and the API model.
+@ Testing
+? I | Which client tests async endpoints with await?
++ httpx.AsyncClient
+- requests.Session
+- urllib.request
+- socket.socket
+= Use it with ASGITransport(app=app). TestClient is for normal tests.
+@ Project structure & config
+? I | What is a good way to manage settings in FastAPI?
++ BaseSettings from pydantic-settings
+- Global variables in each route file
+- Values written directly in the code
+- A settings table in the HTML docs
+= It reads environment variables and checks their types.
+@ Production & performance
+? I | What should a health check endpoint do?
++ Answer quickly with 200 if the app can work
+- Run all of the unit tests of the application
+- Return the personal data of all of the users
+- Restart the server each time it is called
+= A readiness check can also test the database connection.
+? A | What does an idempotency key prevent?
++ A repeated POST from creating the item twice
+- Two users from choosing the same password
+- A GET request from reading the same row twice
+- The server from starting more than one worker
+= The server saves the first answer and returns it for the same key.
+
+## Database
+@ Database basics
+? B | Which SQL command belongs to DDL?
++ CREATE TABLE
+- INSERT
+- SELECT
+- COMMIT
+= DDL changes the structure, and DML changes the data.
+? B | What is an RDBMS?
++ Software for databases with related tables
+- A language for writing web pages
+- A single table with many columns
+- A backup copy of a database
+= Examples are PostgreSQL, MySQL and Oracle.
+@ Keys & constraints
+? I | What does ON DELETE CASCADE do?
++ Deletes child rows when the parent is deleted
+- Stops you from deleting any of the parents
+- Deletes the table when it has no more rows
+- Copies the deleted rows into another table
+= Use it with care, because one delete can remove many rows.
+@ Joins
+? I | What does a SELF JOIN help with?
++ Comparing rows in the same table, like employee and manager
+- Joining a table with an exact copy that is on another server
+- Joining two tables that do not have any columns in common
+- Removing the rows of a table that are equal to each other
+= Use two aliases for the same table.
+@ Subqueries & set operations
+? I | What does EXCEPT return here?
+|sql SELECT n FROM (SELECT 1 AS n UNION SELECT 2 UNION SELECT 3)
+|sql EXCEPT SELECT 2
++ 1, 3
+- 2
+- 1, 2, 3
+- 3
+= It gives rows from the first query that are not in the second.
+? A | What is a correlated subquery?
++ A subquery that uses a value from the outer query
+- A subquery that returns more than one column
+- A subquery that is written in the FROM part
+- A subquery that is run only once in total
+= It can run for every outer row, so it can be slow.
+@ Views, procedures & triggers
+? I | What is a trigger?
++ Code that runs automatically on INSERT, UPDATE or DELETE
+- A button that starts a backup of the complete database
+- A query that you have to run by hand every morning
+- An index that is used only for very large tables
+= It is often used for an audit log.
+? I | What is special about a materialized view?
++ It stores the result and must be refreshed
+- It is always up to date without any work
+- It can be used only by one of the users
+- It can't be used in a SELECT query
+= It makes heavy reports faster.
+@ Window functions & CTEs
+? I | What does LAG return here?
+|sql SELECT v, LAG(v) OVER (ORDER BY v) FROM (SELECT 10 AS v UNION SELECT 20)
++ 10 None, 20 10
+- 10 20, 20 None
+- 10 10, 20 20
+- 20 10
+= LAG looks at the previous row, and LEAD looks at the next one. None here means NULL.
+? I | What is a CTE?
+|sql WITH t AS (SELECT 5 AS n) SELECT n * 2 FROM t
++ 10
+- 5
+- 25
+- 7
+= A CTE is a named query, written with WITH, that makes long queries easier to read.
+@ Design & normalization
+? I | What is denormalization?
++ Adding repeated data on purpose for faster reads
+- Removing all repeated data from the tables
+- Deleting the foreign keys of old tables
+- Changing a SQL database into a file
+= The cost is that each copy must be updated.
+@ Scaling, NoSQL & operations
+? I | How is Redis often used next to a SQL database?
++ As a fast cache for data that is read often
+- As the main place for all of the orders
+- As a tool for changing the table structure
+- As a backup that is made once per month
+= Set an expiry time (TTL), and delete the cached value when the data changes.
+? A | What does the CAP theorem say about a network failure?
++ You must choose between consistency and availability
+- You must choose between a SQL and a NoSQL database
+- You lose all the data that was written that day
+- You can keep all three of the properties at once
+= CAP means consistency, availability and partition tolerance.
+@ Coding: top-N & ranking
+? I | Which function is best for the top 2 rows in each group?
++ ROW_NUMBER() with PARTITION BY
+- MAX() with GROUP BY
+- LIMIT 2 with ORDER BY
+- COUNT() with HAVING
+= LIMIT works on the whole result, not on each group.
+? I | What does this Nth highest query return?
+|sql SELECT DISTINCT s FROM (SELECT 90 AS s UNION ALL SELECT 90
+|sql UNION ALL SELECT 80 UNION ALL SELECT 70)
+|sql ORDER BY s DESC LIMIT 1 OFFSET 2
++ 70
+- 80
+- 90
+- NULL
+= For the Nth highest value, use OFFSET N - 1.
+@ Coding: duplicates, gaps & joins
+? I | How do you find duplicate emails?
++ GROUP BY email HAVING COUNT(*) > 1
+- WHERE COUNT(email) > 1
+- ORDER BY email LIMIT 2
+- SELECT DISTINCT email
+= An aggregate such as COUNT can't be used in WHERE.
+? I | How do you find customers without any orders?
++ LEFT JOIN orders, then WHERE orders.id IS NULL
+- INNER JOIN orders, then WHERE orders.id = 0
+- CROSS JOIN orders, then GROUP BY customer
+- RIGHT JOIN orders, then WHERE customer = ''
+= NOT EXISTS is another good way.
+? I | How do you delete duplicates but keep one row?
++ Keep MIN(id) of each group and delete the others
+- Run DELETE with DISTINCT on the same table
+- Use TRUNCATE and then add the last row again
+- Use UPDATE to set the duplicate rows to NULL
+= Afterwards add a UNIQUE rule, so that it can't happen again.
+@ Coding: running totals & trends
+? I | What does this running total print?
+|sql SELECT SUM(v) OVER (ORDER BY v) FROM (SELECT 1 AS v UNION SELECT 2 UNION SELECT 3)
++ 1, 3, 6
+- 6, 6, 6
+- 1, 2, 3
+- 6
+= With ORDER BY, the sum goes up to the current row.
+? I | Which function is used for month-over-month growth?
++ LAG()
+- RANK()
+- NTILE()
+- COALESCE()
+= Compare the month with the previous one: (this - last) / last.
+? A | How do you find users who logged in on 3 days in a row?
++ Group by the date minus ROW_NUMBER()
+- Count all of the logins of each user
+- Order by date and use LIMIT 3
+- Join the users with the last login
+= Days in a row give the same result, so they form one group.
+
+## Git
+@ Git basics
+? B | What is the difference between Git and GitHub?
++ Git is the tool; GitHub is a website for repositories
+- Git is a website; GitHub is the tool on your computer
+- Git is for teams; GitHub is only for a single person
+- Git is the old name, and GitHub is the new name
+= GitLab and Bitbucket are similar websites.
+@ History & inspection
+? B | What does git log --oneline show?
++ One short line for each commit
+- Only the last commit in detail
+- One line for each changed file
+- Only the commits made by you
+= Add --graph to see the branches.
+? I | How do you find commits that added or removed a certain text?
++ git log -S "text"
+- git find "text"
+- git status "text"
+- git show -a "text"
+= git grep searches the current files, not the history.
+@ Branches
+? I | What is the difference between git branch -d and -D?
++ -d deletes only merged branches; -D always deletes
+- -d always deletes; -D deletes only merged branches
+- -d deletes the local one; -D deletes the remote one
+- -d deletes one branch; -D deletes all the branches
+= To delete a remote branch, use git push origin --delete name.
+? B | What is a branch in Git?
++ A movable pointer to a commit
+- A full copy of all the files
+- A separate folder on the disk
+- A backup stored on GitHub
+= That is why creating a branch is very fast.
+@ Internals & advanced
+? A | Which objects does Git store?
++ Blobs, trees, commits and tags
+- Files, folders, users and dates
+- Tables, rows, columns and keys
+- Branches, remotes, hooks and logs
+= A blob is the content of a file, and a tree is a folder.
+? I | What is Git LFS for?
++ Keeping large files outside the normal history
+- Searching for text in very long files
+- Making every commit smaller than 1 MB
+- Sharing a repository without a server
+= Git keeps only a small pointer to the file.
+? I | What does git worktree let you do?
++ Work on two branches in two folders
+- See the folders as a picture
+- Delete all the old branches
+- Share a branch with a friend
+= You don't need to stash your work for a quick fix.
+
+## Docker
+@ Builds & image size
+? I | Why are Alpine-based images popular?
++ They are very small
+- They include a full desktop
+- They need no base system
+- They work only on Windows
+= They use musl and not glibc, which can cause problems with some packages.
+@ Volumes & data
+? I | Where does this command keep the database files?
+|bash docker run -v pgdata:/var/lib/postgresql/data postgres:17
++ In a named volume called pgdata
+- In a folder called pgdata on GitHub
+- In the postgres image itself
+- Only in the memory of the host
+= The volume stays when the container is removed.
+@ Networking
+? I | Which network lets containers find each other by name?
++ A user-defined bridge network
+- The default bridge network
+- The none network
+- No network can do this
+= Docker Compose creates such a network automatically.
+@ Configuration & runtime
+? I | What does --restart unless-stopped do?
++ Restarts the container unless you stopped it yourself
+- Restarts the container one time each day at midnight
+- Never restarts the container after it had an error
+- Restarts the container only when the image is new
+= It also starts again after the Docker service restarts.
+@ Debugging & operations
+? I | What does docker stats show?
++ Live CPU and memory use of containers
+- The number of downloads of an image
+- The list of all the stopped containers
+- The history of the image's layers
+= docker top shows the processes inside one container.
+@ Security
+? I | What does an image scan look for?
++ Known security problems in its packages
+- Spelling mistakes in the Dockerfile
+- Files that are larger than 100 MB
+- Containers that use too much memory
+= Tools for this are Docker Scout and Trivy.
+@ Real-world apps & best practices
+? I | How is a React (Vite) app usually served in production with Docker?
++ Built with Node, then served by Nginx
+- With npm run dev in the container
+- With a Python server and a database
+- By opening index.html from a volume
+= A multi-stage build keeps Node out of the final image.
+? I | Which host must a FastAPI app use inside a container?
++ 0.0.0.0
+- 127.0.0.1
+- localhost
+- 255.255.255.0
+= With 127.0.0.1, it can be reached only from inside the container.
+? I | Which is a good Docker practice?
++ One main process in each container
+- All the services in one container
+- Passwords in the Dockerfile
+- The tag latest for every image
+= It makes logs, scaling and updates easier.
+@ CI/CD & orchestration
+? I | What is the difference between Docker and Kubernetes?
++ Docker builds and runs containers; Kubernetes manages many of them
+- Docker manages many containers; Kubernetes builds and runs them
+- Docker works only on Linux; Kubernetes works only on Windows
+- Docker is for databases; Kubernetes is for websites only
+= Kubernetes does scaling, restarts and updates on many servers.
+? I | What is a Pod in Kubernetes?
++ The smallest unit, with one or more containers
+- A server on which containers can be started
+- A file that describes how to build an image
+- A group of several Kubernetes clusters
+= The server is called a Node.
+? I | What is a good image tag in a CI/CD pipeline?
++ The Git commit SHA
+- The word latest only
+- The developer's name
+- The day of the week
+= Then you always know which code is running.

@@ -1,0 +1,555 @@
+## JavaScript
+@ Operators & coercion
+? B | Which of these values is truthy?
++ "0"
+- 0
+- ""
+- NaN
+= A string with any text is truthy, even "0". The falsy values are false, 0, -0, 0n, "", null, undefined and NaN.
+@ Array methods
+? B | What does this map call print?
+|js console.log([1, 2, 3].map(n => n * 2).join("-"))
++ 2-4-6
+- 1-2-3
+- 2,4,6
+- 246
+= map() returns a new array of the same length, and join("-") puts a dash between the items.
+@ Operators & coercion
+? B | What does NaN === NaN give?
+|js console.log(NaN === NaN)
++ false
+- true
+- NaN
+- undefined
+= NaN is not equal to anything, even itself. Use Number.isNaN(x) to check for it.
+@ Arrays & objects
+? B | Which array method adds an item to the end?
++ push()
+- pop()
+- shift()
+- unshift()
+= unshift() adds to the start. pop() removes from the end and shift() removes from the start.
+@ Spread & destructuring
+? I | What does this object spread print?
+|js const a = { x: 1, y: 2 }
+|js const b = { ...a, y: 9 }
+|js console.log(a.y, b.y)
++ 2 9
+- 9 9
+- 2 2
+- 9 2
+= Spread makes a new object, and a later property replaces an earlier one. The original does not change.
+@ Objects & copying
+? I | What does this nested copy print?
+|js const a = { user: { name: "Anu" } }
+|js const b = { ...a }
+|js b.user.name = "Ravi"
+|js console.log(a.user.name)
++ Ravi
+- Anu
+- undefined
+- null
+= Spread is a shallow copy, so both share the inner object. structuredClone(a) makes a deep copy.
+@ Array methods
+? I | What does this reduce call print?
+|js console.log([1, 2, 3, 4].reduce((sum, n) => sum + n, 10))
++ 20
+- 10
+- 24
+- 1234
+= The second argument, 10, is the starting value: 10 + 1 + 2 + 3 + 4.
+@ this, call & bind
+? I | What is the difference between call() and bind()?
++ call() runs the function now; bind() returns a new function
+- call() returns a new function; bind() runs the function now
+- call() takes an array of arguments; bind() takes only one
+- call() works on arrow functions; bind() works on classes
+= Both set the value of this. apply() is like call(), but takes the arguments in an array.
+@ Async: promises & event loop
+? I | What does an async function always return?
++ A Promise
+- The plain value
+- A callback
+- undefined
+= Even return 5 is wrapped in a Promise, so the caller uses await or then().
+@ Scope & hoisting
+? I | What does this var inside a block print?
+|js if (true) { var x = 1; let y = 2 }
+|js console.log(x, typeof y)
++ 1 undefined
+- 1 number
+- undefined undefined
+- undefined number
+= var ignores the block and belongs to the function. let exists only inside the block.
+@ Patterns & utilities
+? I | What is debouncing?
++ Running a function only after the calls have stopped for some time
+- Running a function at most once in every fixed period of time
+- Running a function again and again until it gives a good result
+- Running a function in the background while the page is loading
+= It is used for search boxes. Running at most once per period is throttling.
+@ Functions
+? I | What does this default parameter print?
+|js const greet = (name = "guest") => "Hi " + name
+|js console.log(greet(undefined), greet(null))
++ Hi guest Hi null
+- Hi guest Hi guest
+- Hi undefined Hi null
+- Hi null Hi guest
+= A default is used only when the value is undefined, not when it is null.
+@ Prototypes & classes
+? A | What does this prototype lookup print?
+|js function Dog() {}
+|js Dog.prototype.legs = 4
+|js const d = new Dog()
+|js console.log(d.legs, Object.hasOwn(d, "legs"))
++ 4 false
+- 4 true
+- undefined false
+- undefined true
+= The object does not have legs itself. JavaScript finds it on the prototype.
+@ Async: promises & event loop
+? A | What does this await order print?
+|js async function run() { console.log(1); await null; console.log(2) }
+|js run()
+|js console.log(3)
++ 1 3 2
+- 1 2 3
+- 3 1 2
+- 1 3
+= The code before await runs at once. The rest waits as a microtask until the current code is finished.
+@ Browser & DOM
+? B | What is the difference between localStorage and sessionStorage?
++ localStorage stays after closing the tab; sessionStorage does not
+- localStorage is cleared with the tab; sessionStorage stays forever
+- localStorage is sent to the server; sessionStorage never is
+- localStorage keeps objects; sessionStorage keeps only strings
+= Both keep only strings in the browser. Cookies are the ones sent to the server.
+
+## TypeScript
+@ Basic types
+? B | How do you write the type of an array of numbers?
++ number[]
+- [number]
+- array<number>
+- number{}
+= Array<number> is the same. [number] is a tuple with exactly one number.
+@ Unions, literals & enums
+? B | What does the type string | number mean?
++ The value can be a string or a number
+- The value must be a string and a number
+- The value is a string that has a number
+- The value is an array with both types
+= It is a union type. & makes an intersection, which means both.
+@ Basic types
+? B | What does the void return type mean?
++ The function does not return a useful value
+- The function always throws an error
+- The function can return any type of value
+- The function returns null in every case
+= A function that never finishes normally has the type never.
+@ Unions, literals & enums
+? B | What does TypeScript infer for this variable?
+|ts const city = "Kochi"
++ The literal type "Kochi"
+- The general type string
+- The type any
+- The type unknown
+= const can't change, so the type is exact. With let, it would be string.
+@ Assertions
+? I | What does the ! do here?
+|ts const el = document.getElementById("app")!
++ Tells TypeScript the value is not null, without checking
+- Checks at runtime that the value is not null or undefined
+- Turns the value into a boolean and then reverses it
+- Makes the variable read-only after the first assignment
+= It is the non-null assertion. If the element is missing, the code still fails later at runtime.
+@ Utility types
+? I | Which type describes an object with any string keys and number values?
++ Record<string, number>
+- Partial<string, number>
+- Object<string, number>
+- Extract<string, number>
+= { [key: string]: number } means the same.
+@ Generics
+? I | How do you limit a generic T to types that have an id?
++ <T extends { id: number }>
+- <T implements { id: number }>
+- <T = { id: number }>
+- <T in { id: number }>
+= extends sets a constraint. = only sets a default type.
+@ Basic types
+? I | What is a tuple?
++ An array with a fixed length and a type for each position
+- An object in which all the keys are in alphabetical order
+- An array that removes the duplicate values automatically
+- A function that returns two different types of values
+= For example [string, number]. useState in React returns a tuple.
+@ Narrowing
+? I | What is a user-defined type guard?
++ A function that returns "value is Type"
+- A class that blocks wrong property names
+- A setting in tsconfig.json for strict types
+- A comment that turns off one type error
+= For example function isUser(x: unknown): x is User. TypeScript narrows the type when it returns true.
+@ Utility types
+? I | What does ReturnType<typeof getUser> give?
++ The type that getUser returns
+- The value that getUser returns
+- The type of getUser's arguments
+- The name of the getUser function
+= If getUser is async, the result is a Promise type, and Awaited<> removes the Promise.
+@ Classes
+? I | What is the difference between private and #field in a class?
++ private is checked only by TypeScript; #field is private at runtime too
+- private is private at runtime too; #field is checked only by TypeScript
+- private is for methods; #field can only be used for static properties
+- private allows access from subclasses; #field allows it from any class
+= #field is part of JavaScript itself.
+@ Modules & declarations
+? I | What is a .d.ts file?
++ A file with only types, describing JavaScript code
+- A file with tests for the TypeScript compiler
+- A file that holds the settings of the project
+- A file with the compiled JavaScript output
+= Packages such as @types/react contain these files.
+@ Assertions
+? I | What does the satisfies operator do?
++ Checks a value against a type but keeps its exact type
+- Changes a value into another type without any check
+- Checks a value at runtime and throws if it is wrong
+- Joins two types into one type with all properties
+= With "as", TypeScript trusts you. With satisfies, it checks you.
+@ Type-level programming
+? A | What does this mapped type do?
+|ts type X<T> = { readonly [K in keyof T]: T[K] }
++ Makes every property of T read-only
+- Makes every property of T optional
+- Removes the read-only properties of T
+- Keeps only the property names of T
+= This is how the built-in Readonly<T> is written.
+? A | What does infer do in a conditional type?
++ Takes out a part of a type and gives it a name
+- Guesses the type of a variable while the app runs
+- Turns off the type checks inside of a condition
+- Makes the compiler ignore an unknown type
+= For example T extends Promise<infer U> ? U : T gives the type inside the Promise.
+
+## React
+@ Components & JSX
+? B | What does JSX become after the build?
++ JavaScript function calls that create elements
+- HTML files that are sent to the browser
+- CSS classes for each of the components
+- JSON data that is read by the web server
+= The browser can't read JSX, so a tool such as Babel or SWC changes it.
+@ Updating state
+? B | Why is this state update wrong?
+|jsx items.push(newItem)
+|jsx setItems(items)
++ The array is the same object, so React may not re-render
+- The push method does not exist on arrays kept in state
+- setItems can be called only from inside of useEffect
+- State in React can hold only strings and numbers
+= Make a new array: setItems([...items, newItem]).
+@ Components & JSX
+? B | Which attribute replaces class in JSX?
++ className
+- cssClass
+- classList
+- styleName
+= class is a reserved word in JavaScript. In the same way, for becomes htmlFor.
+@ Lists & conditional rendering
+? B | What does this render when count is 0?
+|jsx {count && <p>Items: {count}</p>}
++ 0
+- Nothing at all
+- Items: 0
+- false
+= 0 is falsy, so && returns 0, and React shows numbers. Use count > 0 && instead.
+@ Props & state
+? I | What does "lifting state up" mean?
++ Moving shared state to the closest common parent
+- Moving all of the state into the local storage
+- Moving the state from a class to a function
+- Moving state updates into a separate thread
+= The parent passes the value and a change function to its children as props.
+@ Hooks: useState & useReducer
+? I | When should you use useReducer instead of useState?
++ When the state has many related updates
+- When the state is only a single boolean
+- When the state must be saved on a server
+- When the component has no props at all
+= All the changes are in one reducer function, which is also easy to test.
+@ Custom hooks
+? I | What is a custom hook?
++ A function starting with "use" that reuses hook logic
+- A hook that is installed from the npm registry only
+- A component that returns no JSX and only has state
+- A replacement for props in the nested components
+= For example useFetch(url). Each component that calls it gets its own state.
+@ Hooks: effects
+? I | What is the difference between useEffect and useLayoutEffect?
++ useLayoutEffect runs before the browser paints; useEffect usually after
+- useLayoutEffect runs after the browser paints; useEffect always before
+- useLayoutEffect runs only on the server; useEffect only in the browser
+- useLayoutEffect is only for CSS files; useEffect is only for API calls
+= Use useLayoutEffect to measure an element and avoid flicker.
+@ Rendering & reconciliation
+? I | Why does changing a component's key reset its state?
++ React treats it as a new component and mounts it again
+- React clears all state every time any prop is changed
+- The key is saved in the state and replaces other values
+- The key makes the parent component unmount and restart
+= It is a simple way to clear a form when the user changes.
+@ Hooks: memo & performance hooks
+? I | What does useTransition do?
++ Marks an update as not urgent, so typing stays smooth
+- Adds a CSS animation when a component is mounted
+- Moves the user to another page with a fade effect
+- Delays every state update by a fixed number of seconds
+= It also gives isPending to show a loading sign.
+@ React 18, React 19 & server
+? I | What is a React Server Component?
++ A component that runs on the server and sends no JavaScript of its own
+- A component that starts a Node.js server inside of the user's browser
+- A component that is rendered on the server and then again in the browser
+- A component that can use useState and onClick faster than other ones
+= It can read a database directly, but can't use state or event handlers.
+? I | What is hydration?
++ Adding React's event handlers to HTML made on the server
+- Loading the missing CSS of a page after it has been shown
+- Filling a form with the data that was saved by the user
+- Removing the unused components from the final build
+= If the server HTML and the first client render are different, React reports a hydration error.
+@ Hooks: useState & useReducer
+? I | How do you get the previous value in a state update?
++ setCount(prev => prev + 1)
+- setCount(this.count + 1)
+- setCount(count.prev + 1)
+- setCount(useRef() + 1)
+= The function form is safe when there are several updates in a row.
+@ Hooks: effects
+? A | What is a stale closure in React?
++ A callback that still sees old state or props
+- A component that is never removed from memory
+- A promise that is not resolved after unmounting
+- A context whose provider has been deleted
+= It often comes from a missing dependency in useEffect or useCallback.
+@ Performance
+? A | What does the React Compiler do?
++ Adds memoization automatically while building
+- Changes TypeScript types into PropTypes
+- Turns function components into class components
+- Checks all the components for security problems
+= With it, you need useMemo, useCallback and React.memo much less often.
+
+## Angular
+@ Data binding
+? B | What does {{ name }} do in an Angular template?
++ Shows the value of name as text
+- Sends the value of name to the server
+- Creates a new variable called name
+- Listens for changes made by the user
+= This is called interpolation.
+? B | How do you listen to a click in an Angular template?
++ (click)="save()"
+- [click]="save()"
+- onClick={save}
+- *click="save()"
+= Round brackets are for events, and square brackets are for properties.
+@ Control flow & directives
+? B | Which block shows content only when a condition is true?
++ @if
+- @for
+- @switch
+- @defer
+= It is the newer form of *ngIf.
+? B | What is required in an @for block?
++ A track expression
+- An index variable
+- An @empty block
+- A trackBy function
+= For example @for (user of users; track user.id). It helps Angular update only the changed items.
+@ Pipes
+? B | What is a pipe used for?
++ Changing how a value is shown in the template
+- Sending data between two different servers
+- Connecting a component to its own CSS file
+- Running a function when a button is clicked
+= For example {{ price | currency }}. The value itself does not change.
+@ Getting started
+? B | Which command creates a new component with the Angular CLI?
++ ng generate component user
+- ng new component user
+- ng add component user
+- ng build component user
+= ng g c user is the short form.
+@ Pipes
+? I | What is the difference between a pure and an impure pipe?
++ A pure pipe runs when its input changes; an impure one on each check
+- A pure pipe runs on each check; an impure one when its input changes
+- A pure pipe can only return text; an impure one can return any type
+- A pure pipe is used in templates; an impure one is used in services
+= Pipes are pure by default. Changing an array in place does not run a pure pipe again.
+@ Signals
+? I | What does computed() create?
++ A read-only signal that is calculated from other signals
+- A writable signal that is saved in the local storage
+- An effect that runs each time the component is opened
+- An Observable that sends one value and then completes
+= It is calculated only when it is read, and the result is kept until an input changes.
+@ RxJS & observables
+? I | What is the difference between Subject and BehaviorSubject?
++ BehaviorSubject gives the latest value to new subscribers at once
+- BehaviorSubject sends only one value and then it is completed
+- Subject needs a start value, but BehaviorSubject does not need one
+- Subject can have many subscribers, but BehaviorSubject only one
+= So BehaviorSubject needs a starting value.
+@ Routing
+? I | How do you read the id from the route /users/:id?
++ With ActivatedRoute or a bound input
+- With the HttpClient service
+- With a template reference variable
+- With the NgModule's imports list
+= For example route.snapshot.paramMap.get('id'). Input binding needs withComponentInputBinding().
+? I | What does lazy loading a route do?
++ Downloads that part's code only when it is opened
+- Waits a few seconds before it shows the page
+- Loads all the images of the page one by one
+- Keeps the page in memory after leaving it
+= Use loadComponent or loadChildren in the route.
+@ Components & templates
+? I | What does ng-content do?
++ Shows the content that the parent puts inside the component
+- Loads the HTML of the component from another web address
+- Removes all unsafe HTML code from the component's template
+- Creates a copy of the component for each item in a list
+= It is called content projection, and is like children in React.
+@ RxJS & observables
+? I | Which operator stops a subscription when the component is destroyed?
++ takeUntilDestroyed()
+- debounceTime()
+- distinctUntilChanged()
+- shareReplay()
+= It avoids memory leaks without writing ngOnDestroy.
+@ Change detection & performance
+? A | How does zoneless Angular know when to update the view?
++ Angular updates the view only after signals or other notifications
+- Angular checks all the components after each timer or each event
+- Angular never updates the view after the first time it is shown
+- Angular sends every change to the server before it is displayed
+= Without zone.js, Angular needs to be told about changes, for example by a signal.
+@ Services & dependency injection
+? A | What does providedIn: 'root' allow the build to do?
++ Remove the service if nothing uses it
+- Create a new service for each component
+- Load the service before the application
+- Share the service with other websites
+= This is called tree shaking.
+
+## CSS
+@ Basics & the cascade
+? B | Which CSS has the highest priority here?
++ style="color: red" in the HTML
+- #title { color: blue }
+- .title { color: green }
+- h1 { color: black }
+= Inline styles win over selectors. Only !important is stronger.
+@ Positioning & centering
+? B | What is the default value of the position property?
++ static
+- relative
+- absolute
+- fixed
+= A static element ignores top, left and z-index.
+? B | How do you center an item both ways with flexbox?
++ justify-content: center and align-items: center
+- text-align: center and vertical-align: center
+- float: center and margin: center
+- flex: center and position: center
+= The container also needs display: flex and some height.
+@ Selectors
+? B | What does the selector div > p select?
++ p elements that are direct children of a div
+- p elements at any level inside of a div
+- p elements that come right after a div
+- div elements that contain at least one p
+= A space means any level, and + means the next element.
+@ Display & overflow
+? B | Which elements are inline by default?
++ span and a
+- div and p
+- h1 and section
+- ul and li
+= An inline element ignores width and height.
+? B | What is the difference between inline and inline-block?
++ inline-block accepts width and height; inline does not
+- inline accepts width and height; inline-block does not
+- inline-block always starts on a new line; inline does not
+- inline is for images only; inline-block is for text only
+= Both stay on the same line as the text around them.
+@ Flexbox
+? I | What does flex: 1 do to an item?
++ Lets it grow to fill the free space
+- Gives it a width of exactly 1 pixel
+- Puts it in the first position in the row
+- Stops it from becoming any smaller
+= If all items have flex: 1, they share the space equally.
+@ Grid
+? I | What does this grid rule create?
+|css grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
++ As many columns as fit, each at least 200px
+- Exactly 200 columns with the same width
+- One column that is at most 200px wide
+- Two columns, one 200px and the other 1px
+= It makes a responsive layout without media queries.
+@ Box model & sizing
+? I | What is margin collapsing?
++ Top and bottom margins that touch become one
+- Left and right margins are added to each other
+- A margin is removed on very small screens
+- A negative margin makes an element disappear
+= The bigger one is used. It does not happen between flex or grid items.
+@ Variables & functions
+? I | What does the clamp function do here?
+|css font-size: clamp(1rem, 4vw, 2rem);
++ Keeps the size between 1rem and 2rem
+- Uses 1rem on phones and 2rem on computers
+- Changes the size from 1rem to 2rem in 4 seconds
+- Adds the three sizes together into one size
+= The size follows 4vw, but never goes below the minimum or above the maximum.
+@ Colors, units & text
+? I | What is the difference between vh and %?
++ vh depends on the window height; % depends on the parent
+- vh depends on the parent; % depends on the window height
+- vh is used for widths only; % is used for heights only
+- vh is a fixed size in pixels; % changes with the font
+= On phones, dvh also follows the browser bar when it appears or hides.
+? I | How do you show only one line of text with "..." at the end?
++ overflow: hidden, white-space: nowrap, text-overflow: ellipsis
+- overflow: scroll, white-space: normal, text-overflow: clip
+- display: none, text-align: left, text-overflow: dots
+- visibility: hidden, line-height: 1, text-overflow: cut
+= All three are needed, and the element needs a limited width.
+@ Transforms & animation
+? I | What is the difference between transition and animation?
++ transition needs a change, like hover; animation can run by itself
+- transition can run by itself; animation needs a change, like hover
+- transition is for colors only; animation is for movement only
+- transition needs JavaScript; animation works only with CSS
+= Animations use @keyframes and can repeat.
+@ Responsive design
+? A | What do container queries react to?
++ The size of a parent element
+- The size of the browser window
+- The number of child elements
+- The type of the user's device
+= They need container-type on the parent. Media queries react to the window.
+@ Basics & the cascade
+? A | What does @layer control?
++ Which group of styles wins, before specificity
+- Which element is shown on top of the others
+- Which CSS file the browser downloads first
+- Which colors are used in the dark mode
+= Styles in a later layer win, even if their selectors are weaker.

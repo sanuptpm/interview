@@ -1,0 +1,456 @@
+## Java
+@ Getting started with Java
+? B | Which part of Java runs the compiled bytecode?
++ JVM
+- JDK
+- javac
+- JAR
+= javac creates the bytecode, and the JVM runs it. The JDK contains both.
+@ Variables, types & operators
+? B | What is the output of integer division in Java?
+|java System.out.println(7 / 2);
++ 3
+- 3.5
+- 4
+- 3.0
+= When both numbers are int, the result is an int and the decimal part is cut off.
+@ Strings
+? B | What does this String comparison print?
+|java String a = new String("hi");
+|java String b = new String("hi");
+|java System.out.println((a == b) + " " + a.equals(b));
++ false true
+- true true
+- false false
+- true false
+= == compares references and equals() compares the text.
+@ Variables, types & operators
+? B | Which one is not a primitive type in Java?
++ String
+- int
+- boolean
+- char
+= String is a class. The 8 primitives are byte, short, int, long, float, double, char and boolean.
+@ Strings
+? B | What does this code with an immutable String print?
+|java String s = "java";
+|java s.toUpperCase();
+|java System.out.println(s);
++ java
+- JAVA
+- null
+- Java
+= Strings can't be changed. toUpperCase() returns a new String, which is ignored here.
+@ OOP: inheritance, polymorphism & interfaces
+? B | How many classes can a Java class extend?
++ Only one
+- Up to two
+- As many as needed
+- None, only interfaces
+= A class extends one class but can implement many interfaces.
+? I | What is the difference between overloading and overriding in Java?
++ Overloading has different parameters; overriding replaces a parent method
+- Overloading replaces a parent method; overriding has different parameters
+- Overloading is chosen at runtime; overriding is chosen by the compiler
+- Overloading is for static methods; overriding is for private methods
+= The compiler picks the overloaded method. The overriding method is picked at runtime from the real object.
+@ Exception handling
+? I | Which exception must be caught or declared?
++ IOException
+- NullPointerException
+- ArithmeticException
+- IllegalArgumentException
+= IOException is checked. The others extend RuntimeException, so they are unchecked.
+? I | What does this try-finally print?
+|java try {
+|java     System.out.println("A");
+|java     throw new RuntimeException();
+|java } catch (RuntimeException e) {
+|java     System.out.println("B");
+|java } finally {
+|java     System.out.println("C");
+|java }
++ A B C
+- A B
+- A C
+- A C B
+= finally always runs, after try or after catch.
+@ Collections
+? I | Which collection has unique items in sorted order?
++ TreeSet
+- HashSet
+- ArrayList
+- LinkedHashSet
+= HashSet has no fixed order, and LinkedHashSet keeps the insertion order.
+@ Variables, types & operators
+? I | What does this Integer comparison print?
+|java Integer a = 1000, b = 1000;
+|java System.out.println(a == b);
++ false
+- true
+- 1000
+- Compile error
+= == compares the two objects. Only values from -128 to 127 are cached, so use equals().
+@ OOP: classes & objects
+? I | If you override equals(), which method must you also override?
++ hashCode()
+- toString()
+- compareTo()
+- finalize()
+= Otherwise equal objects can have different hash codes, and HashMap and HashSet will not work correctly.
+@ Java 8+: lambdas, streams & modern features
+? I | What does this stream return?
+|java System.out.println(List.of(1, 2, 3, 4).stream()
+|java     .filter(n -> n % 2 == 0).map(n -> n * n).toList());
++ [4, 16]
+- [1, 4, 9, 16]
+- [2, 4]
+- [1, 9]
+= filter keeps 2 and 4, and then map squares them.
+@ Multithreading
+? A | What does the volatile keyword guarantee?
++ Threads always see the latest value of the variable
+- Only one thread can run the method at the same time
+- The variable's value can never be changed again
+- Operations such as count++ are safe in all threads
+= It gives visibility, not locking. For count++ use AtomicInteger or synchronized.
+? A | What happens when you call run() instead of start() on a Thread?
++ The code runs in the current thread, and no new one starts
+- The code runs in a new thread, just the same as with start()
+- The compiler reports an error, because run() is private
+- The thread waits until another thread calls its start()
+= Only start() creates a new thread, which then calls run().
+
+## Spring Boot
+@ Getting started with Spring Boot
+? B | What does @SpringBootApplication combine?
++ Configuration, auto-configuration and component scan
+- A controller, a service and a repository in one class
+- The web server, the database and the security setup
+- The unit tests, the build file and the application
+= It is the same as @SpringBootConfiguration, @EnableAutoConfiguration and @ComponentScan together.
+@ REST APIs
+? B | Which annotation makes a class return JSON from its methods?
++ @RestController
+- @Controller
+- @Service
+- @Component
+= @RestController is @Controller plus @ResponseBody.
+@ Getting started with Spring Boot
+? B | What is the default port of a Spring Boot web application?
++ 8080
+- 3000
+- 8000
+- 5000
+= Change it with server.port in application.properties.
+@ REST APIs
+? B | Which annotation reads the 5 in the URL /users/5?
++ @PathVariable
+- @RequestParam
+- @RequestBody
+- @RequestHeader
+= @RequestParam reads values after the question mark, like ?page=2.
+@ Beans & dependency injection
+? B | Which type of dependency injection is recommended in Spring?
++ Constructor injection
+- Field injection
+- Setter injection
+- Static injection
+= The fields can be final, and the class is easy to test without Spring.
+? I | What is the default scope of a Spring bean?
++ singleton
+- prototype
+- request
+- session
+= There is one object for the whole application, so don't keep user data in its fields.
+? I | Two beans have the same type. How do you choose one where it is injected?
++ @Qualifier
+- @Autowired
+- @Scope
+- @Lazy
+= @Primary marks a default one, and @Qualifier picks one by name.
+@ REST APIs
+? I | Which annotation handles exceptions for all controllers?
++ @RestControllerAdvice
+- @ExceptionMapping
+- @GlobalController
+- @Transactional
+= It is used together with @ExceptionHandler methods inside that class.
+@ Database with Spring Data JPA
+? I | By default, when does @Transactional roll back?
++ On RuntimeException and Error
+- On every kind of exception
+- Only on checked exceptions
+- Only when you call rollback()
+= For checked exceptions add rollbackFor = Exception.class.
+? I | What does this repository method do without any code?
+|java! List<User> findByEmail(String email);
++ Spring Data creates the query from the method name
+- It returns null until you write the SQL query for it
+- It fails to compile, because the method has no body
+- It loads all of the users and filters them in Java
+= This is called a derived query. For harder queries use @Query.
+? I | What is the N+1 query problem?
++ One query for the list, then one more for each item
+- A query that always returns one row more than needed
+- A query that runs again each time it has failed
+- A table with one more column than its entity class
+= Fix it with join fetch or @EntityGraph.
+@ Configuration & profiles
+? I | How do you use different settings for dev and production?
++ With profiles, like application-prod.properties
+- With two main classes, one for each environment
+- With a separate Git branch for the production code
+- With an if statement in each of the controllers
+= Choose one with spring.profiles.active or the SPRING_PROFILES_ACTIVE variable.
+@ Production features & advanced topics
+? I | Which starter adds the /actuator/health endpoint?
++ spring-boot-starter-actuator
+- spring-boot-starter-security
+- spring-boot-starter-data-jpa
+- spring-boot-starter-validation
+= Load balancers and Kubernetes use it to check if the application is working.
+@ Database with Spring Data JPA
+? A | Why is @Transactional ignored when a method calls another in the same class?
++ The call does not go through the Spring proxy
+- Spring allows only one transaction in each class
+- The annotation works only inside of repositories
+- The second method has to be private for it to work
+= This is called self-invocation. Move the method to another bean.
+@ Spring Security
+? I | Which status does a logged-in user without the right role get?
++ 403 Forbidden
+- 401 Unauthorized
+- 404 Not Found
+- 400 Bad Request
+= 401 means not logged in. 403 means logged in, but not allowed.
+
+## Python
+@ Data types & mutability
+? B | Which of these Python types is immutable?
++ tuple
+- list
+- dict
+- set
+= A tuple can't be changed after it is created. Strings and numbers are also immutable.
+@ Strings
+? B | What does this slice print?
+|python print("python"[1:4])
++ yth
+- pyt
+- ytho
+- pyth
+= The start index is included and the end index is not, so it takes positions 1, 2 and 3.
+@ Functions & arguments
+? I | What does the mutable default argument print?
+|python def add(x, items=[]):
+|python     items.append(x)
+|python     return items
+|python add(1)
+|python print(add(2))
++ [1, 2]
+- [2]
+- [1]
+- [2, 1]
+= The default list is created only once. Use items=None and create the list inside the function.
+@ Python basics
+? B | What is the difference between == and is in Python?
++ == compares values; is checks for the same object
+- == checks for the same object; is compares values
+- == works only for numbers; is works for all types
+- There is no difference, both of them compare values
+= Use is for None: if x is None.
+@ Operators & truthiness
+? B | What do these two division operators print?
+|python print(7 / 2, 7 // 2)
++ 3.5 3
+- 3 3.5
+- 3.5 4
+- 3 3
+= / always gives a float. // rounds down.
+@ Decorators, generators & iterators
+? I | What does yield do in a function?
++ Makes it a generator that gives values one at a time
+- Returns all of the values together in one big list
+- Stops the whole program until the user presses a key
+- Runs the function in a separate background thread
+= The function pauses at yield and continues on the next call, so it uses little memory.
+? I | What is a decorator?
++ A function that wraps another function to add behaviour
+- A comment that describes what the function should do
+- A class that can have only one object in the program
+- A tool that formats Python code in a standard style
+= @login_required above a function is the same as view = login_required(view).
+@ Functions & arguments
+? I | What does *args collect in a function definition?
++ Extra positional arguments in a tuple
+- Extra keyword arguments in a dict
+- Extra positional arguments in a set
+- Every argument as one long string
+= **kwargs collects the keyword arguments in a dict.
+@ Concurrency & async
+? I | What is the GIL in CPython?
++ A lock that lets only one thread run Python code at a time
+- A tool that installs Python packages from the internet
+- A list of the global variables that a program can use
+- A limit on how much memory a Python program can use
+= Threads still help with waiting for input and output. For CPU work use multiprocessing.
+@ Comprehensions & functional tools
+? B | What does this list comprehension print?
+|python print([x * 2 for x in range(4) if x % 2])
++ [2, 6]
+- [0, 4]
+- [0, 2, 4, 6]
+- [2, 4, 6]
+= x % 2 is true only for the odd numbers 1 and 3.
+@ Errors & files
+? I | What does the with statement do for a file?
++ Closes it automatically, even if there is an error
+- Opens it faster by reading only the first lines
+- Locks it, so that no other program can open it
+- Creates a backup copy before the file is changed
+= It works with any context manager, which has __enter__ and __exit__.
+@ Data types & mutability
+? I | What does this copied list print?
+|python a = [[1], [2]]
+|python b = a.copy()
+|python b[0].append(9)
+|python print(a)
++ [[1, 9], [2]]
+- [[1], [2]]
+- [[1], [2], 9]
+- [[9], [2]]
+= copy() is shallow: the inner lists are shared. copy.deepcopy() copies everything.
+@ OOP
+? I | What is the difference between @staticmethod and @classmethod?
++ classmethod gets the class as its first argument; staticmethod gets none
+- staticmethod gets the class as its first argument; classmethod gets none
+- classmethod is called on objects only; staticmethod on classes only
+- staticmethod can change the object; classmethod can only read from it
+= A classmethod is often used as a second constructor, like Date.from_string().
+@ Sets & dicts
+? B | How do you safely read a key that may be missing in a dict?
++ data.get("key", default)
+- data["key"] or default
+- data.key("key", default)
+- data.find("key", default)
+= data["key"] raises a KeyError before the "or" is reached.
+@ Functions & arguments
+? A | What does this late-binding closure print?
+|python fs = [lambda: i for i in range(3)]
+|python print([f() for f in fs])
++ [2, 2, 2]
+- [0, 1, 2]
+- [0, 0, 0]
+- [3, 3, 3]
+= The lambdas read i when they are called, and it is 2 by then. Use lambda i=i: i to fix it.
+
+## FastAPI
+@ Request bodies & Pydantic
+? B | Which library does FastAPI use to validate data?
++ Pydantic
+- Marshmallow
+- SQLAlchemy
+- Jinja2
+= You write a class that extends BaseModel, and FastAPI checks the request against it.
+@ Errors & error handling
+? B | Which status code does FastAPI return for invalid request data?
++ 422
+- 400
+- 500
+- 404
+= The response also says which field is wrong and why.
+@ FastAPI basics
+? B | Where is the automatic API documentation in FastAPI?
++ /docs
+- /help
+- /api
+- /schema
+= /docs shows Swagger UI and /redoc shows ReDoc. Both are made from your type hints.
+? B | Which server usually runs a FastAPI application?
++ Uvicorn
+- Apache
+- Tomcat
+- Nodemon
+= FastAPI is an ASGI framework, and Uvicorn is an ASGI server.
+@ Routes & parameters
+? B | In FastAPI, what is page in this function?
+|python! @app.get("/items")
+|python! def items(page: int = 1): ...
++ An optional query parameter
+- A required path parameter
+- A field in the JSON body
+- A value from the headers
+= It is not in the path and is a simple type, so it is a query parameter: /items?page=2.
+@ Dependencies
+? I | What is Depends() used for?
++ Dependency injection, like a database session or the user
+- Installing the packages that the application depends on
+- Making one route wait until another route has finished
+- Checking the version of Python before the app is started
+= FastAPI calls the function for each request and passes the result to your route.
+@ Async & background work
+? I | When should a route be a normal def and not async def?
++ When it uses blocking code, such as a sync database driver
+- When it needs to return its answer in the JSON format
+- When it has more than one parameter in its function
+- When it should be hidden from the automatic documentation
+= FastAPI runs def routes in a thread pool, so they don't block the event loop.
+@ Errors & error handling
+? B | How do you return a 404 error in FastAPI?
++ raise HTTPException(status_code=404)
+- return 404
+- raise Error404()
+- app.abort(404)
+= You can add a message with detail="Not found".
+@ Responses & status codes
+? I | What does response_model do?
++ Filters and validates the data that is sent back
+- Creates the database table for the returned data
+- Makes the response smaller by compressing the JSON
+- Sets how long the browser may cache the response
+= It is useful for hiding fields such as the password.
+@ Async & background work
+? I | How do you run a small task after the response is sent?
++ BackgroundTasks
+- Depends
+- APIRouter
+- Middleware
+= For heavy or important jobs use a queue such as Celery.
+@ Project structure & config
+? I | What is APIRouter for?
++ Splitting the routes into several files
+- Sending requests to another web server
+- Choosing the fastest server for a user
+- Changing the order of the middleware
+= Then include each one with app.include_router(router, prefix="/users").
+@ Testing
+? I | Which tool do you use to test FastAPI routes without a running server?
++ TestClient
+- Swagger UI
+- Uvicorn
+- Postman
+= client = TestClient(app), then client.get("/") returns the response.
+@ Middleware & CORS
+? I | How do you allow a React app on another origin to call the API?
++ Add CORSMiddleware with the allowed origins
+- Add the React app's address to requirements.txt
+- Turn off the security settings in the browser
+- Return the responses as text instead of as JSON
+= CORS is checked by the browser, so the server has to send the right headers.
+@ Routes & parameters
+? A | In which order should these two routes be written?
+|python! @app.get("/users/me")
+|python! @app.get("/users/{user_id}")
++ /users/me first, because the first match is used
+- /users/{user_id} first, because it is more general
+- The order has no effect, the best match is used
+- They can't both exist, one has to be renamed
+= Otherwise "me" is read as a user_id.
+@ Dependencies
+? A | What does yield do in a FastAPI dependency?
++ The code after it runs as cleanup when the request is done
+- It sends the response to the client in several small parts
+- It lets two requests share the same database connection
+- It pauses the request until the user has confirmed it
+= It is the usual way to open and close a database session.

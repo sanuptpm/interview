@@ -33,6 +33,7 @@ const TypeScriptQuestions = lazy(() => import('./pages/TypeScriptQuestions.jsx')
 const ReactQuestions = lazy(() => import('./pages/ReactQuestions.jsx'))
 const AngularQuestions = lazy(() => import('./pages/AngularQuestions.jsx'))
 const PythonQuestions = lazy(() => import('./pages/PythonQuestions.jsx'))
+const McqPractice = lazy(() => import('./pages/McqPractice.jsx'))
 const JavaQuestions = lazy(() => import('./pages/JavaQuestions.jsx'))
 const SpringQuestions = lazy(() => import('./pages/SpringQuestions.jsx'))
 const FastApiQuestions = lazy(() => import('./pages/FastApiQuestions.jsx'))
@@ -44,6 +45,7 @@ const AiMlQuestions = lazy(() => import('./pages/AiMlQuestions.jsx'))
 const GenAiQuestions = lazy(() => import('./pages/GenAiQuestions.jsx'))
 
 // Add each new page here: it shows up on the home page and gets its own route.
+// mcq: the page's topic on the MCQ page (/mcq#<mcq>), for the link in the header.
 // group: 'questions' (interview Q&A) or 'program' (coding program with its code shown).
 // Import the file a second time with `?raw` to show its code beside the output.
 // Leave out `source` for question-and-answer pages: they show full width with no code pane.
@@ -121,7 +123,17 @@ const programs = [
     ],
   },
   {
+    path: '/mcq',
+    group: 'questions',
+    badge: 'MCQ',
+    badgeColor: 'bg-indigo-50 text-indigo-700',
+    title: 'MCQ Practice',
+    description: 'Multiple-choice questions for every topic, with your score and an explanation for each answer.',
+    component: McqPractice,
+  },
+  {
     path: '/genai-rag-questions',
+    mcq: 'genai-and-rag',
     group: 'questions',
     badge: 'GenAI',
     badgeColor: 'bg-fuchsia-50 text-fuchsia-700',
@@ -131,6 +143,7 @@ const programs = [
   },
   {
     path: '/css-questions',
+    mcq: 'css',
     group: 'questions',
     badge: 'CSS',
     badgeColor: 'bg-pink-50 text-pink-700',
@@ -140,6 +153,7 @@ const programs = [
   },
   {
     path: '/javascript',
+    mcq: 'javascript',
     group: 'questions',
     badge: 'JS',
     badgeColor: 'bg-yellow-50 text-yellow-700',
@@ -149,6 +163,7 @@ const programs = [
   },
   {
     path: '/typescript-questions',
+    mcq: 'typescript',
     group: 'questions',
     badge: 'TypeScript',
     badgeColor: 'bg-blue-50 text-blue-800',
@@ -158,6 +173,7 @@ const programs = [
   },
   {
     path: '/react-questions',
+    mcq: 'react',
     group: 'questions',
     badge: 'React',
     badgeColor: 'bg-sky-50 text-sky-700',
@@ -167,6 +183,7 @@ const programs = [
   },
   {
     path: '/angular-questions',
+    mcq: 'angular',
     group: 'questions',
     badge: 'Angular',
     badgeColor: 'bg-rose-50 text-rose-700',
@@ -176,6 +193,7 @@ const programs = [
   },
   {
     path: '/java-questions',
+    mcq: 'java',
     group: 'questions',
     badge: 'Java',
     badgeColor: 'bg-orange-50 text-orange-700',
@@ -185,6 +203,7 @@ const programs = [
   },
   {
     path: '/spring-boot-questions',
+    mcq: 'spring-boot',
     group: 'questions',
     badge: 'Spring Boot',
     badgeColor: 'bg-green-50 text-green-700',
@@ -194,6 +213,7 @@ const programs = [
   },
   {
     path: '/python-questions',
+    mcq: 'python',
     group: 'questions',
     badge: 'Python',
     badgeColor: 'bg-blue-50 text-blue-700',
@@ -203,6 +223,7 @@ const programs = [
   },
   {
     path: '/fastapi-questions',
+    mcq: 'fastapi',
     group: 'questions',
     badge: 'FastAPI',
     badgeColor: 'bg-emerald-50 text-emerald-700',
@@ -212,6 +233,7 @@ const programs = [
   },
   {
     path: '/database-questions',
+    mcq: 'database',
     group: 'questions',
     badge: 'Database',
     badgeColor: 'bg-orange-50 text-orange-700',
@@ -221,6 +243,7 @@ const programs = [
   },
   {
     path: '/git-questions',
+    mcq: 'git',
     group: 'questions',
     badge: 'Git',
     badgeColor: 'bg-red-50 text-red-700',
@@ -230,6 +253,7 @@ const programs = [
   },
   {
     path: '/docker-questions',
+    mcq: 'docker',
     group: 'questions',
     badge: 'Docker',
     badgeColor: 'bg-cyan-50 text-cyan-700',
@@ -239,6 +263,7 @@ const programs = [
   },
   {
     path: '/aws-questions',
+    mcq: 'aws',
     group: 'questions',
     badge: 'AWS',
     badgeColor: 'bg-amber-50 text-amber-700',
@@ -248,6 +273,7 @@ const programs = [
   },
   {
     path: '/ai-ml-questions',
+    mcq: 'ai-ml',
     group: 'questions',
     badge: 'AI/ML',
     badgeColor: 'bg-violet-50 text-violet-700',
@@ -372,7 +398,7 @@ function PaneLabel({ children }) {
   )
 }
 
-function ProgramPage({ title, source, files, Page }) {
+function ProgramPage({ title, source, files, mcq, Page }) {
   // "Try it" swaps the code + output view for a live editor of the same program
   const [editing, setEditing] = useState(false)
   // A program is one `source` file or several `files` (shown in order)
@@ -399,6 +425,11 @@ function ProgramPage({ title, source, files, Page }) {
         <span className="text-slate-300">/</span>
         <h1 className="font-semibold">{title}</h1>
         <div className="ml-auto flex items-center gap-3">
+          {mcq && (
+            <Link to={'/mcq#' + mcq} className="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-indigo-700 hover:bg-indigo-100">
+              Practice MCQ
+            </Link>
+          )}
           {sources && <TryItButton open={editing} onClick={() => setEditing(!editing)} />}
           <UserMenu />
         </div>
@@ -463,11 +494,11 @@ function App() {
           </Suspense>
         }
       />
-      {programs.map(({ path, title, component, source, files }) => (
+      {programs.map(({ path, title, component, source, files, mcq }) => (
         <Route
           key={path}
           path={path}
-          element={<ProgramPage title={title} source={source} files={files} Page={component} />}
+          element={<ProgramPage title={title} source={source} files={files} mcq={mcq} Page={component} />}
         />
       ))}
     </Routes>

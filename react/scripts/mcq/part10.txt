@@ -1,0 +1,378 @@
+## AWS
+@ Cloud & AWS basics
+? B | In the shared responsibility model, what is your job?
++ Your data, access rights and settings
+- The locks on the data center's doors
+- The cooling of the physical servers
+- The repair of broken hard disks
+= AWS protects the cloud itself, and you protect what you put in it.
+? B | What is the difference between IaaS and PaaS?
++ IaaS gives servers; PaaS gives a platform for your code
+- IaaS gives ready software; PaaS gives you only networks
+- IaaS is always free; PaaS must be paid every month
+- IaaS is for small apps; PaaS is only for large apps
+= EC2 is IaaS, Elastic Beanstalk is PaaS, and Gmail is SaaS.
+@ Compute (EC2)
+? B | What is an AMI?
++ A template for starting an EC2 instance
+- A rule for the network traffic
+- A user with administrator rights
+- A monthly report of the costs
+= It has the operating system and the installed software.
+? I | What is EC2 user data?
++ A script that runs at the first start of an instance
+- The personal data of the people who use the server
+- A disk on which the users can save their own files
+- A list of the users who can log in to the server
+= It is often used to install software.
+@ Load balancing & scaling
+? I | What is the difference between an ALB and an NLB?
++ An ALB works with HTTP; an NLB works with TCP and UDP
+- An ALB works with TCP and UDP; an NLB works with HTTP
+- An ALB is for one server; an NLB is for two servers
+- An ALB is for databases; an NLB is for web pages
+= An ALB can choose the target by the path or the host.
+@ Databases & caching
+? I | What does ElastiCache do?
++ Keeps often used data in memory
+- Saves old files at a low price
+- Copies a database to a new Region
+- Searches text in log files
+= It runs Redis, Valkey or Memcached.
+@ Messaging & streaming
+? I | What is the SQS visibility timeout?
++ The time a message is hidden while it is processed
+- The time until an unread message is deleted
+- The time a user can see a message on a page
+- The time between two messages in the queue
+= If it is not deleted in this time, another consumer can get it.
+@ Data, analytics & ML
+? I | What does Amazon Athena do?
++ Runs SQL queries directly on files in S3
+- Runs a virtual server for data analysis
+- Translates text into another language
+- Sends reports to the users by email
+= You pay for the amount of data that is scanned.
+? I | Which AWS service reads text from scanned documents?
++ Textract
+- Polly
+- Translate
+- Rekognition
+= Polly makes speech from text, and Rekognition works with images and video.
+? I | What is AWS Glue for?
++ Preparing and moving data (ETL)
+- Joining two VPCs together
+- Connecting a domain to a website
+- Repairing broken EC2 servers
+= Its Data Catalog also describes your data for Athena.
+@ Monitoring & logging
+? I | What does AWS X-Ray show?
++ The path of a request through several services
+- The data of a hard disk after a server failure
+- The passwords that are too weak in an account
+- The price of every single request to an API
+= It helps to find the slow part.
+@ Containers & PaaS
+? I | What is AWS Fargate?
++ A way to run containers without managing servers
+- A registry in which container images are stored
+- A firewall for protecting a website from attacks
+- A tool for moving old servers to the cloud
+= It works with both ECS and EKS.
+? B | Where do you store Docker images in AWS?
++ ECR
+- ECS
+- EBS
+- EMR
+= ECS runs the containers.
+@ Architecture & design
+? I | How do you design for high availability?
++ Use at least two Availability Zones
+- Use one very big and strong server
+- Use only one Region and one subnet
+- Use the cheapest storage class
+= If one zone fails, the other one continues.
+? I | What is the cheapest disaster recovery strategy?
++ Backup and restore
+- Pilot light
+- Warm standby
+- Active-active
+= It is also the slowest to recover.
+? I | Which service protects a web app from SQL injection requests?
++ AWS WAF
+- AWS Config
+- Amazon Macie
+- AWS Backup
+= AWS Shield protects against DDoS attacks.
+@ Migration & hybrid
+? I | What does AWS DMS do?
++ Moves databases to AWS with little downtime
+- Sends messages between two applications
+- Manages the DNS names of a company
+- Measures the speed of a website
+= The Schema Conversion Tool helps when the database type changes.
+? I | How can you move many terabytes when the network is slow?
++ With a physical device or a partner's service
+- With an email that has many attachments
+- With a bigger Lambda function timeout
+- With a second AWS account
+= The AWS Snow family was made for this. DataSync is used when the network is fast enough.
+? I | What is the "rehost" migration strategy?
++ Moving the app without changing it
+- Writing the complete app again
+- Buying a new product in its place
+- Turning the old app off forever
+= It is also called "lift and shift".
+@ Deployment & IaC
+? I | What is a canary deployment?
++ A small part of the users gets the new version first
+- All of the users get the new version at the same time
+- The new version is only tested on a developer's computer
+- The old version is deleted before the new one is ready
+= If there is a problem, only a few users see it.
+@ Cost
+? I | Which EC2 pricing is cheapest, but can be stopped by AWS?
++ Spot Instances
+- On-Demand
+- Reserved Instances
+- Dedicated Hosts
+= You get a warning two minutes before, so use it for work that can be repeated.
+? B | Which tool warns you when your costs are too high?
++ AWS Budgets
+- AWS Glue
+- Amazon Inspector
+- AWS Artifact
+= Cost Explorer shows where the money was spent.
+? I | Which data transfer is usually free?
++ From the internet into AWS
+- From AWS out to the internet
+- From one Region to another
+- Through a NAT gateway
+= Sending data out is often a surprise on the bill.
+@ Troubleshooting
+? I | An EC2 website does not open. What do you check first?
++ Security group, public IP and route table
+- The colour theme of the website
+- The number of IAM users in the account
+- The name tag of the instance
+= Also check that the web server is running on the right port.
+? I | S3 returns 403 Access Denied. What is the likely cause?
++ A missing permission in the IAM or bucket policy
+- The bucket has too many files stored inside of it
+- The file is larger than five gigabytes in size
+- The file name has more than one dot in it
+= Block Public Access and KMS key rights can also be the cause.
+? I | A Lambda in a VPC can't reach the internet. What is missing?
++ A NAT gateway for its private subnet
+- A public IP address in its code
+- A longer name for the function
+- A second copy of the function
+= For S3 or DynamoDB, a VPC endpoint is enough.
+
+## AI/ML
+@ NumPy & pandas
+? I | What is broadcasting in NumPy?
++ Doing math on arrays with different but compatible shapes
+- Sending an array to several computers over the network
+- Printing all the values of an array on the screen
+- Copying one array into a list of Python numbers
+= For example array + 5 adds 5 to every item.
+? B | What is the difference between loc and iloc in pandas?
++ loc uses labels; iloc uses positions
+- loc uses positions; iloc uses labels
+- loc reads rows; iloc reads columns
+- loc is for text; iloc is for numbers
+= With loc, the end of a slice is included.
+? I | Why is a vectorized operation better than apply()?
++ It is much faster, because it runs in compiled code
+- It is the only way that works with missing values
+- It uses a new Python loop for each of the rows
+- It changes the data types into text by itself
+= df["a"] * 2 is faster than df["a"].apply(lambda x: x * 2).
+@ Feature engineering
+? B | What is feature engineering?
++ Making useful inputs from raw data
+- Choosing a name for the model
+- Building the hardware for training
+- Writing the user interface
+= For example, getting the day of the week from a date.
+? I | Which feature is useful for a sales forecast?
++ The average of the last 7 days
+- The row number in the file
+- The average of the next 7 days
+- The name of the CSV file
+= The next 7 days are not known at that time, so using them is data leakage.
+? I | What do SHAP values explain?
++ How much each feature changed a prediction
+- How long the training of a model has taken
+- How many rows the data set should have
+- How the weights were set at the start
+= Permutation importance is a simpler choice for the whole model.
+@ Ensembles
+? I | What is the difference between bagging and boosting?
++ Bagging trains models separately; boosting one after another
+- Bagging trains one after another; boosting separately
+- Bagging uses one model only; boosting uses two models
+- Bagging is for images only; boosting is only for text
+= A random forest uses bagging, and XGBoost uses boosting.
+? I | What can happen if boosting uses too many trees?
++ It can overfit
+- It always underfits
+- It stops using features
+- It becomes linear
+= Use early stopping and a small learning rate.
+@ Unsupervised learning
+? I | What is a benefit of DBSCAN over K-means?
++ It finds the number of clusters and the outliers itself
+- It always needs fewer calculations on very large data
+- It works only with labels, so it is more exact
+- It puts every single point into exactly one cluster
+= It needs a distance (eps) and a minimum number of points.
+@ Validation & tuning
+? I | What is the difference between GridSearchCV and RandomizedSearchCV?
++ Grid tries all combinations; random tries only some
+- Grid tries only some; random tries all combinations
+- Grid is used for trees; random is for neural networks
+- Grid needs no data; random needs a validation set
+= Random search is faster when there are many settings.
+? I | What does a learning curve with a big gap between train and validation show?
++ Overfitting
+- Underfitting
+- A perfect model
+- A data type error
+= More data or regularization can help.
+@ NLP & embeddings
+? I | What does TF-IDF give a high weight to?
++ Words that are frequent here but rare elsewhere
+- Words that are found in all of the documents
+- Words with the largest number of letters
+- Words at the beginning of each sentence
+= So "the" gets a low weight.
+? I | What is a benefit of embeddings over one-hot vectors?
++ Similar words have similar vectors
+- Every word gets a vector of zeros
+- They need no training at any time
+- They can be read easily by people
+= One-hot vectors are also very long and say nothing about meaning.
+@ LLMs & prompting
+? I | You need a fixed answer format. What should you try first?
++ A better prompt with some examples
+- Training a completely new model
+- Fine-tuning with a million rows
+- Buying more graphics cards
+= Prompting is the fastest and cheapest first step.
+? I | What does top-p sampling limit?
++ The choice to the most likely tokens
+- The number of users at one time
+- The price of a single request
+- The length of the question
+= Use either temperature or top-p, and don't change both at once.
+? I | How can you lower the cost of an LLM app?
++ Use a smaller model for easy tasks and shorter prompts
+- Send the complete chat history two times per question
+- Set the maximum length of the answer as high as you can
+- Ask several large models the same question each time
+= Caching repeated answers also helps.
+@ RAG & vector search
+? I | What does a vector database store?
++ Embeddings, and finds the nearest ones
+- Pictures that are made only of lines
+- Tables with only numbers and dates
+- The source code of a trained model
+= pgvector adds this to PostgreSQL.
+? I | What does recall@5 measure in retrieval?
++ If the right documents are in the first 5 results
+- If the answer has been given within 5 seconds
+- If the user has asked the same question 5 times
+- If the model has at least 5 different answers
+= Test the retrieval alone before testing the full answer.
+? I | What happens if chunks are too large in RAG?
++ The useful text is mixed with noise
+- The search finds nothing at all
+- The model can't read any numbers
+- The vectors become negative
+= If they are too small, they lose their context.
+@ MLOps & responsible AI
+? I | What is data drift?
++ The new data becomes different from the training data
+- The data is moved from one server to another server
+- The model file becomes larger each time it is used
+- The rows of a data set are put in a random order
+= Watch the inputs and the results, and train again if needed.
+? B | How is a scikit-learn model usually saved?
++ With joblib.dump()
+- With model.print()
+- With a screenshot
+- With git commit -m
+= Save the whole pipeline, and use the same library version for loading. Load only files you trust.
+? I | How do you check a model for unfair results?
++ Compare the metrics for different groups
+- Look only at the accuracy of all the data
+- Remove the test set from the project
+- Train the same model for more epochs
+= A good average can hide bad results for one group.
+
+## GenAI & RAG
+@ Interview questions
+? I | What is the best way to upload a 1 GB file to S3?
++ Multipart upload
+- One single PUT request
+- Base64 text in a JSON body
+- An email to the bucket
+= Parts are sent in parallel, and only a failed part is sent again.
+? I | How should a browser upload a big file to S3 safely?
++ Directly, with presigned URLs from your server
+- Directly, with your AWS keys in the JavaScript
+- Through a public bucket that anyone can write to
+- Through a Lambda function in one big request
+= The file does not go through your server, and the keys stay secret.
+? I | What is the right order in an ingestion pipeline?
++ Load, clean, chunk, embed, store
+- Embed, load, store, chunk, clean
+- Store, embed, chunk, clean, load
+- Chunk, store, load, embed, clean
+= Save metadata, such as source and page, together with each chunk.
+? I | What do you need for a scanned PDF?
++ OCR, such as Textract or Tesseract
+- A larger embedding model only
+- A higher temperature setting
+- A new database index
+= A scanned page is an image, so it has no text to extract.
+? I | Why put a queue between S3 uploads and the ingestion workers?
++ To handle many files and retry failed ones
+- To make each file smaller before it is saved
+- To translate the files before they are read
+- To show the files to the user in a list
+= Files that fail many times go to a dead-letter queue.
+@ Other questions
+? B | Which Python package is used to extract text from PDFs?
++ pypdf
+- numpy
+- requests
+- pytest
+= pdfplumber and PyMuPDF are also common, for example for tables.
+? I | What does the type vector(1536) mean in pgvector?
++ Each embedding has 1536 numbers
+- The table can have 1536 rows
+- Each text has 1536 characters
+- The index uses 1536 MB
+= It must be the same as the size that your embedding model gives.
+? I | What should a web crawler check before reading a site?
++ robots.txt and the site's rules
+- The color of the home page
+- The number of its visitors
+- The age of the domain name
+= Also send requests slowly, so that you don't overload the site.
+? I | How should a GenAI container get its API key?
++ From an environment variable or secret at runtime
+- From a line in the Dockerfile that sets the key
+- From a text file that is stored in the Git repository
+- From the name of the image in the registry
+= Keys in an image can be read by anyone who has the image.
+@ RAG & retrieval concepts
+? I | Will BM25 find "car" when the user searches for "automobile"?
++ No, it matches words and not meaning
+- Yes, because it uses embeddings
+- Yes, but only for short documents
+- No, it can search only for numbers
+= That is why hybrid search adds vector search.

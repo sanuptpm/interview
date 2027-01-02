@@ -14,11 +14,10 @@ function MyHighlights({ pages }) {
   const fileInput = useRef(null)
   const [message, setMessage] = useState('')
 
-  // Count highlighted questions per page (ids are "<page path>|<question title>")
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  // Count highlighted questions per page (ids are "/interview/<page>|<question title>", see highlights.js)
   const counts = {}
   for (const id of Object.keys(all)) {
-    const path = id.split('|')[0].slice(base.length)
+    const path = id.split('|')[0].slice('/interview'.length)
     counts[path] = (counts[path] || 0) + 1
   }
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0)

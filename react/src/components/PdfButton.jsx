@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAllHighlights } from '../lib/highlights.js'
+import { pagePrefix, useAllHighlights } from '../lib/highlights.js'
 import { downloadPdf } from '../lib/printPdf.js'
 
 // "Download PDF" menu: the whole page, or only the questions I highlighted.
@@ -8,7 +8,7 @@ function PdfButton() {
   const [open, setOpen] = useState(false)
   const menu = useRef(null)
   const all = useAllHighlights()
-  const prefix = window.location.pathname + '|'
+  const prefix = pagePrefix()
   const marked = Object.keys(all).filter((id) => id.startsWith(prefix)).length
 
   // Close when clicking anywhere else

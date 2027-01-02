@@ -12,6 +12,7 @@ import javaTopics from './topics/javaTopics.js'
 import springTopics from './topics/springTopics.js'
 import pythonTopics from './topics/pythonTopics.js'
 import aiMlTopics from './topics/aiMlTopics.js'
+import mcqTopics from './topics/mcqTopics.js'
 import genaiTopics from './topics/genaiTopics.js'
 import fastapiTopics from './topics/fastapiTopics.js'
 import databaseTopics from './topics/databaseTopics.js'
@@ -22,6 +23,7 @@ import awsTopics from './topics/awsTopics.js'
 // Every question page and its sub-topic lists. `prefix` matches the idPrefix the
 // page uses for its anchors (the JavaScript page has two lists).
 const pages = [
+  { title: 'MCQ Practice', path: '/mcq', lists: [{ prefix: '', topics: mcqTopics }] },
   { title: 'GenAI & RAG', path: '/genai-rag-questions', lists: [{ prefix: '', topics: genaiTopics }] },
   { title: 'CSS', path: '/css-questions', lists: [{ prefix: '', topics: cssTopics }] },
   {
