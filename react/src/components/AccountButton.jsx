@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { cloudEnabled, signOut, useCloud } from '../lib/cloudSync.js'
+import { cloudEnabled, syncText, useCloud } from '../lib/cloudSync.js'
 import GoogleButton from './GoogleButton.jsx'
 
-const syncText = { saved: 'Synced', saving: 'Saving…', error: 'Sync error' }
-
-// Sign in with Google to sync highlights. compact = small status link for question pages.
+// Sign in with Google to sync highlights. Once signed in it shows only a sync problem:
+// the name, sync status and Log out button are in the page header (UserMenu).
+// compact = small status link for question pages.
 function AccountButton({ compact = false }) {
   const cloud = useCloud()
   if (!cloudEnabled) return null
@@ -17,34 +17,19 @@ function AccountButton({ compact = false }) {
     )
   }
 
-  if (cloud.status === 'loading') return <p className="text-sm text-slate-400">Checking sign-in…</p>
+  if (cloud.status === 'loading') return <p className="mt-3 text-sm text-slate-400">Checking sign-in…</p>
 
   if (cloud.status !== 'signed-in') {
     return (
-      <div>
+      <div className="mt-3">
         <GoogleButton>Sign in with Google to sync</GoogleButton>
         {cloud.error && <p className="mt-1 text-xs text-rose-600">Sign-in failed: {cloud.error}</p>}
       </div>
     )
   }
 
-  return (
-    <div className="flex items-center gap-2 text-sm">
-      {cloud.user.photo && (
-        <img src={cloud.user.photo} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full" />
-      )}
-      <div className="leading-tight">
-        <p className="font-medium text-slate-800">{cloud.user.name}</p>
-        <p className={'text-xs ' + (cloud.sync === 'error' ? 'text-rose-600' : 'text-emerald-600')}>
-          ☁ {syncText[cloud.sync]}
-          {cloud.sync === 'error' && cloud.error ? ' (' + cloud.error + ')' : ''}
-        </p>
-      </div>
-      <button type="button" onClick={signOut} className="ml-2 text-xs text-slate-400 hover:text-slate-700">
-        Sign out
-      </button>
-    </div>
-  )
+  if (cloud.sync !== 'error') return null
+  return <p className="mt-3 text-sm text-rose-600">Sync error{cloud.error ? ': ' + cloud.error : ''}</p>
 }
 
 export default AccountButton

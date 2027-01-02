@@ -34,6 +34,8 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener)
 }
 export const useCloud = () => useSyncExternalStore(subscribe, () => state)
+// What the reader sees for each sync state
+export const syncText = { saved: 'Synced', saving: 'Saving…', error: 'Sync error' }
 
 // Firebase is loaded only when it is configured, in its own chunk
 let firebase

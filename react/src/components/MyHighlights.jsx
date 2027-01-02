@@ -67,9 +67,7 @@ function MyHighlights({ pages }) {
         </div>
       </div>
 
-      <div className="mt-3">
-        <AccountButton />
-      </div>
+      <AccountButton />
 
       {total > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">

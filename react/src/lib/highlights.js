@@ -97,13 +97,6 @@ export function removeHighlight(id, index) {
   save(next)
 }
 
-// Remove every highlight whose id starts with this page path
-export function clearPageHighlights() {
-  if (locked) return
-  const prefix = pagePrefix()
-  save(Object.fromEntries(Object.entries(data).filter(([id]) => !id.startsWith(prefix))))
-}
-
 // Backup: everything as a JSON file the reader can download
 export function exportHighlights() {
   const file = { app: 'interview-highlights', version: 1, savedAt: new Date().toISOString(), highlights: data }

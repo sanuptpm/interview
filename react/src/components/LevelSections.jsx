@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { filterGroups, groupByLevel, keepItems } from '../lib/levels.js'
-import { clearPageHighlights, highlightId, useAllHighlights, useHighlightsLocked } from '../lib/highlights.js'
+import { highlightId, useAllHighlights } from '../lib/highlights.js'
 import HighlightLock from './HighlightLock.jsx'
 import { Link } from 'react-router-dom'
 import SearchBox from './SearchBox.jsx'
@@ -72,7 +72,6 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
   const [ownQuery, setOwnQuery] = useState('')
   const [onlyMarked, setOnlyMarked] = useState(false)
   const highlights = useAllHighlights()
-  const locked = useHighlightsLocked()
   const search = query ?? ownQuery
   const isMarked = ({ title }) => Boolean(highlights[highlightId(title)])
   const markedCount = questions.filter((item) => isMarked({ title: item.q ?? item.title })).length
@@ -128,20 +127,6 @@ function LevelSections({ questions, renderItem, renderTopicInfo, idPrefix = '', 
               <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm bg-yellow-300" />
               Highlighted only ({markedCount})
             </button>
-            {!locked && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm('Remove all highlights on this page?')) {
-                    clearPageHighlights()
-                    setOnlyMarked(false)
-                  }
-                }}
-                className="rounded-full px-2 py-1 text-xs text-slate-400 hover:text-rose-600"
-              >
-                Clear highlights
-              </button>
-            )}
             <Link to="/index#my-highlights" className="px-2 py-1 text-xs text-slate-400 hover:text-indigo-600">
               Backup
             </Link>

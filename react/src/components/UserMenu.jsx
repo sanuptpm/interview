@@ -1,8 +1,8 @@
-import { signOut, useCloud } from '../lib/cloudSync.js'
+import { signOut, syncText, useCloud } from '../lib/cloudSync.js'
 
-// Page header: who is logged in, and a Log out button. Shows nothing when logged out.
+// Page header: who is logged in, the highlight sync status and a Log out button. Shows nothing when logged out.
 function UserMenu() {
-  const { status, user } = useCloud()
+  const { status, user, sync, error } = useCloud()
   if (status !== 'signed-in') return null
 
   return (
@@ -14,9 +14,14 @@ function UserMenu() {
           {user.name?.[0]?.toUpperCase()}
         </span>
       )}
-      <span className="max-w-40 truncate font-medium text-slate-700 max-sm:hidden" title={user.email}>
-        {user.name}
-      </span>
+      <div className="leading-tight">
+        <p className="max-w-40 truncate font-medium text-slate-700 max-sm:hidden" title={user.email}>
+          {user.name}
+        </p>
+        <p className={'text-xs whitespace-nowrap ' + (sync === 'error' ? 'text-rose-600' : 'text-emerald-600')} title={error || undefined}>
+          ☁ {syncText[sync]}
+        </p>
+      </div>
       <button
         type="button"
         onClick={signOut}
